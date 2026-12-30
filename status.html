@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080f1c">
+<meta name="description" content="Tanyakan perkembangan pesanan FANDIXD kepada admin melalui WhatsApp.">
+<title>Cek Status Pesanan | FANDIXD</title>
+<link rel="stylesheet" href="status.css">
+<script src="status.js" defer></script>
+</head>
+<body>
+<header><div class="top"><a class="brand" href="index.html">FANDI<span>XD</span><small>DIGITAL CREATIVE</small></a><a class="back" href="index.html">← Beranda</a></div></header>
+<main>
+<section class="intro">
+<h1>Cek status <span>pesanan.</span></h1>
+<p>Hubungi admin untuk mengetahui perkembangan pesananmu.</p>
+</section>
+<div class="layout">
+<section class="panel">
+<h2>Informasi pesanan</h2>
+<p class="muted">Isi nomor pesanan jika tersedia, atau masukkan nama layanan dan tanggal pemesanan sebagai referensi.</p>
+<form id="status-form">
+<div class="field"><label for="reference">Nomor pesanan <span>(opsional)</span></label><input id="reference" type="text" maxlength="70" placeholder="Contoh: FDX-001"></div>
+<div class="field"><label for="details">Detail pesanan <span>(opsional jika ada nomor)</span></label><textarea id="details" rows="4" maxlength="500" placeholder="Contoh: Video Editing, dipesan 30 Desember"></textarea></div>
+<p id="error" class="error" role="alert" hidden>Isi nomor pesanan atau detail pesanan terlebih dahulu.</p>
+<button id="send" type="submit">Tanyakan status via WhatsApp <span aria-hidden="true">↗</span></button>
+<p class="fine">Pesan akan dibuka di WhatsApp; kamu tetap perlu menekan Kirim. Jangan masukkan kata sandi, PIN, atau data pembayaran.</p>
+</form>
+<noscript><p>JavaScript tidak aktif. <a href="https://wa.me/6281213958463">Hubungi admin langsung.</a></p></noscript>
+</section>
+<aside class="panel guide">
+<h2>Tahapan pesanan</h2>
+<p class="muted">Contoh alur pengerjaan, bukan status pesanan kamu.</p>
+<ol>
+<li><strong>Konfirmasi</strong><span>Admin menerima dan mengecek detail.</span></li>
+<li><strong>Pengerjaan</strong><span>Pesanan mulai dikerjakan sesuai kesepakatan.</span></li>
+<li><strong>Peninjauan</strong><span>Hasil ditinjau dan direvisi jika disepakati.</span></li>
+<li><strong>Selesai</strong><span>Hasil final diserahkan kepada pelanggan.</span></li>
+</ol>
+<p class="note">Status aktual dikonfirmasi oleh admin melalui WhatsApp. Halaman ini tidak menampilkan data pelacakan otomatis.</p>
+</aside>
+</div>
+<div class="bottom"><p>Belum memiliki pesanan?</p><a href="order.html">Buat pesanan baru →</a></div>
+</main>
+<footer>FANDIXD — Creative Without Limits.</footer>
+</body>
+</html>
