@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Uji Pembayaran Midtrans | FANDIXD</title>
+<link rel="stylesheet" href="bayar-uji.css?v=17">
+<script src="order-config.js?v=17" defer></script>
+<script src="bayar-uji.js?v=17" defer></script>
+</head>
+<body>
+<main>
+<header><a href="index.html" class="brand">FANDI<span>XD</span></a><a href="index.html">← Beranda</a></header>
+<p class="tag">SANDBOX — KHUSUS PENGUJIAN</p>
+<h1>Uji pembayaran.</h1>
+<p class="lead">Simulasi checkout FANDIXD dengan Midtrans. Tidak ada uang sungguhan, tidak memproses pesanan pelanggan.</p>
+<section class="panel" id="start-panel">
+<h2>Buat pesanan uji</h2>
+<form id="test-form">
+<label for="package">Pilih paket</label>
+<select id="package" required><option value="">Pilih paket</option><option value="starter">Starter — Rp25.000</option><option value="creator">Creator — Rp50.000</option><option value="business">Business — Rp175.000</option></select>
+<div id="captcha"></div>
+<p id="message" role="status"></p>
+<button type="submit" id="create" disabled>Buat pembayaran uji</button>
+</form>
+</section>
+<section class="panel" id="receipt" hidden>
+<h2>Detail pembayaran uji</h2><p id="number" class="number"></p>
+<dl><dt>Paket</dt><dd id="service"></dd><dt>Total simulasi</dt><dd id="amount"></dd><dt>Status Sandbox</dt><dd id="status"></dd></dl>
+<a id="pay" class="button" target="_blank" rel="noopener noreferrer" hidden>Bayar Sekarang (Simulasi) ↗</a>
+<p class="lead">Gunakan simulator resmi Midtrans, bukan rekening atau uang nyata. Buka checkout di tab baru dan kembali ke halaman ini untuk melihat status.</p>
+<p id="feedback" role="status"></p>
+<button type="button" id="refresh">Cek status simulasi</button>
+<p class="hint">Status diperbarui otomatis ketika webhook berhasil diverifikasi. Simpan halaman ini tetap terbuka.</p>
+</section>
+</main>
+</body>
+</html>
