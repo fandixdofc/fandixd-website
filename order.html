@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050914">
+  <title>Order Layanan | FANDIXD</title>
+  <link rel="stylesheet" href="order.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="mark">F</span><span>FANDIXD<small>DIGITAL CREATIVE</small></span></a>
+    <a class="back" href="pricelist.html">← Pricelist</a>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="eyebrow">FANDIXD • ORDER CENTER</p>
+      <h1>Let's make your<br><span>digital idea real.</span></h1>
+      <p class="sub">Isi detail pesananmu. Ringkasan order akan dikirim langsung ke WhatsApp admin.</p>
+    </section>
+
+    <form id="orderForm" class="order-card">
+      <div class="field">
+        <label for="customerName">Nama kamu</label>
+        <input id="customerName" name="customerName" type="text" placeholder="Masukkan nama" maxlength="60" required>
+      </div>
+      <div class="field">
+        <label for="service">Pilih layanan</label>
+        <select id="service" name="service" required>
+          <option value="">-- Pilih layanan --</option>
+          <option>Video Editing</option>
+          <option>Photo Editing</option>
+          <option>Graphic Design</option>
+          <option>Social Media Design</option>
+          <option>Digital Services</option>
+          <option>Website Development</option>
+          <option>Tools & Utilities</option>
+          <option>Premium Package</option>
+          <option>Custom Request</option>
+          <option>Digital Consultation</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="budget">Estimasi budget (opsional)</label>
+        <input id="budget" name="budget" type="text" placeholder="Contoh: Rp50.000">
+      </div>
+      <div class="field">
+        <label for="details">Detail kebutuhan</label>
+        <textarea id="details" name="details" rows="5" maxlength="1000" placeholder="Ceritakan kebutuhan, ukuran, konsep, deadline, atau referensi yang kamu punya..." required></textarea>
+      </div>
+      <button type="submit" class="submit">Kirim Pesanan via WhatsApp <span>↗</span></button>
+      <p class="hint">Dengan menekan tombol, WhatsApp akan terbuka dengan pesan pesanan yang sudah disiapkan. Pesan belum terkirim sampai kamu menekan tombol Kirim di WhatsApp.</p>
+      <p id="formStatus" class="status" role="status"></p>
+    </form>
+
+    <section class="footnote">
+      <span>✦</span>
+      <div><strong>Creative Without Limits</strong><p>Admin akan membantu konfirmasi detail dan harga akhir pesananmu.</p></div>
+    </section>
+  </main>
+  <footer>© 2026 FANDIXD — Digital Creative</footer>
+  <script src="order.js"></script>
+</body>
+</html>
