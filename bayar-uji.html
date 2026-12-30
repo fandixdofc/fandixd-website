@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Uji Pembayaran Midtrans | FANDIXD</title>
-<link rel="stylesheet" href="bayar-uji.css?v=17">
-<script src="order-config.js?v=17" defer></script>
-<script src="bayar-uji.js?v=17" defer></script>
+<link rel="stylesheet" href="bayar-uji.css?v=17fix2">
+<script src="order-config.js?v=17fix2" defer></script>
+<script src="bayar-uji.js?v=17fix2" defer></script>
 </head>
 <body>
 <main>
@@ -15,6 +15,7 @@
 <p class="tag">SANDBOX — KHUSUS PENGUJIAN</p>
 <h1>Uji pembayaran.</h1>
 <p class="lead">Simulasi checkout FANDIXD dengan Midtrans. Tidak ada uang sungguhan, tidak memproses pesanan pelanggan.</p>
+<p id="storage-note" class="hint" role="status" hidden></p>
 <section class="panel" id="start-panel">
 <h2>Buat pesanan uji</h2>
 <form id="test-form">
@@ -32,8 +33,10 @@
 <p class="lead">Gunakan simulator resmi Midtrans, bukan rekening atau uang nyata. Buka checkout di tab baru dan kembali ke halaman ini untuk melihat status.</p>
 <p id="feedback" role="status"></p>
 <button type="button" id="refresh">Cek status simulasi</button>
-<p class="hint">Status diperbarui otomatis ketika webhook berhasil diverifikasi. Simpan halaman ini tetap terbuka.</p>
+<p class="hint">Status diperbarui otomatis ketika webhook berhasil diverifikasi. Sesi uji disimpan di browser ini. Buka halaman ini lagi untuk mengambil status terbaru dari server.</p>
 </section>
+<button type="button" id="forget" class="secondary" hidden>Lupakan sesi uji / mulai simulasi baru</button>
+<p class="hint">Gunakan browser dan profil yang sama. Jika data situs dihapus atau kamu memakai mode samaran, sesi dapat hilang.</p>
 </main>
 </body>
 </html>
