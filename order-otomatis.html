@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080f1c">
+<title>Order Otomatis | FANDIXD</title>
+<link rel="stylesheet" href="order-otomatis.css">
+<script src="order-config.js" defer></script>
+<script src="order-otomatis.js" defer></script>
+</head>
+<body>
+<header><div class="head"><a href="index.html" class="brand">FANDI<span>XD</span><small>DIGITAL CREATIVE</small></a><a href="index.html">← Beranda</a></div></header>
+<main>
+<h1>Buat <span>pesanan.</span></h1>
+<p class="lead">Pesanan disimpan ke database dan nomor pesanan dibuat setelah server mengonfirmasi.</p>
+<div class="layout">
+<section class="panel" id="form-panel">
+<h2>Detail pesanan</h2>
+<form id="order-form">
+<label for="name">Nama pelanggan</label><input id="name" required maxlength="120" autocomplete="name" placeholder="Nama kamu">
+<label for="whatsapp">Nomor WhatsApp</label><input id="whatsapp" required type="tel" maxlength="22" autocomplete="tel" placeholder="08xxxxxxxxxx">
+<label for="package">Pilih layanan</label><select id="package" required><option value="">Pilih salah satu</option><option value="starter">Starter Package — Rp25.000</option><option value="creator">Creator Package — Rp50.000</option><option value="business">Business Package — Rp175.000</option><option value="custom">Layanan lain — minta penawaran</option></select>
+<div id="custom-field" hidden><label for="service">Nama layanan</label><input id="service" maxlength="120" placeholder="Contoh: Video Editing"></div>
+<label for="details">Detail kebutuhan</label><textarea id="details" maxlength="2000" rows="4" placeholder="Jelaskan kebutuhanmu. Jangan masukkan PIN, OTP, atau kata sandi."></textarea>
+<label class="consent"><input type="checkbox" id="consent" required><span>Saya setuju data di atas digunakan untuk memproses pesanan dan telah membaca <a href="privasi.html" target="_blank" rel="noopener">kebijakan privasi</a>.</span></label>
+<div id="captcha"></div>
+<p id="message" role="status" aria-live="polite"></p>
+<button id="submit" disabled type="submit">Buat pesanan <span>↗</span></button>
+<noscript>Aktifkan JavaScript atau gunakan <a href="order.html">Order via WhatsApp</a>.</noscript>
+</form>
+</section>
+<aside class="panel summary">
+<h2>Ringkasan</h2><p id="selected">Belum memilih paket.</p>
+<p class="price" id="estimate">—</p><p class="muted">Harga akhir dan nomor pesanan ditetapkan oleh server. Layanan lain memerlukan penawaran admin.</p>
+<hr><p class="muted">Pembayaran otomatis belum aktif. Pesanan baru berstatus menunggu konfirmasi dan belum dibayar.</p>
+<a href="order.html">Order melalui WhatsApp →</a>
+</aside>
+<section id="receipt" class="panel" hidden aria-live="polite">
+<h2>Pesanan berhasil dibuat</h2><p class="muted">Simpan nomor ini untuk konfirmasi ke admin.</p>
+<p id="number" class="number"></p>
+<dl><dt>Layanan</dt><dd id="receipt-service"></dd><dt>Total</dt><dd id="receipt-total"></dd><dt>Pembayaran</dt><dd id="receipt-payment"></dd></dl>
+<button id="copy" type="button">Salin nomor pesanan</button>
+<a id="contact" class="action" target="_blank" rel="noopener noreferrer">Konfirmasi ke admin ↗</a>
+<a href="status.html">Cek status pesanan →</a>
+<p id="copy-message" role="status"></p>
+</section>
+</div>
+</main>
+<footer>FANDIXD — Creative Without Limits.</footer>
+</body>
+</html>
