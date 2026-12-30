@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src https://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Admin FANDIXD</title>
+<link rel="stylesheet" href="admin.css?v=18">
+<script defer src="admin-config.js?v=18"></script>
+<script defer src="admin.js?v=18"></script>
+</head>
+<body>
+<header><a class="brand" href="index.html">FANDI<span>XD</span><small>DIGITAL CREATIVE</small></a><button class="secondary" id="logout" hidden>Keluar</button></header>
+<main>
+<section id="login" class="login panel">
+<p class="eyebrow">ADMIN FANDIXD</p><h1>Masuk<span>.</span></h1>
+<p class="muted">Kelola pesanan dengan akun admin terdaftar.</p>
+<form id="login-form"><label for="email">Email admin</label><input type="email" id="email" autocomplete="username" required><label for="password">Kata sandi</label><input type="password" id="password" autocomplete="current-password" required><button id="login-button" type="submit">Masuk dashboard</button></form>
+</section>
+<section id="dashboard" hidden>
+<div class="heading"><div><p class="eyebrow">ADMIN FANDIXD</p><h1>Dashboard<span>.</span></h1><p class="muted">Kelola pesanan pelanggan dan progres pengerjaan.</p></div><button id="reload" class="secondary">Muat ulang</button></div>
+<div class="stats"><div class="panel"><span>Total pesanan</span><strong id="total">—</strong></div><div class="panel"><span>Menunggu</span><strong id="pending">—</strong></div><div class="panel"><span>Dalam proses</span><strong id="active">—</strong></div><div class="panel"><span>Selesai</span><strong id="completed">—</strong></div></div>
+<section class="panel orders">
+<h2>Daftar pesanan</h2>
+<form id="filters" class="filters"><div><label for="query">Cari pesanan</label><input id="query" maxlength="120" placeholder="Nomor, nama, atau layanan"></div><div><label for="filter">Status pengerjaan</label><select id="filter"><option value="all">Semua status</option></select></div><button type="submit">Cari</button></form>
+<p class="muted note">Status pembayaran hanya dapat dilihat. Simulasi Midtrans tidak mengubah pesanan pelanggan.</p>
+<p id="result-info" class="muted"></p><div id="orders"></div>
+<div class="pagination"><button class="secondary" id="prev">Sebelumnya</button><span id="page"></span><button class="secondary" id="next">Berikutnya</button></div>
+</section>
+</section>
+<p id="message" role="status" aria-live="polite"></p>
+</main>
+<footer>FANDIXD — Creative Without Limits.</footer>
+</body></html>
