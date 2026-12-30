@@ -23,3 +23,15 @@ const canvas=document.getElementById('particles'),ctx=canvas.getContext('2d');le
 function resize(){const dpr=Math.min(devicePixelRatio||1,2);cw=innerWidth;ch=innerHeight;canvas.width=cw*dpr;canvas.height=ch*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);particles=Array.from({length:Math.min(75,Math.floor(cw/18))},()=>({x:Math.random()*cw,y:Math.random()*ch,r:Math.random()*1.5+.35,v:Math.random()*.28+.08,a:Math.random()*.5+.15}));}
 function draw(){ctx.clearRect(0,0,cw,ch);for(const p of particles){p.y-=p.v;if(p.y<0){p.y=ch;p.x=Math.random()*cw;}ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(53,190,255,${p.a})`;ctx.shadowBlur=8;ctx.shadowColor='#168fff';ctx.fill();}requestAnimationFrame(draw);}
 resize();draw();addEventListener('resize',resize,{passive:true});
+
+// Portfolio category filters
+const portfolioFilters=document.querySelectorAll('.portfolio-filter');
+const portfolioItems=document.querySelectorAll('.portfolio-item');
+portfolioFilters.forEach(button=>button.addEventListener('click',()=>{
+  const filter=button.dataset.filter;
+  portfolioFilters.forEach(item=>item.classList.toggle('active',item===button));
+  portfolioItems.forEach(item=>{
+    const show=filter==='all'||item.dataset.category===filter;
+    item.classList.toggle('is-hidden',!show);
+  });
+}));
