@@ -9,26 +9,26 @@
 <body>
 <header><nav><a class="brand" href="index.html">FANDI<span>XD</span><small>DIGITAL CREATIVE</small></a><div class="navlinks"><a href="status.html">Cek pesanan</a><a href="index.html">Beranda</a></div></nav></header>
 <main>
-<section class="hero"><div><p class="eyebrow">FANDIXD GAME STORE</p><h1>Top up <em>game.</em></h1><p>Pilih game, isi ID pemain, dan ajukan pesanan. Admin akan mengonfirmasi ketersediaan serta harga sebelum pembayaran.</p></div></section>
+<section class="hero"><div><p class="eyebrow">FANDIXD GAME STORE</p><h1>Top up <em>game.</em></h1><p>Pilih game, isi ID pemain, dan ajukan pesanan. Pilih nominal dengan harga terbaru, lalu buat transaksi dan konfirmasi pembayaran kepada admin.</p></div></section>
 <section id="checkout">
-<div class="section-title"><h2>Pilih game</h2><p>Daftar game untuk pengajuan top up</p></div>
-<div id="games" class="games" role="radiogroup" aria-label="Pilih game"></div>
+<div class="section-title"><h2>Pilih game</h2><p>Pilih game dan nominal yang tersedia</p></div>
+<div id="games" class="games" role="radiogroup" aria-label="Pilih game"></div><p id="catalog-message" role="status" class="note">Memuat katalog...</p>
 <div class="layout">
 <section class="panel"><h2>Detail pesanan</h2>
 <form id="form">
 <label for="player">ID pemain / UID</label><input id="player" required maxlength="48" autocomplete="off" placeholder="Masukkan ID pemain">
 <div id="server-field" hidden><label for="server">Zone ID / Server</label><input id="server" maxlength="48" placeholder="Masukkan Zone ID / Server" autocomplete="off"></div>
-<label for="amount" id="amount-label">Jumlah top up</label><input id="amount" required type="number" min="1" max="1000000" step="1" inputmode="numeric" placeholder="Jumlah yang diinginkan">
+<label for="product">Nominal top up</label><select id="product" required><option value="">Pilih nominal</option></select>
 <label for="name">Nama pelanggan</label><input id="name" required maxlength="120" autocomplete="name" placeholder="Nama kamu">
 <label for="phone">Nomor WhatsApp</label><input id="phone" required maxlength="24" type="tel" autocomplete="tel" placeholder="08xxxxxxxxxx">
 <p class="note">Tidak perlu password akun, PIN atau kode OTP. Periksa ID pemain dengan teliti.</p>
 <label class="consent"><input type="checkbox" required><span>Saya telah membaca <a href="privasi.html" target="_blank" rel="noopener">kebijakan privasi</a> dan setuju data digunakan untuk memproses pesanan.</span></label>
-<div id="captcha"></div><p class="feedback" id="message" role="status"></p>
-<button class="primary" id="submit" type="submit" disabled>Ajukan pesanan <span>→</span></button>
+<div id="captcha"></div><button class="secondary" id="recover" type="button" hidden>Cek transaksi sebelumnya</button><p class="feedback" id="message" role="status"></p>
+<button class="primary" id="submit" type="submit" disabled>Buat transaksi <span>→</span></button>
 </form></section>
-<aside class="panel summary"><h2>Ringkasan top up</h2><dl><dt>Game</dt><dd id="sum-game">—</dd><dt>Jumlah</dt><dd id="sum-amount">—</dd><dt>Pembayaran</dt><dd>Belum dibayar</dd></dl><div class="total"><small>Harga akhir</small><strong>Menunggu admin</strong></div><p class="note">Top up diproses manual setelah harga dan pembayaran dikonfirmasi. Jangan membayar sebelum mendapat konfirmasi resmi.</p><a href="https://wa.me/6281213958463" target="_blank" rel="noopener noreferrer">Hubungi admin ↗</a></aside>
+<aside class="panel summary"><h2>Ringkasan top up</h2><dl><dt>Game</dt><dd id="sum-game">—</dd><dt>Jumlah</dt><dd id="sum-amount">—</dd><dt>Pembayaran</dt><dd>Belum dibayar</dd></dl><div class="total"><small>Harga akhir</small><strong><span id="sum-price">—</span></strong></div><p class="note">Pengisian top up diproses manual setelah pembayaran diverifikasi admin. Jangan membayar sebelum mendapat konfirmasi resmi.</p><a href="https://wa.me/6281213958463" target="_blank" rel="noopener noreferrer">Hubungi admin ↗</a></aside>
 </div></section>
-<section id="receipt" class="panel receipt" hidden aria-live="polite"><p class="eyebrow">PESANAN TERCATAT</p><h2>Pengajuan berhasil dibuat.</h2><p>Gunakan nomor pesanan ini untuk meminta konfirmasi harga kepada admin.</p><div class="number" id="number"></div><dl><dt>Layanan</dt><dd id="receipt-service"></dd><dt>Status harga</dt><dd>Menunggu penawaran admin</dd></dl><button class="secondary" type="button" id="copy">Salin nomor pesanan</button><a id="contact" class="primary" target="_blank" rel="noopener noreferrer">Konfirmasi via WhatsApp <span>↗</span></a><p class="feedback" id="copy-message" role="status"></p><a href="status.html">Cek status pesanan →</a></section>
+<section id="receipt" class="panel receipt" hidden aria-live="polite"><p class="eyebrow">PESANAN TERCATAT</p><h2>Transaksi berhasil dibuat.</h2><p>Hubungi admin untuk instruksi pembayaran. Jangan transfer sebelum instruksi dikonfirmasi.</p><div class="number" id="number"></div><dl><dt>Layanan</dt><dd id="receipt-service"></dd><dt>Total</dt><dd id="receipt-price"></dd><dt>Pembayaran</dt><dd id="receipt-payment"></dd><dt>Pesanan</dt><dd id="receipt-status"></dd></dl><button class="secondary" type="button" id="copy">Salin nomor pesanan</button><a id="contact" class="primary" target="_blank" rel="noopener noreferrer">Konfirmasi via WhatsApp <span>↗</span></a><button type="button" class="secondary" id="refresh">Perbarui status</button><button type="button" class="secondary" id="new-order">Buat transaksi baru</button><p class="feedback" id="copy-message" role="status"></p><a href="status.html">Cek status pesanan →</a></section>
 <noscript>Aktifkan JavaScript untuk mengajukan top up.</noscript>
 </main><footer>FANDIXD Digital Creative · Top Up Game</footer>
 </body></html>

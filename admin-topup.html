@@ -1,0 +1,9 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin Top Up | FANDIXD</title><link rel="stylesheet" href="topup.css"><script src="admin-config.js" defer></script><script src="admin-topup.js" defer></script></head>
+<body><header><nav><a class="brand" href="admin.html">FANDI<span>XD</span><small>ADMIN GAME STORE</small></a><div class="navlinks"><a href="admin.html">Dashboard</a><a href="topup.html">Toko</a></div></nav></header><main>
+<h1>Admin <em style="color:var(--cyan);font-style:normal">top up.</em></h1>
+<p id="message" role="status" class="feedback"></p>
+<section id="login" class="panel receipt"><h2>Masuk sebagai admin</h2><form id="login-form"><label for="email">Email</label><input id="email" type="email" required autocomplete="username"><label for="password">Kata sandi</label><input id="password" type="password" required autocomplete="current-password"><button class="primary" type="submit">Masuk →</button></form></section>
+<section id="dashboard" hidden><div class="navlinks"><button id="reload" class="secondary">Muat ulang data</button><button id="logout" class="secondary">Keluar</button></div>
+<div class="section-title"><h2>Katalog dan harga</h2><p>Aktifkan hanya nominal dengan stok serta harga yang sudah kamu cek.</p></div><div id="catalog" class="admin-grid"></div>
+<section style="margin-top:30px"><div class="section-title"><h2>Transaksi top up</h2><p>Maksimal 100 transaksi; gunakan dashboard utama untuk detail dan pengerjaan.</p></div><p class="note">Konfirmasi pembayaran hanya setelah mutasi rekening atau dompet bisnis menunjukkan dana masuk dan nominal cocok. Screenshot pelanggan saja bukan bukti penerimaan dana.</p><div id="orders" class="admin-grid"></div></section>
+</section></main><footer>FANDIXD — akses administrator</footer></body></html>
