@@ -1,34 +1,54 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080e19">
-<title>Top Up Game | FANDIXD</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080e19">
+<meta name="description" content="Top up game di FANDIXD Game Store melalui katalog resmi toko kami. Cek nominal, harga terbaru, dan pembayaran QRIS.">
+<title>Top Up Game | FANDIXD Game Store</title>
 <link rel="stylesheet" href="topup.css">
-<script src="order-config.js" defer></script><script src="topup.js" defer></script>
+<style>
+.store-hero{align-items:stretch;gap:24px}.store-hero>div:first-child{max-width:640px;display:flex;flex-direction:column;justify-content:center}
+.store-hero .primary{max-width:320px;margin-top:24px;min-height:52px;text-align:center}.store-hero .note{margin-top:12px!important;font-size:12px}
+.checkout-info{align-self:center;flex:0 1 290px;background:#091727a8;border:1px solid #31546b;border-radius:16px;padding:22px}
+.checkout-info h2{font-size:19px;margin-bottom:12px}.checkout-info ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;color:#c7d8eb}
+.checkout-info li{display:flex;gap:10px;align-items:flex-start;font-size:14px}.checkout-info li::before{content:"✓";color:var(--cyan);font-weight:800}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:25px}
+.step{padding:20px}.step strong{display:block;font-size:16px;margin-bottom:6px}.step p{margin:0;color:var(--muted);font-size:14px}
+.help{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:22px}.help h2{margin-bottom:5px}.help p{margin:0;color:var(--muted);font-size:14px}.help-links{display:flex;flex-wrap:wrap;gap:10px;flex-shrink:0}.help-links a{border:1px solid var(--line);border-radius:10px;padding:11px 14px;font-weight:700;font-size:13px}
+@media(max-width:760px){.store-hero{flex-direction:column;gap:20px}.store-hero .primary{max-width:none}.checkout-info{flex:auto;width:100%;padding:16px}.steps{grid-template-columns:1fr;gap:10px}.help{flex-direction:column;align-items:stretch}.help-links{flex-shrink:1}.help-links a{flex:1;text-align:center}}
+</style>
 </head>
 <body>
-<header><nav><a class="brand" href="index.html">FANDI<span>XD</span><small>DIGITAL CREATIVE</small></a><div class="navlinks"><a href="status.html">Cek pesanan</a><a href="index.html">Beranda</a></div></nav></header>
+<header><nav><a class="brand" href="index.html">FANDI<span>XD</span><small>DIGITAL CREATIVE</small></a><div class="navlinks"><a href="index.html">Beranda</a><a href="status.html">Pesanan lama</a></div></nav></header>
 <main>
-<section class="hero"><div><p class="eyebrow">FANDIXD GAME STORE</p><h1>Top up <em>game.</em></h1><p>Pilih game, isi ID pemain, dan ajukan pesanan. Pilih nominal dengan harga terbaru, lalu buat transaksi dan konfirmasi pembayaran kepada admin.</p></div></section>
-<section id="checkout">
-<div class="section-title"><h2>Pilih game</h2><p>Pilih game dan nominal yang tersedia</p></div>
-<div id="games" class="games" role="radiogroup" aria-label="Pilih game"></div><p id="catalog-message" role="status" class="note">Memuat katalog...</p>
-<div class="layout">
-<section class="panel"><h2>Detail pesanan</h2>
-<form id="form">
-<label for="player">ID pemain / UID</label><input id="player" required maxlength="48" autocomplete="off" placeholder="Masukkan ID pemain">
-<div id="server-field" hidden><label for="server">Zone ID / Server</label><input id="server" maxlength="48" placeholder="Masukkan Zone ID / Server" autocomplete="off"></div>
-<label for="product">Nominal top up</label><select id="product" required><option value="">Pilih nominal</option></select>
-<label for="name">Nama pelanggan</label><input id="name" required maxlength="120" autocomplete="name" placeholder="Nama kamu">
-<label for="phone">Nomor WhatsApp</label><input id="phone" required maxlength="24" type="tel" autocomplete="tel" placeholder="08xxxxxxxxxx">
-<p class="note">Tidak perlu password akun, PIN atau kode OTP. Periksa ID pemain dengan teliti.</p>
-<label class="consent"><input type="checkbox" required><span>Saya telah membaca <a href="privasi.html" target="_blank" rel="noopener">kebijakan privasi</a> dan setuju data digunakan untuk memproses pesanan.</span></label>
-<div id="captcha"></div><button class="secondary" id="recover" type="button" hidden>Cek transaksi sebelumnya</button><p class="feedback" id="message" role="status"></p>
-<button class="primary" id="submit" type="submit" disabled>Buat transaksi <span>→</span></button>
-</form></section>
-<aside class="panel summary"><h2>Ringkasan top up</h2><dl><dt>Game</dt><dd id="sum-game">—</dd><dt>Jumlah</dt><dd id="sum-amount">—</dd><dt>Pembayaran</dt><dd>Belum dibayar</dd></dl><div class="total"><small>Harga akhir</small><strong><span id="sum-price">—</span></strong></div><p class="note">Pengisian top up diproses manual setelah pembayaran diverifikasi admin. Jangan membayar sebelum mendapat konfirmasi resmi.</p><a href="https://wa.me/6281213958463" target="_blank" rel="noopener noreferrer">Hubungi admin ↗</a></aside>
-</div></section>
-<section id="receipt" class="panel receipt" hidden aria-live="polite"><p class="eyebrow">PESANAN TERCATAT</p><h2>Transaksi berhasil dibuat.</h2><p>Hubungi admin untuk instruksi pembayaran. Jangan transfer sebelum instruksi dikonfirmasi.</p><div class="number" id="number"></div><dl><dt>Layanan</dt><dd id="receipt-service"></dd><dt>Total</dt><dd id="receipt-price"></dd><dt>Pembayaran</dt><dd id="receipt-payment"></dd><dt>Pesanan</dt><dd id="receipt-status"></dd></dl><button class="secondary" type="button" id="copy">Salin nomor pesanan</button><a id="contact" class="primary" target="_blank" rel="noopener noreferrer">Konfirmasi via WhatsApp <span>↗</span></a><button type="button" class="secondary" id="refresh">Perbarui status</button><button type="button" class="secondary" id="new-order">Buat transaksi baru</button><p class="feedback" id="copy-message" role="status"></p><a href="status.html">Cek status pesanan →</a></section>
-<noscript>Aktifkan JavaScript untuk mengajukan top up.</noscript>
-</main><footer>FANDIXD Digital Creative · Top Up Game</footer>
-</body></html>
+<section class="hero store-hero" aria-labelledby="store-title">
+<div>
+<p class="eyebrow">FANDIXD GAME STORE</p>
+<h1 id="store-title">Top up <em>game.</em></h1>
+<p>Pilih game favorit dan nominal top up di katalog FANDIXD. Lihat harga terbaru sebelum membayar, lalu ikuti proses checkout QRIS.</p>
+<a class="primary" href="https://omnisaku.com/toko/fandixd" rel="noopener noreferrer">Buka katalog &amp; top up <span aria-hidden="true">→</span></a>
+<p class="note">Katalog dan checkout dibuka di omnisaku.com/toko/fandixd, mitra pemrosesan pesanan FANDIXD.</p>
+</div>
+<aside class="checkout-info" aria-label="Informasi layanan">
+<h2>Belanja di katalog</h2>
+<ul><li>Nominal dan harga sesuai katalog mitra</li><li>Pembayaran QRIS melalui checkout mitra</li><li>Pengisian diproses setelah pembayaran terverifikasi, sesuai ketersediaan produk</li></ul>
+</aside>
+</section>
+<section aria-labelledby="how">
+<div class="section-title"><h2 id="how">Cara top up</h2></div>
+<div class="steps">
+<article class="panel step"><strong>1. Pilih game dan nominal</strong><p>Buka katalog, pilih produk yang tersedia, dan cek harga jual.</p></article>
+<article class="panel step"><strong>2. Isi ID dan bayar QRIS</strong><p>Pastikan ID pemain dan server benar. Bayar sesuai instruksi checkout.</p></article>
+<article class="panel step"><strong>3. Pantau pesanan</strong><p>Simpan nomor transaksi atau struk dan ikuti informasi status dari katalog.</p></article>
+</div>
+</section>
+<p class="note">Jangan berikan password akun game, PIN, atau kode OTP kepada siapa pun. Untuk pesanan baru, gunakan informasi pembayaran dari katalog resmi toko.</p>
+<section class="panel help" aria-label="Bantuan pelanggan">
+<div><h2>Butuh bantuan?</h2><p>Hubungi admin FANDIXD atau cek pesanan yang dibuat sebelum perubahan katalog.</p></div>
+<div class="help-links"><a href="https://wa.me/6281213958463" target="_blank" rel="noopener noreferrer">WhatsApp admin ↗</a><a href="status.html">Cek pesanan lama</a></div>
+</section>
+</main>
+<footer>FANDIXD Digital Creative · <a href="privasi.html">Kebijakan privasi</a></footer>
+</body>
+</html>
