@@ -23,7 +23,10 @@
 <link rel="stylesheet" href="nav35-admin.css?v=35">
 <script defer src="nav35-common.js?v=35"></script>
 <script defer src="nav35-admin.js?v=35"></script>
-<script defer src="admin35.js?v=35"></script>
+<link rel="stylesheet" href="page36-admin.css?v=36">
+<script defer src="page36-common.js?v=36"></script>
+<script defer src="page36-admin.js?v=36"></script>
+<script defer src="admin36.js?v=36"></script>
 </head>
 <body>
 <header><a class="brand" href="index.html">FANDI<span>XD</span><small>DIGITAL CREATIVE</small></a><button class="secondary" id="logout" hidden>Keluar</button></header>
@@ -47,6 +50,7 @@
 <button type="button" data-tab="media" aria-pressed="false">Media Manager</button>
 <button type="button" data-tab="theme" aria-pressed="false">Theme Manager</button>
 <button type="button" data-tab="navigation" aria-pressed="false">Navigation Manager</button>
+<button type="button" data-tab="pages" aria-pressed="false">Page Manager</button>
 <button type="button" data-tab="systems" aria-pressed="false">Sistem &amp; integrasi</button>
 <button type="button" data-tab="audit" aria-pressed="false">Aktivitas</button>
 </nav>
@@ -110,6 +114,15 @@
 <h3>Pratinjau menu</h3><div id="n35-preview" class="n35-preview" aria-label="Pratinjau menu geser"></div><p id="n35-count" class="muted"></p>
 <div class="n35-footer"><button type="button" class="secondary" id="n35-reload">Muat ulang</button><button type="button" class="secondary" id="n35-reset">Layout bawaan</button><button type="button" class="secondary" id="n35-restore">Pulihkan sebelumnya</button></div>
 <div id="n35-list" class="n35-list"></div><p id="n35-status" class="muted"></p><div class="n35-footer"><button type="button" class="secondary" id="n35-save">Simpan draft</button><button type="button" id="n35-publish">Terbitkan</button></div></div></section>
+<section data-screen="pages" hidden><div class="panel"><h2>Page Manager</h2><p class="muted">Buat halaman informasi tambahan, maksimum 60 halaman. Halaman transaksi bawaan tidak dapat diubah atau diarsipkan di sini.</p><p id="p36-notice" role="status" aria-live="polite"></p>
+<h3>Buat halaman baru</h3><div class="p36-create" id="p36-create-controls"><label class="p36-field">Judul<input id="p36-new-title" maxlength="100" placeholder="Contoh: Layanan Website"></label><label class="p36-field">Alamat halaman (slug)<input id="p36-new-slug" maxlength="40" placeholder="layanan-website" autocapitalize="none"></label><button type="button" id="p36-create">Buat draft</button></div>
+<div class="p36-footer"><button type="button" class="secondary" id="p36-refresh">Muat ulang daftar</button></div><div id="p36-list" class="p36-list"></div><p id="p36-status" class="muted"></p>
+<div id="p36-editor" hidden><hr><h3>Editor halaman</h3><p class="muted" id="p36-slug-view"></p><a id="p36-link" class="action-link" target="_blank" rel="noopener noreferrer" hidden>Lihat halaman publik ↗</a><div class="p36-grid"><div>
+<div id="p36-fields"><label class="p36-field">Judul halaman<input id="p36-title" maxlength="100"></label><label class="p36-field">Deskripsi<textarea id="p36-description" maxlength="300"></textarea></label><label class="p36-check"><input type="checkbox" id="p36-show_menu"> Tampilkan menu tambahan di beranda</label><label class="p36-field">Nama menu<input id="p36-menu_label" maxlength="40"></label><label class="p36-field">Urutan menu tambahan (1–999)<input id="p36-menu_order" type="number" min="1" max="999" step="1"></label></div>
+<div id="p36-blocks"></div><label class="p36-field">Jenis blok<select id="p36-kind"><option value="text">Teks</option><option value="banner">Pengumuman</option><option value="image">Gambar</option></select></label><button type="button" id="p36-add">+ Tambah blok</button></div>
+<div><h3>Pratinjau halaman</h3><div class="p36-preview" id="p36-preview"></div></div></div>
+<p id="p36-valid" class="p36-warning" role="status"></p>
+<div class="p36-footer"><button class="secondary" type="button" id="p36-reload-page">Muat ulang halaman</button><button class="secondary" type="button" id="p36-restore">Pulihkan versi lalu</button><button class="secondary" type="button" id="p36-save">Simpan draft</button><button type="button" id="p36-publish">Terbitkan</button></div><div class="p36-footer"><button class="secondary" type="button" id="p36-unpublish">Nonaktifkan publikasi</button><button class="secondary" type="button" id="p36-archive">Arsipkan halaman</button><button class="secondary" type="button" id="p36-unarchive">Pulihkan arsip</button></div></div></div></section>
 <section data-screen="systems" hidden>
 <h2 class="screen-title">Sistem &amp; integrasi</h2>
 <div class="panel"><h2>Worker nickname</h2><div class="mini-grid"><div><span class="muted">Heartbeat</span><strong id="worker-state">—</strong></div><div><span class="muted">Permintaan hari ini</span><strong id="worker-usage">—</strong></div></div><p id="worker-time" class="muted note"></p><p class="muted note">Heartbeat menandakan worker mengambil antrean. Tidak membuktikan setiap lookup berhasil. Jumlah permintaan mencakup metadata dan lookup.</p></div>
