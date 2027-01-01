@@ -1,0 +1,4 @@
+/* More specific than the earlier swipe-menu display rule. */
+header.header #nav>a.fdx35-hidden,
+header.header.fdx-nav27>#nav>a.fdx35-hidden,
+header.header.fdx-nav27>#nav>a.fdx32-hidden { display:none!important; }
