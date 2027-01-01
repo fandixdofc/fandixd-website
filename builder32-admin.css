@@ -1,0 +1,8 @@
+.b32-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:16px;align-items:start}
+.b32-card,.b32-fixed{border:1px solid #31465a;border-radius:12px;padding:14px;background:#121f30;margin:10px 0;overflow-wrap:anywhere}
+.b32-controls{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.b32-controls strong{flex:1;min-width:100px}
+.b32-field{display:grid;gap:6px;margin:12px 0}.b32-field input,.b32-field select,.b32-field textarea{width:100%;box-sizing:border-box;color:inherit;background:#0d1725;border:1px solid #415269;padding:10px;border-radius:8px}.b32-field textarea{min-height:90px;resize:vertical}
+.b32-fixed{color:#c7d8e9}.b32-off{opacity:.48;border-style:dashed}.b32-off small{display:block;color:#a8b9cd}
+#b32-preview .fdx32-block{margin:10px 0;padding:14px;gap:12px;pointer-events:none}#b32-preview .fdx32-block h2{font-size:1.15rem}#b32-preview .fdx32-block p{font-size:.85rem}
+.b32-buttons{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.b32-buttons button{flex:1;min-width:100px}
+@media(max-width:780px){.b32-grid{grid-template-columns:1fr}.b32-controls button{padding:8px}}

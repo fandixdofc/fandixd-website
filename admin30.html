@@ -11,7 +11,11 @@
 <link rel="stylesheet" href="cms31-admin.css?v=31">
 <script defer src="cms31-manifest.js?v=31"></script>
 <script defer src="cms31-admin.js?v=31"></script>
-<script defer src="admin31.js?v=31"></script>
+<link rel="stylesheet" href="builder32-public.css?v=32">
+<link rel="stylesheet" href="builder32-admin.css?v=32">
+<script defer src="builder32-common.js?v=32"></script>
+<script defer src="builder32-admin.js?v=32"></script>
+<script defer src="admin32.js?v=32"></script>
 </head>
 <body>
 <header><a class="brand" href="index.html">FANDI<span>XD</span><small>DIGITAL CREATIVE</small></a><button class="secondary" id="logout" hidden>Keluar</button></header>
@@ -31,6 +35,7 @@
 <button type="button" data-tab="packages" aria-pressed="false">Harga jasa</button>
 <button type="button" data-tab="games" aria-pressed="false">Game Store</button>
 <button type="button" data-tab="content" aria-pressed="false">Konten website</button>
+<button type="button" data-tab="builder" aria-pressed="false">Visual Builder</button>
 <button type="button" data-tab="systems" aria-pressed="false">Sistem &amp; integrasi</button>
 <button type="button" data-tab="audit" aria-pressed="false">Aktivitas</button>
 </nav>
@@ -71,6 +76,14 @@
 <div id="cms31-fields"></div><div class="panel cms31-sticky"><p id="cms31-dirty" class="muted note"></p><div class="cms31-actions"><button id="cms31-save" type="button" class="secondary">Simpan draft</button><button id="cms31-publish" type="button">Terbitkan</button></div></div>
 <div class="panel section-gap"><h2>Riwayat publikasi</h2><p class="muted">Pulihkan versi sebelumnya ke draft, lalu terbitkan setelah diperiksa.</p><div id="cms31-history"></div></div>
 </section>
+<section data-screen="builder" hidden>
+<div class="panel"><h2>Visual Website Builder</h2><p class="muted">Atur struktur beranda dan tambahkan blok ke halaman informasi. Pesanan, pembayaran, dan checkout tidak diubah. Teks bagian asli tetap diedit melalui Konten website.</p>
+<label for="b32-page">Halaman</label><select id="b32-page"><option value="">Pilih halaman</option></select>
+<div class="b32-buttons"><button id="b32-reload" type="button" class="secondary">Muat ulang</button><button id="b32-reset" type="button" class="secondary">Layout awal</button><button id="b32-restore" type="button" class="secondary">Pulihkan versi lalu</button></div>
+<p id="b32-notice" role="status" aria-live="polite"></p><p id="b32-dirty" class="muted"></p>
+<div class="b32-grid"><div><h3>Susunan blok</h3><div id="b32-list"></div><label for="b32-kind">Jenis blok baru</label><select id="b32-kind"><option value="text">Teks</option><option value="banner">Pengumuman</option><option value="image">Gambar</option></select><div class="b32-buttons"><button id="b32-add" type="button">+ Tambah blok</button></div></div>
+<div><h3>Pratinjau susunan</h3><div id="b32-preview"></div></div></div>
+<div class="b32-buttons"><button id="b32-save" type="button" class="secondary">Simpan draft</button><button id="b32-publish" type="button">Terbitkan</button></div></div></section>
 <section data-screen="systems" hidden>
 <h2 class="screen-title">Sistem &amp; integrasi</h2>
 <div class="panel"><h2>Worker nickname</h2><div class="mini-grid"><div><span class="muted">Heartbeat</span><strong id="worker-state">—</strong></div><div><span class="muted">Permintaan hari ini</span><strong id="worker-usage">—</strong></div></div><p id="worker-time" class="muted note"></p><p class="muted note">Heartbeat menandakan worker mengambil antrean. Tidak membuktikan setiap lookup berhasil. Jumlah permintaan mencakup metadata dan lookup.</p></div>
