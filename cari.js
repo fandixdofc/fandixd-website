@@ -20,7 +20,7 @@ function render() {
   let total = 0;
   for (const record of records) {
     const matches = (category === "all" || record.category === category) &&
-      words.every(word => record.text.includes(word));
+      words.every(word => normalize(record.card.textContent + " " + record.card.dataset.keywords).includes(word));
     record.card.hidden = !matches;
     if (matches) total++;
   }
@@ -46,3 +46,6 @@ reset.addEventListener("click", () => {
   input.focus();
 });
 render();
+
+
+document.addEventListener("fandixd:cms31-ready",render);

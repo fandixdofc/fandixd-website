@@ -4,11 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src https://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.supabase.co blob:; connect-src https://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Admin FANDIXD</title>
 <link rel="stylesheet" href="admin30.css?v=30">
 <script defer src="admin-config.js?v=30"></script>
-<script defer src="admin30.js?v=30"></script>
+<link rel="stylesheet" href="cms31-admin.css?v=31">
+<script defer src="cms31-manifest.js?v=31"></script>
+<script defer src="cms31-admin.js?v=31"></script>
+<script defer src="admin31.js?v=31"></script>
 </head>
 <body>
 <header><a class="brand" href="index.html">FANDI<span>XD</span><small>DIGITAL CREATIVE</small></a><button class="secondary" id="logout" hidden>Keluar</button></header>
@@ -59,8 +62,14 @@
 <div class="panel section-gap"><h2>Daftar nominal</h2><p class="muted">Harga jual referensi dari cache terakhir, bukan harga modal. Kelola harga final melalui Omnisaku.</p><div class="catalog-filters"><div><label for="game-filter">Game</label><select id="game-filter"><option value="">Semua game</option></select></div><div><label for="game-search">Cari nominal / wilayah</label><input id="game-search" type="search" placeholder="Contoh: Weekly, Indonesia" maxlength="100"></div></div><p id="game-results" class="muted note"></p><div class="table-wrap"><table><thead><tr><th>Game / wilayah</th><th>Nominal</th><th>Harga</th></tr></thead><tbody id="game-rows"></tbody></table></div></div>
 </section>
 <section data-screen="content" hidden>
-<h2 class="screen-title">Konten website</h2>
-<div class="panel"><p class="muted">Halaman FANDIXD menggunakan file statis GitHub Pages. Buka editor GitHub untuk mengubah isi, lalu commit perubahan. Login GitHub terpisah diperlukan; dashboard tidak menyimpan token GitHub.</p><div id="page-links" class="page-grid"></div></div>
+<h2 class="screen-title">Editor konten website</h2>
+<div class="panel"><p class="muted">Ubah teks, pilih atau unggah gambar, simpan sebagai draft, lalu terbitkan. Harga transaksi, tombol checkout dan konfigurasi sistem tetap terpisah.</p>
+<div class="cms31-toolbar"><div><label for="cms31-page">Halaman</label><select id="cms31-page"><option value="">Pilih halaman</option></select></div><div><label for="cms31-filter">Cari bagian konten</label><input id="cms31-filter" type="search" placeholder="Cari teks, bagian, atau gambar"></div></div>
+<div class="cms31-actions"><button type="button" id="cms31-reload" class="secondary">Muat ulang</button><a id="cms31-view" class="action-link" target="_blank" rel="noopener noreferrer" hidden>Lihat halaman ↗</a></div>
+<p class="muted note" id="cms31-published"></p><p id="cms31-info" role="status" aria-live="polite"></p>
+</div>
+<div id="cms31-fields"></div><div class="panel cms31-sticky"><p id="cms31-dirty" class="muted note"></p><div class="cms31-actions"><button id="cms31-save" type="button" class="secondary">Simpan draft</button><button id="cms31-publish" type="button">Terbitkan</button></div></div>
+<div class="panel section-gap"><h2>Riwayat publikasi</h2><p class="muted">Pulihkan versi sebelumnya ke draft, lalu terbitkan setelah diperiksa.</p><div id="cms31-history"></div></div>
 </section>
 <section data-screen="systems" hidden>
 <h2 class="screen-title">Sistem &amp; integrasi</h2>
@@ -73,3 +82,4 @@
 </main>
 <footer>FANDIXD — Creative Without Limits.</footer>
 </body></html>
+
