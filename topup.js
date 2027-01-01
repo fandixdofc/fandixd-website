@@ -34,7 +34,7 @@ async function api(data){
 }
 async function catalog(){
  try{const data=await api({action:"catalog"});if(!Array.isArray(data.products))throw Error("invalid");
- products=data.products.filter(p=>p&&games.includes(p.game)&&/^[a-z0-9_-]{2,48}$/.test(p.sku)&&Number.isInteger(p.nominal)&&p.nominal>0&&Number.isInteger(p.price_idr)&&p.price_idr>0&&typeof p.requires_server==="boolean"&&["Diamond","UC","Token","Genesis Crystal"].includes(p.unit));
+ products=data.products.filter(p=>p&&games.includes(p.game)&&/^[a-z0-9_-]{2,48}$/.test(p.sku)&&Number.isInteger(p.nominal)&&p.nominal>0&&Number.isInteger(p.price_idr)&&p.price_idr>0&&typeof p.requires_server==="boolean"&&["Diamond","UC","Token","Genesis Crystal","Weekly Diamond Pass"].includes(p.unit));
  $("catalog-message").textContent=products.length?"Pilih nominal dengan harga yang tercantum.":"Belum ada produk aktif. Hubungi admin.";options();
  }catch{$("catalog-message").textContent="Katalog belum tersedia. Muat ulang atau hubungi admin.";products=[];options();}
 }
