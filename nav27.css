@@ -1,0 +1,131 @@
+/* FANDIXD 27.1 — horizontal navigation; only active after nav27.js succeeds */
+header.header.fdx-nav27 {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 50;
+  display: grid !important;
+  grid-template-areas: "brand menu controls";
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  justify-content: stretch;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  height: auto !important;
+  min-height: 74px;
+  padding: 12px clamp(16px, 4vw, 60px) !important;
+  box-sizing: border-box;
+  background: #080e19f5;
+  border-bottom: 1px solid #1d3b55;
+  box-shadow: 0 5px 24px #0003;
+}
+header.header.fdx-nav27 > .brand { grid-area: brand; justify-self: start; }
+header.header.fdx-nav27 > #menuToggle { display: none !important; }
+header.header.fdx-nav27 > #nav {
+  grid-area: menu;
+  display: flex !important;
+  flex-flow: row nowrap !important;
+  position: static !important;
+  inset: auto !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  gap: 7px !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+  padding: 4px 2px 6px !important;
+  margin: 0 !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #2a607f transparent;
+  scroll-padding-inline: 3px;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  clip-path: none !important;
+  pointer-events: auto !important;
+  transition: none !important;
+}
+header.header.fdx-nav27 > #nav::-webkit-scrollbar { height: 3px; }
+header.header.fdx-nav27 > #nav::-webkit-scrollbar-thumb { background: #2a607f; border-radius: 5px; }
+header.header.fdx-nav27 > #nav > a {
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px;
+  width: auto !important;
+  min-height: 42px;
+  padding: 9px 14px !important;
+  margin: 0 !important;
+  border: 1px solid #203b54 !important;
+  border-radius: 9px !important;
+  background: #101c2a !important;
+  color: #d2e0f0 !important;
+  font: 500 13px/1.3 Poppins, system-ui, sans-serif !important;
+  white-space: nowrap;
+  text-decoration: none !important;
+  letter-spacing: 0 !important;
+  box-shadow: none !important;
+  box-sizing: border-box;
+}
+header.header.fdx-nav27 > #nav > a::after,
+header.header.fdx-nav27 > #nav > a::before { content: none !important; }
+header.header.fdx-nav27 > #nav > a.fdx-game {
+  background: linear-gradient(115deg,#0f344b,#124b66) !important;
+  border-color: #42c8ee !important;
+  color: #87e9ff !important;
+  font-weight: 700 !important;
+}
+header.header.fdx-nav27 > #nav > a[aria-current],
+header.header.fdx-nav27 > #nav > a:hover {
+  border-color: #58d6ff !important;
+  background: #173e53 !important;
+  color: #90edff !important;
+}
+header.header.fdx-nav27 > #nav > a:focus-visible,
+header.header.fdx-nav27 .fdx-menu-controls button:focus-visible {
+  outline: 2px solid #70e7ff; outline-offset: 1px;
+}
+.fdx-menu-controls {
+  grid-area: controls;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+}
+header.header.fdx-nav27 .fdx-menu-controls button {
+  display: grid; place-items: center;
+  width: 38px; height: 38px;
+  padding: 0; border: 1px solid #274a65;
+  border-radius: 9px; background: #102333;
+  color: #79e6ff; font: 600 23px/1 system-ui,sans-serif;
+  cursor: pointer; box-sizing: border-box;
+}
+header.header.fdx-nav27 .fdx-menu-controls button:disabled { opacity: .35; cursor: default; }
+html:has(header.header.fdx-nav27) { scroll-padding-top: 90px; }
+@media (max-width: 760px) {
+  header.header.fdx-nav27 {
+    grid-template-areas: "brand controls" "menu menu";
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 9px;
+    padding: 12px 15px 6px !important;
+    min-height: 0;
+  }
+  header.header.fdx-nav27 > #nav { padding: 2px 2px 7px !important; }
+  header.header.fdx-nav27 > #nav > a { min-height: 40px; font-size: 12px !important; padding: 9px 12px !important; }
+  header.header.fdx-nav27 .fdx-menu-controls button { width: 34px; height: 34px; }
+  html:has(header.header.fdx-nav27) { scroll-padding-top: 132px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  header.header.fdx-nav27 > #nav > a { transition: background-color .15s, border-color .15s, color .15s; }
+}
