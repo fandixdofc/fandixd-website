@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src https://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Admin FANDIXD</title>
+<link rel="stylesheet" href="admin30.css?v=30">
+<script defer src="admin-config.js?v=30"></script>
+<script defer src="admin30.js?v=30"></script>
+</head>
+<body>
+<header><a class="brand" href="index.html">FANDI<span>XD</span><small>DIGITAL CREATIVE</small></a><button class="secondary" id="logout" hidden>Keluar</button></header>
+<main>
+<section id="login" class="login panel">
+<p class="eyebrow">ADMIN FANDIXD</p><h1>Masuk<span>.</span></h1>
+<p class="muted">Masuk ke pusat pengelolaan website FANDIXD.</p>
+<form id="login-form"><label for="email">Email admin</label><input type="email" id="email" autocomplete="username" required><label for="password">Kata sandi</label><input type="password" id="password" autocomplete="current-password" required><button id="login-button" type="submit">Masuk dashboard</button></form>
+</section>
+<section id="dashboard" hidden>
+<div class="heading"><div><p class="eyebrow">ADMIN FANDIXD</p><h1>Admin Center<span>.</span></h1><p class="muted">Kelola website, pesanan, pembayaran dan Game Store.</p></div><button id="reload" class="secondary">Muat ulang</button></div>
+<div class="workspace">
+<nav class="admin-nav" aria-label="Menu admin">
+<button type="button" data-tab="overview" aria-pressed="true">Ringkasan</button>
+<button type="button" data-tab="orders" aria-pressed="false">Pesanan jasa</button>
+<button type="button" data-tab="payments" aria-pressed="false">Pembayaran</button>
+<button type="button" data-tab="packages" aria-pressed="false">Harga jasa</button>
+<button type="button" data-tab="games" aria-pressed="false">Game Store</button>
+<button type="button" data-tab="content" aria-pressed="false">Konten website</button>
+<button type="button" data-tab="systems" aria-pressed="false">Sistem &amp; integrasi</button>
+<button type="button" data-tab="audit" aria-pressed="false">Aktivitas</button>
+</nav>
+<div class="screens">
+<div data-screen="overview">
+<h2 class="screen-title">Ringkasan bisnis</h2>
+<div class="stats"><div class="panel"><span>Total pesanan</span><strong id="total">—</strong></div><div class="panel"><span>Menunggu</span><strong id="pending">—</strong></div><div class="panel"><span>Dalam proses</span><strong id="active">—</strong></div><div class="panel"><span>Selesai</span><strong id="completed">—</strong></div></div>
+<div class="stats figures"><div class="panel"><span>Nilai pesanan belum dibayar</span><strong id="quoted-total">—</strong></div><div class="panel"><span>Custom belum ditawar</span><strong id="unquoted">—</strong></div><div class="panel"><span>Pendapatan terverifikasi</span><strong class="revenue-label">Belum aktif</strong><span>Menunggu integrasi Midtrans produksi.</span></div></div>
+<div class="panel"><h2>Operasional Game Store</h2><div class="mini-grid"><div><span class="muted">Katalog</span><strong id="quick-catalog">—</strong></div><div><span class="muted">Worker nickname</span><strong id="quick-worker">—</strong></div><div><span class="muted">Komisi reseller</span><a href="https://omnisaku.com/member?tab=reseller" target="_blank" rel="noopener noreferrer">Buka Omnisaku ↗</a></div></div><p id="monitor-time" class="muted note"></p></div>
+</div>
+<section class="panel orders" id="order-section" data-screen="orders" hidden>
+<div class="section-heading"><h2>Daftar pesanan</h2><button id="export" class="secondary" type="button">Ekspor CSV</button></div>
+<form id="filters" class="filters"><div><label for="query">Cari pesanan</label><input id="query" maxlength="120" placeholder="Nomor, nama, atau layanan"></div><div><label for="filter">Status pengerjaan</label><select id="filter"><option value="all">Semua status</option></select></div><button type="submit">Cari</button></form>
+<p class="muted note">Status pembayaran hanya dapat dilihat. Simulasi Midtrans tidak mengubah pesanan pelanggan.</p>
+<p id="result-info" class="muted"></p><div id="orders"></div>
+<div class="pagination"><button class="secondary" id="prev">Sebelumnya</button><span id="page"></span><button class="secondary" id="next">Berikutnya</button></div>
+</section>
+<section class="panel" id="package-section" data-screen="packages" hidden><h2>Pengaturan harga paket</h2><p class="muted">Simpan draft harga baru. Harga aktif di website dan server tidak berubah sampai sinkronisasi katalog berikutnya.</p><div id="packages"></div></section>
+<section class="panel" id="audit-section" data-screen="audit" hidden><h2>Riwayat aktivitas</h2><p class="muted">50 perubahan terakhir: status pengerjaan, draft harga, dan penawaran custom.</p><div id="audit"></div></section>
+<section data-screen="payments" hidden>
+<h2 class="screen-title">Pembayaran</h2>
+<div class="panel"><h2>Status pembayaran jasa</h2><p class="muted">Jumlah pesanan menurut data database, bukan saldo bank atau pendapatan terverifikasi.</p><div id="payment-counts" class="mini-grid"></div></div>
+<div class="panel section-gap"><h2>Midtrans Sandbox</h2><p class="muted">Transaksi simulasi, bukan uang sungguhan.</p><div id="sandbox-counts" class="mini-grid"></div><div class="link-row"><a href="bayar-uji.html" target="_blank" rel="noopener noreferrer">Halaman uji ↗</a><a href="https://dashboard.midtrans.com/" target="_blank" rel="noopener noreferrer">Dashboard Midtrans ↗</a></div></div>
+<div class="panel section-gap"><h2>QRIS Game Store</h2><p class="muted">Pembayaran, transaksi katalog reseller, saldo dan pencairan komisi dikelola Omnisaku. Belum ada integrasi status atau komisi langsung untuk skema ini.</p><a class="action-link" href="https://omnisaku.com/member?tab=reseller" target="_blank" rel="noopener noreferrer">Buka saldo dan komisi ↗</a></div>
+</section>
+<section data-screen="games" hidden>
+<h2 class="screen-title">Game Store</h2>
+<div class="panel"><div class="mini-grid"><div><span class="muted">Produk di cache</span><strong id="game-count">—</strong></div><div><span class="muted">Kondisi katalog</span><strong id="game-state">—</strong></div></div><p class="muted note" id="game-sync"></p><p class="muted note" id="game-error"></p><div class="link-row"><a href="https://omnisaku.com/member?tab=reseller" target="_blank" rel="noopener noreferrer">Kelola harga &amp; komisi ↗</a><a href="https://omnisaku.com/toko/fandixd" target="_blank" rel="noopener noreferrer">Katalog reseller ↗</a><a href="game-status.html" target="_blank" rel="noopener noreferrer">Tracker pelanggan ↗</a><a href="topup.html" target="_blank" rel="noopener noreferrer">Buka toko ↗</a></div></div>
+<div class="panel section-gap"><h2>Daftar nominal</h2><p class="muted">Harga jual referensi dari cache terakhir, bukan harga modal. Kelola harga final melalui Omnisaku.</p><div class="catalog-filters"><div><label for="game-filter">Game</label><select id="game-filter"><option value="">Semua game</option></select></div><div><label for="game-search">Cari nominal / wilayah</label><input id="game-search" type="search" placeholder="Contoh: Weekly, Indonesia" maxlength="100"></div></div><p id="game-results" class="muted note"></p><div class="table-wrap"><table><thead><tr><th>Game / wilayah</th><th>Nominal</th><th>Harga</th></tr></thead><tbody id="game-rows"></tbody></table></div></div>
+</section>
+<section data-screen="content" hidden>
+<h2 class="screen-title">Konten website</h2>
+<div class="panel"><p class="muted">Halaman FANDIXD menggunakan file statis GitHub Pages. Buka editor GitHub untuk mengubah isi, lalu commit perubahan. Login GitHub terpisah diperlukan; dashboard tidak menyimpan token GitHub.</p><div id="page-links" class="page-grid"></div></div>
+</section>
+<section data-screen="systems" hidden>
+<h2 class="screen-title">Sistem &amp; integrasi</h2>
+<div class="panel"><h2>Worker nickname</h2><div class="mini-grid"><div><span class="muted">Heartbeat</span><strong id="worker-state">—</strong></div><div><span class="muted">Permintaan hari ini</span><strong id="worker-usage">—</strong></div></div><p id="worker-time" class="muted note"></p><p class="muted note">Heartbeat menandakan worker mengambil antrean. Tidak membuktikan setiap lookup berhasil. Jumlah permintaan mencakup metadata dan lookup.</p></div>
+<div class="panel section-gap"><h2>Panel layanan</h2><div class="page-grid" id="service-links"></div><p class="muted note">Status bot WhatsApp dan Telegram belum dilaporkan melalui API monitoring; periksa panel hosting atau log bot.</p></div>
+</section>
+</div></div>
+</section>
+<p id="message" role="status" aria-live="polite"></p>
+</main>
+<footer>FANDIXD — Creative Without Limits.</footer>
+</body></html>
