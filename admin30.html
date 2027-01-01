@@ -17,7 +17,10 @@
 <script defer src="builder33-admin.js?v=33"></script>
 <link rel="stylesheet" href="media33.css?v=33">
 <script defer src="media33.js?v=33"></script>
-<script defer src="admin33.js?v=33"></script>
+<link rel="stylesheet" href="theme34-admin.css?v=34">
+<script defer src="theme34-common.js?v=34"></script>
+<script defer src="theme34-admin.js?v=34"></script>
+<script defer src="admin34.js?v=34"></script>
 </head>
 <body>
 <header><a class="brand" href="index.html">FANDI<span>XD</span><small>DIGITAL CREATIVE</small></a><button class="secondary" id="logout" hidden>Keluar</button></header>
@@ -39,6 +42,7 @@
 <button type="button" data-tab="content" aria-pressed="false">Konten website</button>
 <button type="button" data-tab="builder" aria-pressed="false">Visual Builder</button>
 <button type="button" data-tab="media" aria-pressed="false">Media Manager</button>
+<button type="button" data-tab="theme" aria-pressed="false">Theme Manager</button>
 <button type="button" data-tab="systems" aria-pressed="false">Sistem &amp; integrasi</button>
 <button type="button" data-tab="audit" aria-pressed="false">Aktivitas</button>
 </nav>
@@ -88,6 +92,15 @@
 <div><h3>Pratinjau susunan</h3><div id="b32-preview"></div></div></div>
 <div class="b32-buttons"><button id="b32-save" type="button" class="secondary">Simpan draft</button><button id="b32-publish" type="button">Terbitkan</button></div></div></section>
 <section data-screen="media" hidden><div class="panel"><h2>Media Manager</h2><p class="muted">Kelola gambar website dan gunakan kembali di Konten website atau Visual Builder. Arsip tidak menghapus file maupun gambar yang sudah terbit.</p><div id="m33-root"></div></div></section>
+<section data-screen="theme" hidden><div class="panel"><h2>Theme Manager</h2><p class="muted">Atur palet, font dan bentuk kartu website. Pengaturan hanya mengubah tampilan; checkout dan status transaksi tetap berfungsi.</p><p id="t34-published" class="muted"></p><p id="t34-notice" role="status" aria-live="polite"></p>
+<div class="t34-grid"><div id="t34-controls"><label class="t34-check"><input type="checkbox" id="t34-enabled"> Gunakan tema kustom</label>
+<h3>Pilih tema</h3><div class="t34-presets"><button class="secondary" type="button" data-t34-preset="original">Asli FANDIXD</button><button class="secondary" type="button" data-t34-preset="ocean"><span class="t34-swatch t34-ocean"></span>Ocean Neon</button><button class="secondary" type="button" data-t34-preset="violet"><span class="t34-swatch t34-violet"></span>Violet Night</button><button class="secondary" type="button" data-t34-preset="emerald"><span class="t34-swatch t34-emerald"></span>Emerald</button><button class="secondary" type="button" data-t34-preset="crimson"><span class="t34-swatch t34-crimson"></span>Crimson</button><button class="secondary" type="button" data-t34-preset="amber"><span class="t34-swatch t34-amber"></span>Amber</button></div>
+<h3>Warna kustom</h3><div class="t34-colors"><label class="t34-field">Latar<input id="t34-bg" type="color" value="#080e19"></label><label class="t34-field">Panel<input id="t34-surface" type="color" value="#111d2d"></label><label class="t34-field">Aksen<input id="t34-accent" type="color" value="#5ee4ff"></label></div>
+<p id="t34-contrast" class="muted" role="status"></p>
+<label class="t34-field">Font<select id="t34-font"><option value="original">Font asli halaman</option><option value="system">System UI</option><option value="arial">Arial</option><option value="serif">Georgia</option><option value="mono">Monospace</option></select></label>
+<label class="t34-field">Sudut kartu<select id="t34-radius"><option value="original">Asli</option><option value="sharp">Tegas</option><option value="soft">Lembut</option><option value="round">Membulat</option></select></label></div>
+<div><h3>Pratinjau tema</h3><div class="t34-preview" id="t34-preview"><small>FANDIXD DIGITAL CREATIVE</small><h3>Solusi digital<span>.</span></h3><p>Website, desain, video editing dan top up game.</p><div class="t34-sample"><strong>Layanan website</strong><p>Contoh kartu dengan warna tema pilihan.</p><span class="t34-demo">Lihat layanan</span></div></div><p class="muted" id="t34-preview-note"></p></div></div>
+<p class="muted" id="t34-status"></p><div class="t34-actions"><button class="secondary" type="button" id="t34-reload">Muat ulang</button><button class="secondary" type="button" id="t34-restore">Pulihkan sebelumnya</button><button class="secondary" type="button" id="t34-save">Simpan draft</button><button type="button" id="t34-publish">Terbitkan</button></div></div></section>
 <section data-screen="systems" hidden>
 <h2 class="screen-title">Sistem &amp; integrasi</h2>
 <div class="panel"><h2>Worker nickname</h2><div class="mini-grid"><div><span class="muted">Heartbeat</span><strong id="worker-state">—</strong></div><div><span class="muted">Permintaan hari ini</span><strong id="worker-usage">—</strong></div></div><p id="worker-time" class="muted note"></p><p class="muted note">Heartbeat menandakan worker mengambil antrean. Tidak membuktikan setiap lookup berhasil. Jumlah permintaan mencakup metadata dan lookup.</p></div>

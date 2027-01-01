@@ -1,0 +1,21 @@
+/* Theme override is inactive until a validated, published theme arrives. */
+html.fdx34-active{--bg:var(--fdx34-bg);--panel:var(--fdx34-surface);--surface:var(--fdx34-surface);--line:color-mix(in srgb,var(--fdx34-accent) 24%,var(--fdx34-surface));--text:#f2f7ff;--muted:#bac8da;--cyan:var(--fdx34-accent)}
+html.fdx34-active body{background:radial-gradient(ellipse at 72% 0%,color-mix(in srgb,var(--fdx34-accent) 13%,var(--fdx34-bg)),transparent 52%),var(--fdx34-bg);color:#f2f7ff}
+html.fdx34-active :is(header.header,header.header.fdx-nav27,body>header){background:var(--fdx34-bg);border-color:var(--line)}
+html.fdx34-active :is(.brand-word>span,.brand-icon,.eyebrow,.kicker,.tiny-label,.dot,.hero-lead strong,.card-meta,.card-body>a,.portfolio-info>span,.portfolio-intro b,.gallery-caption b,.gallery-note a,.footer>a:last-child){color:var(--fdx34-accent)}
+html.fdx34-active .gradient-text{background:linear-gradient(100deg,#f8fcff,var(--fdx34-accent));background-clip:text;-webkit-background-clip:text;color:transparent;filter:none}
+html.fdx34-active.fdx34-font body,html.fdx34-active.fdx34-font :is(h1,h2,h3,h4,button,input,textarea,select,.eyebrow,.kicker,.tiny-label,.card-meta,.card-body h3,.portfolio-info h3){font-family:var(--fdx34-font)}
+html.fdx34-info :is(.service-card,.portfolio-item,.portfolio-intro,.why-panel,.contact-card,.value-list>div,.fdx32-block,.fdx32-banner,.card,.faq-item,.contact-item,.promo-card,.package-card){background:var(--fdx34-surface);border-color:var(--line)}
+html.fdx34-info :is(.hero-desc,.section-head p,.about-copy>p,.card-body p,.portfolio-info p,.portfolio-intro p,.why-panel>div:first-child>p,.why-points small,.fdx32-block p){color:#bac8da}
+html.fdx34-info :is(.btn.primary,.fdx32-cta){background:var(--fdx34-accent);color:#07111d!important;box-shadow:none}
+html.fdx34-info .btn.outline{border-color:var(--fdx34-accent);background:var(--fdx34-surface);color:#f2f7ff}
+html.fdx34-home .services{background:var(--fdx34-bg)}
+html.fdx34-home :is(.ambient-a,.ambient-b,.hero-halo,.page-progress){background:var(--fdx34-accent)}
+html.fdx34-home :is(.hero-ring,.hero-image-frame,.brand-icon,.hero-brand-card,.float-chip){border-color:var(--fdx34-accent)}
+html.fdx34-home :is(.hero-brand-card,.float-chip){background:var(--fdx34-surface)}
+html.fdx34-home .nav>a:hover,html.fdx34-home .nav-cta span{color:var(--fdx34-accent)}
+html.fdx34-topup :is(.panel,.hero-detail,.package,.mobile-bar){background:var(--fdx34-surface);border-color:var(--line)}
+html.fdx34-topup .package[aria-pressed=true]{background:color-mix(in srgb,var(--fdx34-accent) 13%,var(--fdx34-surface));border-color:var(--fdx34-accent)}
+html.fdx34-topup .primary:not(.disabled){background:var(--fdx34-accent);color:#07111d}
+html.fdx34-radius.fdx34-info :is(.service-card,.portfolio-item,.portfolio-intro,.why-panel,.contact-card,.fdx32-block,.card,.faq-item,.contact-item,.promo-card,.package-card,.btn){border-radius:var(--fdx34-radius)}
+html.fdx34-radius.fdx34-topup :is(.panel,.game,.package,.hero,.hero-detail){border-radius:var(--fdx34-radius)}
