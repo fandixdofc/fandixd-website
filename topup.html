@@ -6,7 +6,8 @@
 <meta name="description" content="Pilih paket top up game FANDIXD dan lanjutkan pembayaran resmi lewat QRIS.">
 <title>Top Up Game | FANDIXD Game Store</title>
 <link rel="stylesheet" href="topup27.css?v=27">
-<script src="topup26.js?v=26" defer></script>
+<link rel="stylesheet" href="topup28.css?v=28">
+<script src="topup28.js?v=28" defer></script>
 </head>
 <body>
 <header><nav><a class="brand" href="index.html">FANDI<span>XD</span><small>DIGITAL CREATIVE</small></a><div class="nav"><a href="index.html">Beranda</a><a href="status.html">Pesanan lama</a></div></nav></header>
@@ -17,6 +18,13 @@
 <div class="products panel">
 <div class="section-top"><div><h2 id="package-title">Pilih nominal</h2><p class="muted" id="price-date" role="status">Memuat harga katalog...</p></div><a id="all-game" href="https://omnisaku.com/toko/fandixd?jenis=game" rel="noopener noreferrer">Katalog lengkap ↗</a></div>
 <div class="filters"><label>Wilayah / jenis<select id="region"></select></label><label>Cari nominal<input type="search" id="query" placeholder="Contoh: 50, Weekly, UC"></label><label>Urutkan<select id="sort"><option value="asc">Harga terendah</option><option value="desc">Harga tertinggi</option></select></label></div>
+<section id="nick-panel" class="nick-panel" hidden aria-labelledby="nick-heading">
+<h3 id="nick-heading">Cek nickname Free Fire</h3>
+<p class="muted small">Opsional. Pilih nominal dulu, lalu cek UID akun milikmu. UID dikirim melalui FANDIXD ke Omnisaku hanya saat tombol cek ditekan. Data antrean disimpan sementara (beberapa menit).</p>
+<div class="nick-input"><label for="nick-target">User ID / UID</label><div><input id="nick-target" inputmode="numeric" type="text" autocomplete="off" maxlength="20" placeholder="Masukkan UID Free Fire"><button id="nick-check" type="button" disabled>Cek nickname</button></div></div>
+<p id="nick-result" class="nick-result" role="status" aria-live="polite">Pilih nominal untuk mulai pengecekan.</p>
+<p class="muted small">Hasil cek tidak otomatis mengisi checkout. Masukkan kembali UID yang sama di Omnisaku dan pastikan benar sebelum bayar.</p>
+</section>
 <p class="muted" id="count" role="status"></p><div id="packages" class="package-grid" role="group" aria-label="Pilihan nominal"></div>
 <p class="muted small">Harga referensi hasil sinkronisasi katalog toko. Harga akhir, ketersediaan dan biaya pembayaran dikonfirmasi di checkout.</p>
 </div>
@@ -31,5 +39,5 @@
 <p id="error" class="muted" role="status" hidden>Harga sementara belum dapat diperbarui. <a href="https://omnisaku.com/toko/fandixd?jenis=game">Buka katalog langsung.</a></p>
 <noscript><p>Aktifkan JavaScript untuk memilih nominal, atau <a href="https://omnisaku.com/toko/fandixd?jenis=game">buka katalog lengkap.</a></p></noscript>
 <section class="help panel"><div><h2>Butuh bantuan?</h2><p class="muted">Sertakan nomor invoice apabila mengalami kendala.</p></div><a href="https://wa.me/6281213958463" target="_blank" rel="noopener noreferrer">WhatsApp admin ↗</a></section>
-</main><div id="mobile-bar" class="mobile-bar" hidden><div><small>Harga referensi</small><strong id="mobile-price">—</strong></div><a id="mobile-checkout" class="primary" rel="noopener noreferrer">Bayar QRIS →</a></div><footer>FANDIXD Digital Creative · <a href="privasi.html">Kebijakan privasi</a></footer>
+</main><div id="mobile-bar" class="mobile-bar" hidden><div><small>Harga referensi</small><strong id="mobile-price">—</strong></div><a id="mobile-nick" class="mobile-nick" href="#nick-panel" hidden>Cek ID</a><a id="mobile-checkout" class="primary" rel="noopener noreferrer">Bayar QRIS →</a></div><footer>FANDIXD Digital Creative · <a href="privasi.html">Kebijakan privasi</a></footer>
 </body></html>
