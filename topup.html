@@ -1,54 +1,35 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080e19">
-<meta name="description" content="Top up game di FANDIXD Game Store melalui katalog resmi toko kami. Cek nominal, harga terbaru, dan pembayaran QRIS.">
+<meta name="description" content="Pilih paket top up game FANDIXD dan lanjutkan pembayaran resmi lewat QRIS.">
 <title>Top Up Game | FANDIXD Game Store</title>
-<link rel="stylesheet" href="topup.css">
-<style>
-.store-hero{align-items:stretch;gap:24px}.store-hero>div:first-child{max-width:640px;display:flex;flex-direction:column;justify-content:center}
-.store-hero .primary{max-width:320px;margin-top:24px;min-height:52px;text-align:center}.store-hero .note{margin-top:12px!important;font-size:12px}
-.checkout-info{align-self:center;flex:0 1 290px;background:#091727a8;border:1px solid #31546b;border-radius:16px;padding:22px}
-.checkout-info h2{font-size:19px;margin-bottom:12px}.checkout-info ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;color:#c7d8eb}
-.checkout-info li{display:flex;gap:10px;align-items:flex-start;font-size:14px}.checkout-info li::before{content:"✓";color:var(--cyan);font-weight:800}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:25px}
-.step{padding:20px}.step strong{display:block;font-size:16px;margin-bottom:6px}.step p{margin:0;color:var(--muted);font-size:14px}
-.help{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:22px}.help h2{margin-bottom:5px}.help p{margin:0;color:var(--muted);font-size:14px}.help-links{display:flex;flex-wrap:wrap;gap:10px;flex-shrink:0}.help-links a{border:1px solid var(--line);border-radius:10px;padding:11px 14px;font-weight:700;font-size:13px}
-@media(max-width:760px){.store-hero{flex-direction:column;gap:20px}.store-hero .primary{max-width:none}.checkout-info{flex:auto;width:100%;padding:16px}.steps{grid-template-columns:1fr;gap:10px}.help{flex-direction:column;align-items:stretch}.help-links{flex-shrink:1}.help-links a{flex:1;text-align:center}}
-</style>
+<link rel="stylesheet" href="topup25.css?v=25">
+<script src="topup25-data.js?v=25" defer></script><script src="topup25.js?v=25" defer></script>
 </head>
 <body>
-<header><nav><a class="brand" href="index.html">FANDI<span>XD</span><small>DIGITAL CREATIVE</small></a><div class="navlinks"><a href="index.html">Beranda</a><a href="status.html">Pesanan lama</a></div></nav></header>
+<header><nav><a class="brand" href="index.html">FANDI<span>XD</span><small>DIGITAL CREATIVE</small></a><div class="nav"><a href="index.html">Beranda</a><a href="status.html">Pesanan lama</a></div></nav></header>
 <main>
-<section class="hero store-hero" aria-labelledby="store-title">
-<div>
-<p class="eyebrow">FANDIXD GAME STORE</p>
-<h1 id="store-title">Top up <em>game.</em></h1>
-<p>Pilih game favorit dan nominal top up di katalog FANDIXD. Lihat harga terbaru sebelum membayar, lalu ikuti proses checkout QRIS.</p>
-<a class="primary" href="https://omnisaku.com/toko/fandixd" rel="noopener noreferrer">Buka katalog &amp; top up <span aria-hidden="true">→</span></a>
-<p class="note">Katalog dan checkout dibuka di omnisaku.com/toko/fandixd, mitra pemrosesan pesanan FANDIXD.</p>
+<section class="hero"><div><p class="eyebrow">FANDIXD GAME STORE</p><h1>Top up <em>game.</em></h1><p>Pilih game, nominal, dan harga. Selesaikan pembayaran QRIS melalui checkout resmi mitra FANDIXD.</p></div><div class="hero-detail"><span class="pulse"></span><strong>Checkout QRIS</strong><small>Diproses oleh Omnisaku</small></div></section>
+<section aria-labelledby="game-title"><h2 id="game-title">Pilih game</h2><div class="games" id="games" role="group" aria-label="Daftar game"></div></section>
+<section class="shop" aria-labelledby="package-title">
+<div class="products panel">
+<div class="section-top"><div><h2 id="package-title">Pilih nominal</h2><p class="muted" id="price-date"></p></div><a id="all-game" href="https://omnisaku.com/toko/fandixd?jenis=game" rel="noopener noreferrer">Katalog lengkap ↗</a></div>
+<div class="filters"><label>Wilayah / jenis<select id="region"></select></label><label>Cari nominal<input type="search" id="query" placeholder="Contoh: 50, Weekly, UC"></label><label>Urutkan<select id="sort"><option value="asc">Harga terendah</option><option value="desc">Harga tertinggi</option></select></label></div>
+<p class="muted" id="count" role="status"></p><div id="packages" class="package-grid" role="group" aria-label="Pilihan nominal"></div>
+<p class="muted small">Harga referensi dari katalog toko. Harga akhir, ketersediaan dan biaya pembayaran dikonfirmasi di checkout.</p>
 </div>
-<aside class="checkout-info" aria-label="Informasi layanan">
-<h2>Belanja di katalog</h2>
-<ul><li>Nominal dan harga sesuai katalog mitra</li><li>Pembayaran QRIS melalui checkout mitra</li><li>Pengisian diproses setelah pembayaran terverifikasi, sesuai ketersediaan produk</li></ul>
+<aside class="panel summary">
+<h2>Ringkasan pesanan</h2><dl><dt>Game</dt><dd id="sum-game">—</dd><dt>Wilayah / jenis</dt><dd id="sum-region">—</dd><dt>Nominal</dt><dd id="sum-name">Pilih nominal</dd><dt>Pembayaran</dt><dd>QRIS</dd></dl>
+<div class="total"><small>Harga referensi</small><strong id="sum-price">—</strong></div>
+<a id="checkout" class="primary disabled" aria-disabled="true">Lanjut bayar QRIS <span aria-hidden="true">→</span></a>
+<p class="muted small">ID pemain, server, nama dan WhatsApp diisi langsung pada halaman pembayaran Omnisaku. Pastikan data dan nominal benar sebelum membayar.</p>
+<p class="muted small">Simpan invoice dari mitra untuk melacak pesanan. Tidak perlu memberikan password atau OTP.</p>
 </aside>
 </section>
-<section aria-labelledby="how">
-<div class="section-title"><h2 id="how">Cara top up</h2></div>
-<div class="steps">
-<article class="panel step"><strong>1. Pilih game dan nominal</strong><p>Buka katalog, pilih produk yang tersedia, dan cek harga jual.</p></article>
-<article class="panel step"><strong>2. Isi ID dan bayar QRIS</strong><p>Pastikan ID pemain dan server benar. Bayar sesuai instruksi checkout.</p></article>
-<article class="panel step"><strong>3. Pantau pesanan</strong><p>Simpan nomor transaksi atau struk dan ikuti informasi status dari katalog.</p></article>
-</div>
-</section>
-<p class="note">Jangan berikan password akun game, PIN, atau kode OTP kepada siapa pun. Untuk pesanan baru, gunakan informasi pembayaran dari katalog resmi toko.</p>
-<section class="panel help" aria-label="Bantuan pelanggan">
-<div><h2>Butuh bantuan?</h2><p>Hubungi admin FANDIXD atau cek pesanan yang dibuat sebelum perubahan katalog.</p></div>
-<div class="help-links"><a href="https://wa.me/6281213958463" target="_blank" rel="noopener noreferrer">WhatsApp admin ↗</a><a href="status.html">Cek pesanan lama</a></div>
-</section>
-</main>
-<footer>FANDIXD Digital Creative · <a href="privasi.html">Kebijakan privasi</a></footer>
-</body>
-</html>
+<p id="error" class="muted" role="status" hidden>Katalog belum dapat ditampilkan. <a href="https://omnisaku.com/toko/fandixd?jenis=game">Buka katalog langsung.</a></p>
+<noscript><p>Aktifkan JavaScript untuk memilih nominal, atau <a href="https://omnisaku.com/toko/fandixd?jenis=game">buka katalog lengkap.</a></p></noscript>
+<section class="help panel"><div><h2>Butuh bantuan?</h2><p class="muted">Sertakan nomor invoice apabila mengalami kendala.</p></div><a href="https://wa.me/6281213958463" target="_blank" rel="noopener noreferrer">WhatsApp admin ↗</a></section>
+</main><div id="mobile-bar" class="mobile-bar" hidden><div><small>Harga referensi</small><strong id="mobile-price">—</strong></div><a id="mobile-checkout" class="primary" rel="noopener noreferrer">Bayar QRIS →</a></div><footer>FANDIXD Digital Creative · <a href="privasi.html">Kebijakan privasi</a></footer>
+</body></html>
