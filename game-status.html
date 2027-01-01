@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080e19">
+<meta name="description" content="Lacak transaksi top up game melalui halaman resmi mitra FANDIXD.">
+<title>Cek Top Up | FANDIXD Game Store</title>
+<link rel="stylesheet" href="game-status29.css?v=29">
+<script defer src="game-status29.js?v=29"></script>
+</head>
+<body>
+<header><nav aria-label="Navigasi"><a class="brand" href="index.html">FANDI<span>XD</span><small>DIGITAL CREATIVE</small></a><div class="nav"><a href="index.html">Beranda</a><a href="topup.html">Top Up Game</a><a href="game-status.html" aria-current="page">Cek Top Up</a></div></nav></header>
+<main>
+<section class="hero">
+<div><p class="eyebrow">FANDIXD GAME STORE</p><h1>Cek transaksi <em>game.</em></h1><p>Sudah melakukan top up? Periksa pembayaran dan invoice pesananmu melalui layanan resmi Omnisaku.</p></div>
+<div class="hero-side"><span class="symbol" aria-hidden="true">↗</span><strong>Pelacakan resmi Omnisaku</strong><small>Hasil status ditampilkan di situs mitra.</small></div>
+</section>
+<div class="layout">
+<section class="panel" aria-labelledby="track-title">
+<h2 id="track-title">Lacak pesanan</h2>
+<p class="muted">Siapkan Ref ID (referensi transaksi) dan nomor WhatsApp yang digunakan saat checkout.</p>
+<ol class="steps">
+<li><strong>Temukan Ref ID.</strong> Periksa halaman invoice atau bukti pesanan di Omnisaku.</li>
+<li><strong>Buka pelacakan resmi.</strong> Masukkan Ref ID dan nomor WhatsApp di Omnisaku.</li>
+<li><strong>Periksa invoice.</strong> Pastikan status pembayaran dan proses pesanan sesuai.</li>
+</ol>
+<a class="primary" href="https://omnisaku.com/pages/cek-transaksi" target="_blank" rel="noopener noreferrer">Cek status transaksi <span aria-hidden="true">↗</span></a>
+<a class="secondary" href="https://omnisaku.com/pages/cek-invoices" target="_blank" rel="noopener noreferrer">Buka pencarian invoice <span aria-hidden="true">↗</span></a>
+<div class="ref-tool" id="ref-tool" hidden>
+<h3>Catatan Ref ID (opsional)</h3>
+<label for="reference">Ref ID pesanan</label>
+<input id="reference" maxlength="120" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Masukkan Ref ID">
+<div class="actions"><button id="copy" type="button">Salin Ref ID</button><button id="save" type="button">Simpan di perangkat</button><button class="quiet" id="clear" type="button">Hapus catatan</button></div>
+<p id="ref-result" class="muted" role="status" aria-live="polite"></p>
+<p class="muted small">Hanya catatan lokal, bukan status terverifikasi. Ref ID tidak dikirim ke FANDIXD; jangan simpan di perangkat bersama. Nomor WhatsApp hanya dimasukkan di Omnisaku.</p>
+</div>
+</section>
+<div class="side">
+<section class="panel" aria-labelledby="status-title">
+<h2 id="status-title">Arti status pembayaran</h2>
+<dl class="states">
+<div><dt><span class="dot waiting"></span>Menunggu pembayaran</dt><dd>Belum tercatat sebagai lunas.</dd></div>
+<div><dt><span class="dot paid"></span>Lunas</dt><dd>Pembayaran tercatat berhasil. Periksa invoice untuk memastikan top up selesai.</dd></div>
+<div><dt><span class="dot expired"></span>Kedaluwarsa</dt><dd>Masa pembayaran sudah berakhir. Periksa invoice sebelum membuat pesanan baru.</dd></div>
+</dl>
+<p class="muted small">Status di atas adalah panduan, bukan status pesananmu saat ini.</p>
+</section>
+<section class="panel">
+<h2>Butuh bantuan?</h2>
+<p class="muted">Jika pembayaran sudah lunas tetapi item game belum diterima, periksa invoice terlebih dahulu. Hubungi admin dengan Ref ID dan bukti pembayaran melalui chat pribadi.</p>
+<a class="secondary" href="https://wa.me/6281213958463" target="_blank" rel="noopener noreferrer">Hubungi admin <span aria-hidden="true">↗</span></a>
+<p class="muted small">Jangan pernah memberikan OTP atau password.</p>
+</section>
+</div>
+</div>
+<section class="bottom"><div><strong>Mencari pesanan jasa digital?</strong><p class="muted">Pelacakan pesanan jasa tetap tersedia secara terpisah.</p></div><a href="status.html">Cek status jasa →</a></section>
+</main>
+<footer>FANDIXD Digital Creative · <a href="privasi.html">Kebijakan privasi</a></footer>
+</body>
+</html>
