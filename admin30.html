@@ -26,7 +26,10 @@
 <link rel="stylesheet" href="page36-admin.css?v=36">
 <script defer src="page36-common.js?v=36"></script>
 <script defer src="page36-admin.js?v=36"></script>
-<script defer src="admin36.js?v=36"></script>
+<link rel="stylesheet" href="seo37-admin.css?v=37">
+<script defer src="seo37-defaults.js?v=37"></script>
+<script defer src="seo37-admin.js?v=37"></script>
+<script defer src="admin37.js?v=37"></script>
 </head>
 <body>
 <header><a class="brand" href="index.html">FANDI<span>XD</span><small>DIGITAL CREATIVE</small></a><button class="secondary" id="logout" hidden>Keluar</button></header>
@@ -51,6 +54,7 @@
 <button type="button" data-tab="theme" aria-pressed="false">Theme Manager</button>
 <button type="button" data-tab="navigation" aria-pressed="false">Navigation Manager</button>
 <button type="button" data-tab="pages" aria-pressed="false">Page Manager</button>
+<button type="button" data-tab="seo" aria-pressed="false">SEO Manager</button>
 <button type="button" data-tab="systems" aria-pressed="false">Sistem &amp; integrasi</button>
 <button type="button" data-tab="audit" aria-pressed="false">Aktivitas</button>
 </nav>
@@ -123,6 +127,25 @@
 <div><h3>Pratinjau halaman</h3><div class="p36-preview" id="p36-preview"></div></div></div>
 <p id="p36-valid" class="p36-warning" role="status"></p>
 <div class="p36-footer"><button class="secondary" type="button" id="p36-reload-page">Muat ulang halaman</button><button class="secondary" type="button" id="p36-restore">Pulihkan versi lalu</button><button class="secondary" type="button" id="p36-save">Simpan draft</button><button type="button" id="p36-publish">Terbitkan</button></div><div class="p36-footer"><button class="secondary" type="button" id="p36-unpublish">Nonaktifkan publikasi</button><button class="secondary" type="button" id="p36-archive">Arsipkan halaman</button><button class="secondary" type="button" id="p36-unarchive">Pulihkan arsip</button></div></div></div></section>
+<section data-screen="seo" hidden><div class="panel"><h2>SEO Manager</h2>
+<p class="muted">Atur judul tab, deskripsi pencarian, dan metadata berbagi halaman publik. Pengaturan ini berjalan saat browser memuat JavaScript; HTML awal dan sitemap statis tidak berubah otomatis.</p>
+<label class="s37-field">Halaman<select id="s37-path"></select></label>
+<p id="s37-status" role="status" class="muted"></p>
+<div id="s37-fields" class="s37-grid">
+<label class="s37-field">Judul SEO (maks. 100)<input id="s37-title" maxlength="100"></label>
+<label class="s37-field">Meta description (maks. 300)<textarea id="s37-description" maxlength="300" rows="3"></textarea></label>
+<label class="s37-field">Judul berbagi (kosong = judul SEO)<input id="s37-share_title" maxlength="100"></label>
+<label class="s37-field">Deskripsi berbagi (kosong = meta description)<textarea id="s37-share_description" maxlength="300" rows="3"></textarea></label>
+<label class="s37-field">Gambar berbagi<select id="s37-image"><option value="assets/brand-logo.webp">Logo FANDIXD</option><option value="assets/brand-banner.webp">Banner FANDIXD</option><option value="assets/brand-character.webp">Karakter FANDIXD</option></select></label>
+<label class="s37-check"><input type="checkbox" id="s37-noindex"> Tambahkan noindex saat halaman dirender (tidak menjamin penghapusan indeks)</label>
+</div>
+<div class="s37-preview"><h3>Pratinjau metadata pencarian</h3><small id="s37-url"></small><strong id="s37-preview-title"></strong><p id="s37-preview-description"></p></div>
+<div class="s37-preview"><h3>Pratinjau berbagi</h3><img id="s37-preview-image" alt="" width="160" height="90"><strong id="s37-preview-share-title"></strong><p id="s37-preview-share-description"></p></div>
+<div class="s37-actions"><button type="button" class="secondary" id="s37-reload">Muat ulang</button><button type="button" class="secondary" id="s37-default">Kembalikan default</button><button type="button" class="secondary" id="s37-save">Simpan draft</button><button type="button" id="s37-publish">Terbitkan metadata</button></div>
+<p class="muted">Untuk hasil yang konsisten di Google dan WhatsApp, perubahan perlu disalin ke HTML statis melalui deploy. Halaman tambahan dari Page Manager tetap noindex sampai tersedia prerender.</p>
+<a href="sitemap.xml" target="_blank" rel="noopener noreferrer">Buka sitemap awal</a> · <a href="https://search.google.com/search-console/" target="_blank" rel="noopener noreferrer">Google Search Console</a>
+</div></section>
+
 <section data-screen="systems" hidden>
 <h2 class="screen-title">Sistem &amp; integrasi</h2>
 <div class="panel"><h2>Worker nickname</h2><div class="mini-grid"><div><span class="muted">Heartbeat</span><strong id="worker-state">—</strong></div><div><span class="muted">Permintaan hari ini</span><strong id="worker-usage">—</strong></div></div><p id="worker-time" class="muted note"></p><p class="muted note">Heartbeat menandakan worker mengambil antrean. Tidak membuktikan setiap lookup berhasil. Jumlah permintaan mencakup metadata dan lookup.</p></div>
