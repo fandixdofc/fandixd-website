@@ -39,7 +39,7 @@
 <script defer src="backup43.js?v=43"></script>
 <link rel="stylesheet" href="customers44.css?v=44">
 <script defer src="customers44.js?v=44"></script>
-<link rel="stylesheet" href="voucher44-admin.css?v=1"><script defer src="voucher44-admin.js?v=1"></script><link rel="stylesheet" href="loyalty45-admin.css?v=1"><script defer src="loyalty45-admin.js?v=1"></script><link rel="stylesheet" href="referral46-admin.css?v=1"><script defer src="referral46-admin.js?v=1"></script><link rel="stylesheet" href="invoice47.css?v=1"><script defer src="invoice47.js?v=1"></script><link rel="stylesheet" href="review48.css?v=1"><script defer src="review48.js?v=1"></script><link rel="stylesheet" href="transaction49.css?v=1"><script defer src="transaction49.js?v=1"></script><link rel="stylesheet" href="chat50.css?v=1"><script defer src="chat50.js?v=1"></script><link rel="stylesheet" href="crm52.css?v=1"><script defer src="crm52.js?v=1"></script><link rel="stylesheet" href="finance53.css?v=1"><script defer src="finance53.js?v=1"></script><script defer src="admin38.js?v=53"></script>
+<link rel="stylesheet" href="voucher44-admin.css?v=1"><script defer src="voucher44-admin.js?v=1"></script><link rel="stylesheet" href="loyalty45-admin.css?v=1"><script defer src="loyalty45-admin.js?v=1"></script><link rel="stylesheet" href="referral46-admin.css?v=1"><script defer src="referral46-admin.js?v=1"></script><link rel="stylesheet" href="invoice47.css?v=1"><script defer src="invoice47.js?v=1"></script><link rel="stylesheet" href="review48.css?v=1"><script defer src="review48.js?v=1"></script><link rel="stylesheet" href="transaction49.css?v=1"><script defer src="transaction49.js?v=1"></script><link rel="stylesheet" href="chat50.css?v=1"><script defer src="chat50.js?v=1"></script><link rel="stylesheet" href="crm52.css?v=1"><script defer src="crm52.js?v=1"></script><link rel="stylesheet" href="finance53.css?v=1"><script defer src="finance53.js?v=1"></script><link rel="stylesheet" href="report54.css?v=1"><script defer src="report54.js?v=1"></script><script defer src="admin38.js?v=54"></script>
 </head>
 <body>
 <header><a class="brand" href="index.html">FANDI<span>XD</span><small>DIGITAL CREATIVE</small></a><button class="secondary" id="logout" hidden>Keluar</button></header>
@@ -59,6 +59,7 @@
 <button type="button" data-tab="crm52" aria-pressed="false">CRM Pelanggan</button>
 <button type="button" data-tab="payments" aria-pressed="false">Pembayaran</button>
 <button type="button" data-tab="finance53" aria-pressed="false">Keuangan</button>
+<button type="button" data-tab="report54" aria-pressed="false">Laporan keuangan</button>
 <button type="button" data-tab="loyalty" aria-pressed="false">Member &amp; poin</button>
 <button type="button" data-tab="referral" aria-pressed="false">Referral &amp; komisi</button>
 <button type="button" data-tab="reviews" aria-pressed="false">Ulasan pelanggan</button>
@@ -205,6 +206,28 @@
 <p class="muted">Kunjungan berarti pageview, bukan pengunjung unik. Klik bukan bukti pembayaran. Data dapat tidak lengkap karena pemblokir skrip, pilihan privasi, koneksi, atau kunjungan bot. Statistik mulai dihitung setelah fitur dipublikasikan.</p>
 </div></section>
 
+<section data-screen="report54" hidden><div class="panel r54">
+<div class="section-heading"><h2>Laporan Keuangan</h2><button type="button" id="r54-export" class="secondary" disabled>Unduh CSV</button></div>
+<p class="muted">Berdasarkan buku kas Keuangan (Upgrade 53). Hanya transaksi aktif ikut dihitung. Tidak mengambil nominal pesanan, saldo bank, atau pembayaran eksternal secara otomatis.</p>
+<form id="r54-form" class="r54-filters">
+<div><label for="r54-preset">Periode (WIB)</label><select id="r54-preset"><option value="today">Hari ini</option><option value="week">Minggu ini</option><option value="month" selected>Bulan ini</option><option value="year">Tahun ini</option><option value="years">5 tahun kalender</option><option value="custom">Tanggal pilihan</option></select></div>
+<div><label for="r54-from">Mulai</label><input type="date" id="r54-from" min="2000-01-01" required></div>
+<div><label for="r54-to">Sampai</label><input type="date" id="r54-to" min="2000-01-01" required></div>
+<div><label for="r54-group">Kelompok laporan</label><select id="r54-group"><option value="day">Harian</option><option value="week">Mingguan (Senin)</option><option value="month">Bulanan</option><option value="year">Tahunan</option></select></div>
+<button type="submit" id="r54-load">Tampilkan laporan</button>
+</form>
+<p id="r54-status" role="status" aria-live="polite" class="muted"></p>
+<div id="r54-result" hidden>
+<p id="r54-period" class="muted"></p><div class="mini-grid r54-stats">
+<div><span>Pemasukan</span><strong id="r54-income" class="r54-in">—</strong></div>
+<div><span>Pengeluaran</span><strong id="r54-expense" class="r54-out">—</strong></div>
+<div><span>Surplus / defisit kas</span><strong id="r54-net">—</strong></div>
+<div><span>Jumlah transaksi aktif</span><strong id="r54-count">—</strong></div></div>
+<p class="muted note">Surplus/defisit kas = pemasukan dikurangi pengeluaran tercatat. Ini bukan laba akuntansi, karena persediaan, piutang, utang, pajak dan biaya yang belum dibayar belum dihitung.</p>
+<div class="r54-visual"><section><h3>Tren pemasukan dan pengeluaran</h3><p id="r54-chart-note" class="muted"></p><div class="r54-legend"><span class="r54-in">● Pemasukan</span><span class="r54-out">● Pengeluaran</span></div><div id="r54-chart" class="r54-chart"></div></section>
+<section><h3>Rincian per kategori</h3><div id="r54-categories" class="r54-categories"></div></section></div>
+<h3>Rekap semua periode</h3><div class="r54-table-wrap"><table class="r54-table"><thead><tr><th scope="col">Periode</th><th scope="col">Pemasukan</th><th scope="col">Pengeluaran</th><th scope="col">Surplus/defisit</th><th scope="col">Transaksi</th></tr></thead><tbody id="r54-rows"></tbody></table></div>
+</div></div></section>
 <section data-screen="finance53" hidden><div class="panel f53">
 <div class="section-heading"><h2>Manajemen Keuangan</h2><button type="button" class="secondary" id="f53-reload">Muat ulang</button></div>
 <p class="muted">Buku kas bisnis dalam Rupiah. Catat uang yang benar-benar diterima atau dikeluarkan. Pesanan website hanya referensi, tidak otomatis ditambahkan ke buku kas.</p>
