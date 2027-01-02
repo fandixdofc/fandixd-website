@@ -14,7 +14,7 @@
   if(!res.ok){const e=Error("request_failed");e.code=d?.error_code||d?.code;e.status=res.status;throw e;}return d;
  }
  function erase(){try{sessionStorage.removeItem(slot);}catch{}}
- function clear(){epoch++;review48.reset();invoice47.reset();referral46.reset();clearLoyalty();historySeq++;historyOffset=0;historyBusy=false;$("history-list").replaceChildren();$("history-message").textContent="";$("history-filter").value="";$("history-more").hidden=true;access="";until=0;clearTimeout(timer);erase();$("member-name").textContent="";$("member-email").textContent="";profileId="";$("member-since").textContent="—";$("edit-name").value="";$("profile-status").textContent="";$("intro").hidden=false;document.body.classList.remove("signed-in");$("account").hidden=true;$("auth-card").hidden=false;busy=false;controls();}
+ function clear(){epoch++;transaction49.reset();review48.reset();invoice47.reset();referral46.reset();clearLoyalty();historySeq++;historyOffset=0;historyBusy=false;$("history-list").replaceChildren();$("history-message").textContent="";$("history-filter").value="";$("history-more").hidden=true;access="";until=0;clearTimeout(timer);erase();$("member-name").textContent="";$("member-email").textContent="";profileId="";$("member-since").textContent="—";$("edit-name").value="";$("profile-status").textContent="";$("intro").hidden=false;document.body.classList.remove("signed-in");$("account").hidden=true;$("auth-card").hidden=false;busy=false;controls();}
  function save(){try{sessionStorage.setItem(slot,JSON.stringify({access,until}));}catch{}}
  function expire(){clear();msg("Sesi sudah berakhir. Silakan masuk kembali.",true);}
  function arm(){clearTimeout(timer);timer=setTimeout(expire,Math.max(0,until-Date.now()));}
@@ -86,7 +86,7 @@
   if(admin!==false){if(admin===true)throw Error("admin_account");throw Error("permission_check");}
   if(!Number.isFinite(exp)||exp<=Date.now())throw Error("expired");
   access=t;until=Math.min(exp,Date.now()+3600000);save();arm();
-  $("member-name").textContent=safeName(u.user_metadata?.display_name);$("member-email").textContent=u.email;$("auth-card").hidden=true;$("account").hidden=false;$("intro").hidden=true;document.body.classList.add("signed-in");$("profile-status").textContent="Memuat profil…";msg("Berhasil masuk.");void loadHistory();
+  $("member-name").textContent=safeName(u.user_metadata?.display_name);$("member-email").textContent=u.email;$("auth-card").hidden=true;$("account").hidden=false;$("intro").hidden=true;document.body.classList.add("signed-in");$("profile-status").textContent="Memuat profil…";msg("Berhasil masuk.");transaction49.start();void loadHistory();
   try{await profile(u,t,own);if(own===epoch){void loadLoyalty();void referral46.load();}}catch{if(own===epoch)$("profile-status").textContent="Profil belum dapat dimuat. Coba keluar dan masuk kembali.";}
  }
  function error(e){
@@ -135,8 +135,10 @@
   if(!saved)return;if(typeof saved.access!=="string"||!Number.isFinite(saved.until)||saved.until<=Date.now()){erase();return;}
   busy=true;controls();const own=++epoch;try{await activate(saved.access,saved.until,own);}catch(e){if(own===epoch){clear();msg("Sesi tidak dapat dipulihkan. Silakan masuk kembali.",true);}}finally{if(own===epoch){busy=false;controls();}}
  }
+ const transaction49=window.FDXTRANSACTION49.mount({scope:"member",rpc:(n,b,t)=>request("/rest/v1/rpc/fandixd_notify49_"+n,{method:"POST",token:t,body:b}),session:()=>({token:access,until}),onDenied:expire});
  const review48=window.FDXREVIEW48.mountMember({rpc:(n,b,t)=>request("/rest/v1/rpc/fandixd_review48_"+n,{method:"POST",token:t,body:b}),session:()=>({token:access,until}),onDenied:expire});
  const invoice47=window.FDXINVOICE47.mount({fetchInvoice:(n,t)=>request("/rest/v1/rpc/fandixd_invoice47_get",{method:"POST",token:t,body:{p_order_number:n}}),session:()=>({token:access,until}),onDenied:expire});
  const referral46=window.FDXREFERRAL46_MEMBER.mount({request,session:()=>({token:access,until,profileId}),onExpired:expire});
  init();
 })();
+

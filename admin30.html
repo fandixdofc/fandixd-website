@@ -39,7 +39,7 @@
 <script defer src="backup43.js?v=43"></script>
 <link rel="stylesheet" href="customers44.css?v=44">
 <script defer src="customers44.js?v=44"></script>
-<link rel="stylesheet" href="voucher44-admin.css?v=1"><script defer src="voucher44-admin.js?v=1"></script><link rel="stylesheet" href="loyalty45-admin.css?v=1"><script defer src="loyalty45-admin.js?v=1"></script><link rel="stylesheet" href="referral46-admin.css?v=1"><script defer src="referral46-admin.js?v=1"></script><link rel="stylesheet" href="invoice47.css?v=1"><script defer src="invoice47.js?v=1"></script><link rel="stylesheet" href="review48.css?v=1"><script defer src="review48.js?v=1"></script><script defer src="admin38.js?v=48"></script>
+<link rel="stylesheet" href="voucher44-admin.css?v=1"><script defer src="voucher44-admin.js?v=1"></script><link rel="stylesheet" href="loyalty45-admin.css?v=1"><script defer src="loyalty45-admin.js?v=1"></script><link rel="stylesheet" href="referral46-admin.css?v=1"><script defer src="referral46-admin.js?v=1"></script><link rel="stylesheet" href="invoice47.css?v=1"><script defer src="invoice47.js?v=1"></script><link rel="stylesheet" href="review48.css?v=1"><script defer src="review48.js?v=1"></script><link rel="stylesheet" href="transaction49.css?v=1"><script defer src="transaction49.js?v=1"></script><script defer src="admin38.js?v=49"></script>
 </head>
 <body>
 <header><a class="brand" href="index.html">FANDI<span>XD</span><small>DIGITAL CREATIVE</small></a><button class="secondary" id="logout" hidden>Keluar</button></header>
@@ -50,7 +50,7 @@
 <form id="login-form"><label for="email">Email admin</label><input type="email" id="email" autocomplete="username" required><label for="password">Kata sandi</label><input type="password" id="password" autocomplete="current-password" required><button id="login-button" type="submit">Masuk dashboard</button></form>
 </section>
 <section id="dashboard" hidden>
-<div class="heading"><div><p class="eyebrow">ADMIN FANDIXD</p><h1>Admin Center<span>.</span></h1><p class="muted">Kelola website, pesanan, pembayaran dan Game Store.</p></div><div class="n42-head-actions"><button id="n42-open" class="secondary" type="button">Notifikasi <span id="n42-badge" class="n42-badge" hidden>0</span></button><button id="reload" class="secondary">Muat ulang</button></div></div>
+<div class="heading"><div><p class="eyebrow">ADMIN FANDIXD</p><h1>Admin Center<span>.</span></h1><p class="muted">Kelola website, pesanan, pembayaran dan Game Store.</p></div><div class="n42-head-actions"><button id="n42-open" class="secondary" type="button">Notifikasi sistem <span id="n42-badge" class="n42-badge" hidden>0</span></button><button id="na49-open" class="secondary" type="button">Notifikasi transaksi <span id="na49-badge" class="n49-badge" hidden>0</span></button><button id="reload" class="secondary">Muat ulang</button></div></div>
 <div class="workspace">
 <nav class="admin-nav" aria-label="Menu admin">
 <button type="button" data-tab="overview" aria-pressed="true">Ringkasan</button>
@@ -72,7 +72,7 @@
 <button type="button" data-tab="seo" aria-pressed="false">SEO Manager</button>
 <button type="button" data-tab="analytics" aria-pressed="false">Website Analytics</button>
 <button type="button" data-tab="backup" aria-pressed="false">Backup &amp; Restore</button>
-<button type="button" data-tab="notifications" aria-pressed="false">Notifikasi <span id="n42-nav-count" class="n42-badge" hidden>0</span></button>
+<button type="button" data-tab="notifications" aria-pressed="false">Notifikasi <span id="n42-nav-count" class="n42-badge" hidden>0</span><span id="na49-nav-count" class="n49-badge" hidden>0</span></button>
 <button type="button" data-tab="systems" aria-pressed="false">Sistem &amp; integrasi</button>
 <button type="button" data-tab="audit" aria-pressed="false">Aktivitas</button>
 </nav>
@@ -230,6 +230,13 @@
 <p id="b43-status" role="status" aria-live="polite" class="muted note"></p></section>
 <section data-screen="notifications" hidden>
 <h2 class="screen-title">Notification Center</h2>
+<section class="panel n49-panel" id="na49-panel" aria-labelledby="na49-heading">
+ <div class="n49-header"><h2 id="na49-heading">Notifikasi transaksi</h2><span class="n49-dim"><strong id="na49-count">—</strong> belum dibaca</span></div>
+ <p class="n49-dim">Notifikasi dicatat otomatis dari perubahan pesanan di sistem. Status dibaca tersimpan di akun; daftar diperiksa setiap 30 detik saat halaman aktif. Status dan nominal pada kartu adalah saat peristiwa dicatat.</p>
+ <div class="n49-tools"><label for="na49-filter">Tampilkan</label><select id="na49-filter"><option value="all">Semua notifikasi</option><option value="unread">Belum dibaca</option></select><button id="na49-reload" class="secondary" type="button">Muat ulang</button><button id="na49-read-all" class="secondary" type="button" disabled>Tandai semua dibaca</button></div>
+ <p id="na49-message" role="status" aria-live="polite" class="n49-dim"></p><div id="na49-list" class="n49-list"></div>
+ <div class="n49-pages"><button id="na49-latest" type="button" class="secondary" hidden>Ke terbaru</button><button id="na49-more" type="button" class="secondary" hidden>Lebih lama</button><button id="na49-orders" class="secondary" type="button">Buka daftar pesanan</button></div>
+ </section>
 <div class="panel n42-panel">
 <div class="section-heading"><h2>Notifikasi sistem</h2><button id="n42-read-all" class="secondary" type="button">Tandai semua dibaca</button></div>
 <p class="muted note">Peringatan muncul dari hasil pemeriksaan sistem, bukan dari data contoh. Riwayat hanya tersimpan selama sesi admin ini.</p>
@@ -275,5 +282,6 @@
   </div>
 </dialog>
 </body></html>
+
 
 

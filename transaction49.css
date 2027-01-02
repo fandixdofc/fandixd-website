@@ -1,0 +1,23 @@
+.n49-head-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end}
+.n49-head-actions button,.n49-head-actions a{min-height:40px;margin:0!important;width:auto!important}
+.n49-head-actions a{display:inline-flex;align-items:center;gap:6px;padding:10px 12px;border:1px solid #35546e;background:#12243a;color:#60dafa;border-radius:10px;font-size:14px;font-weight:700;text-decoration:none}
+.n49-badge{display:inline-flex;align-items:center;justify-content:center;min-width:23px;height:23px;border-radius:999px;background:#60dafa;color:#082132;font-size:12px;font-weight:800;padding:0 6px;margin-left:3px}
+.n49-panel{min-width:0;margin-bottom:18px;overflow-wrap:anywhere;scroll-margin-top:15px}
+.n49-panel .n49-header{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.n49-panel .n49-header h2{margin:0}
+.n49-panel .n49-header strong{color:#60dafa}
+.n49-panel .n49-tools,.n49-panel .n49-pages{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.n49-panel .n49-tools label{margin:0}
+.n49-panel .n49-tools select{width:auto;max-width:100%;flex:1;min-width:140px;background:#0b1625;color:#edf6ff;border:1px solid #415770;border-radius:10px;padding:10px;font:inherit}
+.n49-panel button{min-height:40px;width:auto;margin:0;font-size:13px;padding:8px 12px}
+.n49-panel .n49-list{display:grid;gap:9px;margin:14px 0}
+.n49-panel .n49-item{min-width:0;border:1px solid #30475c;border-left:4px solid #60dafa;border-radius:12px;padding:14px;background:#0b1625;overflow-wrap:anywhere}
+.n49-panel .n49-item[data-read=true]{border-left-color:#455872}
+.n49-item .n49-item-head{display:flex;justify-content:space-between;gap:6px;align-items:center;flex-wrap:wrap;font-size:12px}
+.n49-item .n49-new{color:#60dafa}
+.n49-item .n49-dim,.n49-panel .n49-dim{color:#aebdd0;font-size:13px}
+.n49-item h3{margin:8px 0 5px;font-size:16px;color:#edf6ff}
+.n49-item p{margin:5px 0;font-size:13px}
+.n49-item button{margin-top:9px}
+.n49-panel [hidden],.n49-head-actions [hidden],.n49-badge[hidden]{display:none!important}
+@media(max-width:580px){.n49-head-actions{justify-content:flex-start;width:100%}.n49-head-actions a,.n49-head-actions button{flex:1;justify-content:center;min-height:44px}.n49-panel .n49-tools button,.n49-panel .n49-pages button{min-height:44px}.n49-panel .n49-tools label{width:100%}.n49-panel .n49-tools select{flex:1 0 100%}}
