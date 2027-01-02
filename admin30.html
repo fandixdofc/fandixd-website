@@ -32,8 +32,10 @@
 <link rel="stylesheet" href="analytics38.css?v=38">
 <script defer src="analytics38-admin.js?v=38"></script>
 <link rel="stylesheet" href="health41.css?v=41">
-<script defer src="health41.js?v=41"></script>
-<script defer src="admin38.js?v=41"></script>
+<link rel="stylesheet" href="notifications42.css?v=42">
+<script defer src="notifications42.js?v=42"></script>
+<script defer src="health41.js?v=42"></script>
+<script defer src="admin38.js?v=42"></script>
 </head>
 <body>
 <header><a class="brand" href="index.html">FANDI<span>XD</span><small>DIGITAL CREATIVE</small></a><button class="secondary" id="logout" hidden>Keluar</button></header>
@@ -44,7 +46,7 @@
 <form id="login-form"><label for="email">Email admin</label><input type="email" id="email" autocomplete="username" required><label for="password">Kata sandi</label><input type="password" id="password" autocomplete="current-password" required><button id="login-button" type="submit">Masuk dashboard</button></form>
 </section>
 <section id="dashboard" hidden>
-<div class="heading"><div><p class="eyebrow">ADMIN FANDIXD</p><h1>Admin Center<span>.</span></h1><p class="muted">Kelola website, pesanan, pembayaran dan Game Store.</p></div><button id="reload" class="secondary">Muat ulang</button></div>
+<div class="heading"><div><p class="eyebrow">ADMIN FANDIXD</p><h1>Admin Center<span>.</span></h1><p class="muted">Kelola website, pesanan, pembayaran dan Game Store.</p></div><div class="n42-head-actions"><button id="n42-open" class="secondary" type="button">Notifikasi <span id="n42-badge" class="n42-badge" hidden>0</span></button><button id="reload" class="secondary">Muat ulang</button></div></div>
 <div class="workspace">
 <nav class="admin-nav" aria-label="Menu admin">
 <button type="button" data-tab="overview" aria-pressed="true">Ringkasan</button>
@@ -60,6 +62,7 @@
 <button type="button" data-tab="pages" aria-pressed="false">Page Manager</button>
 <button type="button" data-tab="seo" aria-pressed="false">SEO Manager</button>
 <button type="button" data-tab="analytics" aria-pressed="false">Website Analytics</button>
+<button type="button" data-tab="notifications" aria-pressed="false">Notifikasi <span id="n42-nav-count" class="n42-badge" hidden>0</span></button>
 <button type="button" data-tab="systems" aria-pressed="false">Sistem &amp; integrasi</button>
 <button type="button" data-tab="audit" aria-pressed="false">Aktivitas</button>
 </nav>
@@ -170,6 +173,17 @@
 <p class="muted">Kunjungan berarti pageview, bukan pengunjung unik. Klik bukan bukti pembayaran. Data dapat tidak lengkap karena pemblokir skrip, pilihan privasi, koneksi, atau kunjungan bot. Statistik mulai dihitung setelah fitur dipublikasikan.</p>
 </div></section>
 
+<section data-screen="notifications" hidden>
+<h2 class="screen-title">Notification Center</h2>
+<div class="panel n42-panel">
+<div class="section-heading"><h2>Notifikasi sistem</h2><button id="n42-read-all" class="secondary" type="button">Tandai semua dibaca</button></div>
+<p class="muted note">Peringatan muncul dari hasil pemeriksaan sistem, bukan dari data contoh. Riwayat hanya tersimpan selama sesi admin ini.</p>
+<div class="n42-summary"><div><span>Belum dibaca</span><strong id="n42-unread">0</strong></div><div><span>Gangguan terdeteksi</span><strong id="n42-active">0</strong></div></div>
+<div class="n42-tools"><label for="n42-filter">Tampilkan</label><select id="n42-filter"><option value="all">Semua notifikasi</option><option value="unread">Belum dibaca</option><option value="active">Belum pulih / belum diverifikasi</option></select><button id="n42-system" type="button" class="secondary">Buka System Health Monitor</button></div>
+<p id="n42-status" role="status" class="muted note"></p>
+<div id="n42-list" class="n42-list"></div>
+<p class="muted note">Endpoint katalog diperiksa setiap 60 detik saat Admin Center aktif dan terlihat. Untuk data sinkronisasi internal serta heartbeat terbaru, tekan Muat ulang. Tidak mengirim notifikasi push, WhatsApp, atau Telegram.</p>
+</div></section>
 <section data-screen="systems" hidden>
 <h2 class="screen-title">Sistem &amp; integrasi</h2>
 <div class="panel h41-panel">
@@ -182,7 +196,7 @@
 <article><span>Domain &amp; koneksi perangkat</span><strong id="h41-domain" data-state="idle">—</strong><p id="h41-domain-detail">—</p></article>
 </div>
 <p class="h41-small muted" id="h41-checked" role="status"></p>
-<p class="h41-small muted">Katalog diperiksa setiap 60 detik selama menu ini terbuka. Data sinkronisasi dan worker berasal dari data admin terakhir; gunakan Muat ulang di bagian atas untuk memperbarui. Jika sinkronisasi terlambat atau gagal, cek log Edge Function dan Cron di Supabase. Status hijau bukan bukti pembayaran atau semua transaksi berhasil.</p>
+<p class="h41-small muted">Katalog diperiksa setiap 60 detik selama Admin Center aktif dan terlihat. Data sinkronisasi dan worker berasal dari data admin terakhir; gunakan Muat ulang di bagian atas untuk memperbarui. Jika sinkronisasi terlambat atau gagal, cek log Edge Function dan Cron di Supabase. Status hijau bukan bukti pembayaran atau semua transaksi berhasil.</p>
 </div>
 <div class="panel section-gap"><h2>Worker nickname</h2><div class="mini-grid"><div><span class="muted">Heartbeat</span><strong id="worker-state">—</strong></div><div><span class="muted">Permintaan hari ini</span><strong id="worker-usage">—</strong></div></div><p id="worker-time" class="muted note"></p><p class="muted note">Heartbeat menandakan worker mengambil antrean. Tidak membuktikan setiap lookup berhasil. Jumlah permintaan mencakup metadata dan lookup.</p></div>
 <div class="panel section-gap"><h2>Panel layanan</h2><div class="page-grid" id="service-links"></div><p class="muted note">Status bot WhatsApp dan Telegram belum dilaporkan melalui API monitoring; periksa panel hosting atau log bot.</p></div>

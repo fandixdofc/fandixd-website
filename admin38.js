@@ -41,9 +41,11 @@
     const card=el("article",null,"page-card");
     card.append(el("h3",name),fixedLink("Buka panel ↗",url));$("service-links").append(card);
   }
-  const health41=window.FDXHEALTH41.mount({base});
+  const notifications42=window.FDXNOTIFICATIONS42.mount({switchTab});
+  const health41=window.FDXHEALTH41.mount({base,onStatus:notifications42.update});
   function reset30(){
     health41.reset();
+    notifications42.reset();
     catalogRows=[];
     for(const id of ["quick-catalog","quick-worker","game-count","game-state","worker-state","worker-usage"])$(id).textContent="—";
     for(const id of ["monitor-time","game-sync","game-error","game-results","worker-time"])$(id).textContent="";

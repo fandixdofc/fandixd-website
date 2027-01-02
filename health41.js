@@ -11,12 +11,12 @@
     if(hours>=6) return ["warn","Perlu diperiksa"];
     return ["ok","Terbarui"];
   };
-  function mount({base}){
+  function mount({base,onStatus=()=>{}}){
     const $=id=>document.getElementById("h41-"+id);
-    const dash=document.getElementById("dashboard"), screen=document.querySelector('[data-screen="systems"]');
+    const dash=document.getElementById("dashboard");
     let sequence=0, controller=null, timer=null, details=null, count=null;
-    const put=(id,state,value,detail)=>{$(id).dataset.state=state;$(id).textContent=value;$(id+"-detail").textContent=detail;};
-    const visible=()=>!dash.hidden&&!screen.hidden&&!document.hidden;
+    const put=(id,state,value,detail)=>{$(id).dataset.state=state;$(id).textContent=value;$(id+"-detail").textContent=detail;onStatus(id,state,value,detail);};
+    const visible=()=>!dash.hidden&&!document.hidden;
     function domain(){
       const https=location.protocol==="https:", online=navigator.onLine;
       put("domain",https&&online?"ok":"warn",!online?"Perangkat offline":https?"HTTPS aktif":"Tanpa HTTPS",location.hostname+" · "+(online?"Perangkat melaporkan online":"Periksa koneksi perangkat"));
@@ -24,10 +24,10 @@
     function showAdmin(){
       if(!details)return;
       const c=details.catalog,w=details.worker,now=Date.now();
-      const [state,label]=catalog(c,now);
-      put("sync",state,label,c?"Sinkron: "+stamp(c.synced_at)+" · Percobaan: "+stamp(c.last_attempt)+" · "+count+" produk tersimpan. Data admin: "+stamp(details.as_of):"Data katalog belum tersedia.");
       const elapsed=age(details.as_of,now);
       const old=elapsed===null||elapsed>=5/60;
+      const [state,label]=catalog(c,now);
+      put("sync",old?"idle":state,old?"Data perlu dimuat ulang":label,c?"Sinkron: "+stamp(c.synced_at)+" · Percobaan: "+stamp(c.last_attempt)+" · "+count+" produk tersimpan. Data admin: "+stamp(details.as_of):"Data katalog belum tersedia.");
       const healthy=w?.online===true;
       put("worker",!w||old?"idle":healthy?"ok":"warn",!w?"Belum tersedia":old?"Data perlu dimuat ulang":healthy?"Heartbeat aktif":"Heartbeat tidak aktif","Heartbeat: "+stamp(w?.heartbeat)+" · Data admin: "+stamp(details.as_of));
     }
@@ -38,7 +38,7 @@
       if(!visible()||controller)return;
       domain();showAdmin();
       const n=++sequence, abort=new AbortController();controller=abort;$("refresh").disabled=true;
-      put("public","idle","Memeriksa…","Mengambil data katalog publik.");
+      // Keep the previous result visible until the new response arrives.
       const timeout=setTimeout(()=>abort.abort(),12000);
       try{
         if(!/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(base))throw Error("config");
@@ -59,7 +59,7 @@
       if(!visible()){stop();return;}
       if(timer===null){check();timer=setInterval(check,60000);}
     }
-    const obs=new MutationObserver(reconcile);obs.observe(dash,{attributes:true,attributeFilter:["hidden"]});obs.observe(screen,{attributes:true,attributeFilter:["hidden"]});
+    const obs=new MutationObserver(reconcile);obs.observe(dash,{attributes:true,attributeFilter:["hidden"]});
     document.addEventListener("visibilitychange",reconcile);
     window.addEventListener("online",()=>{if(visible())check();});
     window.addEventListener("offline",()=>{if(visible())domain();});
