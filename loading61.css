@@ -1,0 +1,14 @@
+/* FANDIXD branded loading screen; progressive enhancement */
+#fdx-loading61{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:20px;background:rgba(3,8,19,.86);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);font:600 14px/1.5 system-ui,sans-serif;color:#ecf9ff;opacity:1;transition:opacity .22s ease;pointer-events:auto}
+#fdx-loading61.fdx-loading61-exit{opacity:0;pointer-events:none}
+#fdx-loading61 .fdx-loading61-card{position:relative;display:grid;justify-items:center;gap:15px;width:min(242px,calc(100vw - 40px));padding:24px 16px 20px;box-sizing:border-box;border:1px solid #28caff;border-radius:22px;background:radial-gradient(ellipse at 50% 35%,#112b57 0%,#070f20 58%,#040a14 100%);box-shadow:0 0 38px #00aaff38,0 0 0 3px #1377ba26,inset 0 0 20px #1a6bc526}
+#fdx-loading61 .fdx-loading61-emblem{position:relative;width:150px;height:150px;display:grid;place-items:center;isolation:isolate}
+#fdx-loading61 .fdx-loading61-ring{position:absolute;inset:0;border-radius:50%;border:2px solid #1b4877;border-top-color:#6ce9ff;border-right-color:#008bff;box-shadow:0 0 14px #00baff55;animation:fdx-loading61-spin 1.05s linear infinite;z-index:1}
+#fdx-loading61 .fdx-loading61-logo{width:130px;height:130px;border-radius:50%;overflow:hidden;background:#061326 url("pwa-icon.svg") center/68% no-repeat;box-shadow:0 0 20px #00baff55}
+#fdx-loading61 .fdx-loading61-logo img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+#fdx-loading61 .fdx-loading61-track{width:80%;height:3px;overflow:hidden;border-radius:10px;background:#153754}
+#fdx-loading61 .fdx-loading61-track::after{content:"";display:block;height:3px;width:43%;border-radius:10px;background:linear-gradient(90deg,transparent,#0cb8ff,#a1efff);animation:fdx-loading61-sweep 1.15s ease-in-out infinite}
+#fdx-loading61 .fdx-loading61-text{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#d3f5ff;margin:0}
+@keyframes fdx-loading61-spin{to{transform:rotate(360deg)}}@keyframes fdx-loading61-sweep{from{transform:translateX(-105%)}to{transform:translateX(340%)}}
+@media(prefers-reduced-motion:reduce){#fdx-loading61,#fdx-loading61 .fdx-loading61-ring,#fdx-loading61 .fdx-loading61-track::after{animation:none;transition:none}#fdx-loading61 .fdx-loading61-track::after{transform:translateX(70%)}}
+@media(max-height:400px){#fdx-loading61 .fdx-loading61-card{padding:12px;gap:8px}#fdx-loading61 .fdx-loading61-emblem{width:100px;height:100px}#fdx-loading61 .fdx-loading61-logo{width:85px;height:85px}}
