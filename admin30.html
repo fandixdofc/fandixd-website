@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.supabase.co blob:; connect-src https://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Admin FANDIXD</title>
 <link rel="stylesheet" href="admin30.css?v=30">
@@ -40,7 +41,7 @@
 <script defer src="backup58.js?v=1"></script>
 <link rel="stylesheet" href="customers44.css?v=44">
 <script defer src="customers44.js?v=44"></script>
-<link rel="stylesheet" href="voucher44-admin.css?v=1"><script defer src="voucher44-admin.js?v=1"></script><link rel="stylesheet" href="loyalty45-admin.css?v=1"><script defer src="loyalty45-admin.js?v=1"></script><link rel="stylesheet" href="referral46-admin.css?v=1"><script defer src="referral46-admin.js?v=1"></script><link rel="stylesheet" href="invoice47.css?v=1"><script defer src="invoice47.js?v=1"></script><link rel="stylesheet" href="review48.css?v=1"><script defer src="review48.js?v=1"></script><link rel="stylesheet" href="transaction49.css?v=1"><script defer src="transaction49.js?v=1"></script><link rel="stylesheet" href="chat50.css?v=1"><script defer src="chat50.js?v=1"></script><link rel="stylesheet" href="crm52.css?v=1"><script defer src="crm52.js?v=1"></script><link rel="stylesheet" href="finance53.css?v=1"><script defer src="finance53.js?v=1"></script><link rel="stylesheet" href="report54.css?v=1"><script defer src="report54.js?v=1"></script><link rel="stylesheet" href="stock55.css?v=1"><script defer src="stock55.js?v=1"></script><link rel="stylesheet" href="staff56.css?v=1"><script defer src="staff56.js?v=1"></script><link rel="stylesheet" href="monitor57.css?v=1"><script defer src="monitor57.js?v=1"></script><link rel="stylesheet" href="session-persist.css?v=1"><script defer src="session-persist.js?v=1"></script><script defer src="admin38.js?v=58b"></script>
+<link rel="stylesheet" href="voucher44-admin.css?v=1"><script defer src="voucher44-admin.js?v=1"></script><link rel="stylesheet" href="loyalty45-admin.css?v=1"><script defer src="loyalty45-admin.js?v=1"></script><link rel="stylesheet" href="referral46-admin.css?v=1"><script defer src="referral46-admin.js?v=1"></script><link rel="stylesheet" href="invoice47.css?v=1"><script defer src="invoice47.js?v=1"></script><link rel="stylesheet" href="review48.css?v=1"><script defer src="review48.js?v=1"></script><link rel="stylesheet" href="transaction49.css?v=1"><script defer src="transaction49.js?v=1"></script><link rel="stylesheet" href="chat50.css?v=1"><script defer src="chat50.js?v=1"></script><link rel="stylesheet" href="crm52.css?v=1"><script defer src="crm52.js?v=1"></script><link rel="stylesheet" href="finance53.css?v=1"><script defer src="finance53.js?v=1"></script><link rel="stylesheet" href="report54.css?v=1"><script defer src="report54.js?v=1"></script><link rel="stylesheet" href="stock55.css?v=1"><script defer src="stock55.js?v=1"></script><link rel="stylesheet" href="staff56.css?v=1"><script defer src="staff56.js?v=1"></script><link rel="stylesheet" href="monitor57.css?v=1"><script defer src="monitor57.js?v=1"></script><link rel="stylesheet" href="session-persist.css?v=1"><script defer src="session-persist.js?v=1"></script><script defer src="admin38.js?v=59"></script>
 </head>
 <body>
 <header><a class="brand" href="index.html">FANDI<span>XD</span><small>DIGITAL CREATIVE</small></a><button class="secondary" id="logout" hidden>Keluar</button></header>
@@ -347,7 +348,7 @@
 <label for="b58-list">Cadangan tersimpan</label><select id="b58-list"><option value="">Muat daftar cadangan</option></select>
 <button id="b58-download" type="button" disabled>Unduh JSON Privat</button> <button id="b58-check" class="secondary" type="button" disabled>Periksa &amp; Pratinjau</button>
 <label for="b58-file">Periksa file cadangan offline</label><input id="b58-file" type="file" accept=".json,application/json">
-<pre id="b58-report" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
+<pre id="b58-report" class="b58-report"></pre>
 <button id="b58-convert" class="secondary" type="button" disabled>Siapkan File Pemulihan Draft Website</button>
 <p class="muted note">File berisi data bisnis dan pelanggan: jangan unggah ke GitHub atau bagikan. Pemeriksaan tidak menimpa data aktif. Untuk pemulihan pesanan, pembayaran, atau seluruh database gunakan proses pemulihan terpisah melalui Supabase. Snapshot ini bukan backup penuh; tidak mencakup Auth, Storage, kredensial, atau seluruh tabel.</p>
 <p id="b58-status" role="status" aria-live="polite" class="muted note"></p>
@@ -388,6 +389,15 @@
 <p class="muted note">Endpoint katalog diperiksa setiap 60 detik saat Admin Center aktif dan terlihat. Untuk data sinkronisasi internal serta heartbeat terbaru, tekan Muat ulang. Tidak mengirim notifikasi push, WhatsApp, atau Telegram.</p>
 </div></section>
 <section data-screen="monitor57" hidden>
+<div class="panel section-gap" id="s59-panel">
+<h2>Keamanan Akun &amp; Database</h2>
+<p class="muted">Khusus Super Admin. Periksa sesi saat ini dan proteksi RLS tabel publik. Jumlah catatan sesi bukan bukti jumlah perangkat aktif.</p>
+<button class="secondary" id="s59-check" type="button">Periksa Keamanan</button>
+<button class="secondary" id="s59-others" type="button">Keluar dari Perangkat Lain</button>
+<p id="s59-report" role="status" aria-live="polite">Belum diperiksa.</p>
+<p class="muted">Gunakan perangkat pribadi, kata sandi unik, dan simpan cadangan secara privat. Tidak ada sesi lain yang diakhiri tanpa konfirmasi Anda.</p>
+</div>
+
 <div class="panel m57">
 <div class="section-heading"><h2>Monitoring Server &amp; Layanan</h2><button class="secondary" type="button" id="m57-refresh">Muat ulang</button></div>
 <p class="muted">Pemeriksaan otomatis tiap 15 menit, tanpa transaksi. Hasil HTTP dapat menyusul sekitar 2 menit.</p>
