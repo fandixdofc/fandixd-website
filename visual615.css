@@ -1,0 +1,72 @@
+/* FANDIXD Visual Experience 2.0 — independent, public-page-only progressive enhancement. */
+html.fdx-fx{--fx-accent:var(--fdx34-accent,#51dcff);--fx-secondary:#258cff;--fx-glow:color-mix(in srgb,var(--fx-accent) 29%,transparent);--fx-edge:color-mix(in srgb,var(--fx-accent) 48%,#22354b);--fx-ink:#07121e}
+html.fdx-fx[data-fdx-fx-theme=blue]{--fx-accent:#51dcff;--fx-secondary:#3978ff}
+html.fdx-fx[data-fdx-fx-theme=purple]{--fx-accent:#d4a6ff;--fx-secondary:#8655ff}
+html.fdx-fx[data-fdx-fx-theme=red]{--fx-accent:#ff829e;--fx-secondary:#ff416b}
+html.fdx-fx[data-fdx-fx-theme=green]{--fx-accent:#6df4c0;--fx-secondary:#15ba91}
+html.fdx-fx[data-fdx-fx-theme=gold]{--fx-accent:#ffd782;--fx-secondary:#f3a93d}
+/* Keep the animation layer entirely decorative and outside user input hit testing. */
+#fdx-fx-particles,#particles.fdx-fx-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none!important;opacity:.47;display:block}
+html.fdx-fx[data-fdx-fx-mode=lite] :is(#fdx-fx-particles,#particles.fdx-fx-canvas){display:none}
+html.fdx-fx[data-fdx-fx-mode=standard] :is(#fdx-fx-particles,#particles.fdx-fx-canvas){opacity:.28}
+html.fdx-fx body{background-image:radial-gradient(ellipse at 14% 10%,color-mix(in srgb,var(--fx-accent) 8%,transparent),transparent 48%),radial-gradient(ellipse at 86% 2%,color-mix(in srgb,var(--fx-secondary) 11%,transparent),transparent 52%)}
+/* Navigation stays in its existing layout and stacking context. */
+html.fdx-fx body>header{border-bottom-color:var(--fx-edge);box-shadow:0 1px 12px var(--fx-glow),0 5px 20px #0003}
+html.fdx-fx:not([data-fdx-fx-mode=lite]) body>header{background:color-mix(in srgb,var(--fdx34-bg,#080e19) 91%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+html.fdx-fx body>header :is(a[aria-current=page],a[aria-current=true]){outline:1px solid var(--fx-edge);outline-offset:-1px;box-shadow:0 0 10px var(--fx-glow)}
+html.fdx-fx :is(.brand-icon,.hero-ring,.hero-image-frame,.hero-brand-card,.float-chip){border-color:var(--fx-edge)}
+html.fdx-fx :is(.hero-halo,.ambient-a,.ambient-b,.page-progress){background:var(--fx-accent)}
+html.fdx-fx .gradient-text{background-image:linear-gradient(110deg,#f7fcff 0%,var(--fx-accent) 53%,var(--fx-secondary) 100%);background-clip:text;-webkit-background-clip:text;color:transparent}
+html.fdx-fx :is(.eyebrow,.kicker,.tiny-label,.brand-word>span,.card-meta,.card-body>a,.portfolio-info>span){color:var(--fx-accent)}
+html.fdx-fx .hero-image-frame{box-shadow:0 0 38px var(--fx-glow);isolation:isolate}
+html.fdx-fx:not([data-fdx-fx-mode=lite]) .hero-image-frame img{animation:fdx-fx-character 7s ease-in-out infinite;transform-origin:50% 55%}
+html.fdx-fx:not([data-fdx-fx-mode=lite]) .visual-scan{background:linear-gradient(90deg,transparent,var(--fx-accent),transparent);box-shadow:0 0 12px var(--fx-accent)}
+html.fdx-fx .hero :is(.hero-image-frame,.hero-detail){border-color:var(--fx-edge)}
+/* Preserve existing background images, layout and selected/disabled states. */
+html.fdx-fx :is(.service-card,.portfolio-item,.game,.package,.promo-card,.package-card,.faq-item,.contact-item,.why-panel,.contact-card,.fdx32-banner){border-color:color-mix(in srgb,var(--fx-accent) 18%,#243548)}
+html.fdx-fx :is(.game,.package)[aria-pressed=true]{border-color:var(--fx-accent);box-shadow:inset 0 0 0 1px var(--fx-accent),0 0 16px var(--fx-glow)}
+html.fdx-fx :is(.btn.primary,.primary,.fdx32-cta):not(.disabled):not(:disabled):not([aria-disabled=true]){box-shadow:0 0 13px var(--fx-glow),0 3px 10px #0004}
+html.fdx-fx[data-fdx-fx-theme]:not([data-fdx-fx-theme=default]) :is(.btn.primary,.primary,.fdx32-cta):not(.disabled):not(:disabled):not([aria-disabled=true]){background:linear-gradient(115deg,var(--fx-accent),color-mix(in srgb,var(--fx-accent) 80%,#fff));color:var(--fx-ink)!important}
+html.fdx-fx:not([data-fdx-fx-mode=lite]) :is(.service-card,.portfolio-item,.game,.package,.promo-card,.package-card){transition:transform .18s ease,border-color .18s,box-shadow .18s}
+@media (hover:hover) and (pointer:fine){html.fdx-fx:not([data-fdx-fx-mode=lite]) :is(.service-card,.portfolio-item,.game,.package,.promo-card,.package-card):hover{border-color:var(--fx-accent);box-shadow:0 0 18px var(--fx-glow),0 12px 30px #0004}html.fdx-fx[data-fdx-fx-mode=ultra] .fdx-fx-tilt{transform:perspective(750px) translateY(-4px) rotateX(var(--fx-rx,0deg)) rotateY(var(--fx-ry,0deg));transition:transform .11s ease,border-color .18s,box-shadow .18s}}
+html.fdx-fx:not([data-fdx-fx-mode=lite]) .fdx-fx-press{animation:fdx-fx-electric .38s ease-out both}
+html.fdx-fx:not([data-fdx-fx-mode=lite]) .fdx-fx-notice{animation:fdx-fx-status .55s ease-out both}
+html.fdx-fx[data-fdx-fx-mode=ultra] :is(.hero-brand-card,.game[aria-pressed=true]){animation:fdx-fx-glow 3.5s ease-in-out infinite}
+/* Original CSS mascot; no image request or animation library. */
+.fdx-fx-mascot{position:absolute;right:9px;bottom:6px;z-index:3;display:flex;align-items:center;gap:8px;pointer-events:none;max-width:95%;color:#eef9ff;font:600 10px/1.35 system-ui,sans-serif}
+.fdx-fx-mascot-body{position:relative;display:grid;place-items:center;width:46px;height:42px;flex:none;background:linear-gradient(145deg,#203a55,#07101e);border:1px solid var(--fx-accent);border-radius:13px 13px 15px 15px;box-shadow:0 0 13px var(--fx-glow)}
+.fdx-fx-mascot-body:before{content:"";position:absolute;left:50%;top:-9px;width:2px;height:8px;background:var(--fx-accent);box-shadow:0 0 5px var(--fx-accent)}
+.fdx-fx-mascot-body:after{content:"";position:absolute;left:calc(50% - 2px);top:-11px;width:6px;height:6px;border-radius:50%;background:var(--fx-accent);box-shadow:0 0 7px var(--fx-accent)}
+.fdx-fx-mascot-face{display:flex;align-items:center;justify-content:center;gap:8px;width:36px;height:23px;border-radius:8px;background:#061020;border:1px solid #31475c}
+.fdx-fx-mascot-face i{width:4px;height:10px;border-radius:4px;background:var(--fx-accent);box-shadow:0 0 6px var(--fx-accent)}
+.fdx-fx-mascot-label{max-width:115px;padding:6px 8px;border:1px solid var(--fx-edge);border-radius:8px;background:#071322ed;box-shadow:0 4px 12px #0005}
+html.fdx-fx:not([data-fdx-fx-mode=lite]) .fdx-fx-mascot-body{animation:fdx-fx-float 4s ease-in-out infinite}
+html.fdx-fx:not([data-fdx-fx-mode=lite]) .fdx-fx-mascot-face i{animation:fdx-fx-blink 5.8s ease-in-out infinite}
+/* Accessible settings, in normal document flow; never cover checkout or chat. */
+.fdx-fx-control{position:relative;z-index:1;max-width:1200px;margin:6px auto 0;padding:0 16px;color:#e5f2ff;font:500 13px/1.5 system-ui,sans-serif;display:flex;justify-content:flex-end;box-sizing:border-box;width:100%}
+.fdx-fx-control>details{width:min(100%,370px);max-width:100%;display:flex;flex-direction:column;align-items:flex-end}
+.fdx-fx-control summary{display:flex;align-items:center;justify-content:center;gap:7px;width:max-content;max-width:100%;margin-left:auto;min-height:40px;padding:7px 12px;box-sizing:border-box;cursor:pointer;list-style:none;border:1px solid var(--fx-edge);border-radius:999px;background:#0c1727;color:#edf7ff;box-shadow:0 0 10px var(--fx-glow);user-select:none;touch-action:manipulation}
+.fdx-fx-control summary::-webkit-details-marker{display:none}.fdx-fx-control summary:focus-visible,.fdx-fx-control button:focus-visible{outline:2px solid var(--fx-accent);outline-offset:3px}
+.fdx-fx-dot{height:8px;width:8px;flex:none;border-radius:50%;background:var(--fx-accent);box-shadow:0 0 8px var(--fx-accent)}
+.fdx-fx-state{color:var(--fx-accent);font-weight:750}.fdx-fx-chevron{font-size:12px;color:#a8bed2}.fdx-fx-control details[open] .fdx-fx-chevron{transform:rotate(180deg)}
+.fdx-fx-panel{margin-top:8px;padding:13px;border:1px solid var(--fx-edge);border-radius:14px;background:#0c1625;box-shadow:0 0 16px var(--fx-glow);width:100%;box-sizing:border-box;text-align:left}
+.fdx-fx-panel fieldset{border:0;margin:0 0 12px;padding:0;min-width:0}.fdx-fx-panel legend{font-weight:750;margin-bottom:7px;color:#f1f8ff}.fdx-fx-options{display:flex;flex-wrap:wrap;gap:6px}.fdx-fx-options button,.fdx-fx-reset{font:600 12px/1.35 system-ui,sans-serif;color:#dceaff;border:1px solid #39516b;background:#122033;border-radius:9px;padding:8px 10px;min-height:40px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;touch-action:manipulation}.fdx-fx-options button[aria-pressed=true]{background:color-mix(in srgb,var(--fx-accent) 15%,#0b1726);color:#fff;border-color:var(--fx-accent);box-shadow:0 0 0 1px var(--fx-accent)}.fdx-fx-swatch{width:11px;height:11px;border-radius:50%;background:var(--swatch);flex:none}.fdx-fx-hint{margin:4px 0 10px;color:#a8bcd1;font:12px/1.5 system-ui,sans-serif}.fdx-fx-reset{margin-top:0;min-height:36px}.fdx-fx-control .fdx-fx-options button{width:auto}
+html.fdx-fx[data-fdx-fx-mode=lite] :is(.hero-halo,.float-chip,.visual-scan,.floating-wa,.hero-image-frame img,.fdx-fx-mascot-body,.fdx-fx-mascot-face i,.fdx-loading61-ring,.fdx-loading61-track){animation:none!important}
+html.fdx-fx[data-fdx-fx-mode=lite] .reveal{opacity:1;transform:none;transition:none}
+html.fdx-fx[data-fdx-fx-mode=lite] :is(.ambient,.hero-halo){filter:none;opacity:.07}
+@keyframes fdx-fx-character{0%,100%{transform:scale(1.005) translateY(0)}50%{transform:scale(1.045) translateY(-3px)}}
+@keyframes fdx-fx-glow{0%,100%{filter:drop-shadow(0 0 2px var(--fx-glow))}50%{filter:drop-shadow(0 0 9px var(--fx-glow))}}
+@keyframes fdx-fx-electric{0%{filter:brightness(1)}40%{filter:brightness(1.32);box-shadow:0 0 23px var(--fx-accent)}100%{filter:brightness(1)}}
+@keyframes fdx-fx-status{0%{opacity:.65;filter:brightness(1.2)}100%{opacity:1;filter:none}}
+@keyframes fdx-fx-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes fdx-fx-blink{0%,43%,47%,100%{transform:scaleY(1)}45%{transform:scaleY(.12)}}
+/* Cross-document visual transition, without interception or checkout delay. */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.18s;animation-timing-function:ease-out}
+html[data-fdx-fx-mode=lite]::view-transition-old(root),html[data-fdx-fx-mode=lite]::view-transition-new(root){animation:none}
+@media(max-width:760px){.fdx-fx-control{padding:0 12px;margin-top:4px}.fdx-fx-control summary{min-height:36px;padding:6px 10px;font-size:12px}.fdx-fx-mascot{right:10px;bottom:3px}.fdx-fx-mascot-label{font-size:9px;max-width:104px}.fdx-fx-mascot-body{width:40px;height:36px}.fdx-fx-mascot-face{width:31px;height:21px}html.fdx-fx:not([data-fdx-fx-mode=lite]) body>header{-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}html.fdx-fx[data-fdx-fx-mode=standard] :is(.ambient,.hero-halo){animation:none!important}}
+@media(prefers-reduced-motion:reduce){html.fdx-fx *:is(.reveal,.hero-halo,.float-chip,.visual-scan,.floating-wa,.hero-image-frame img,.fdx-fx-mascot-body,.fdx-fx-mascot-face i,.fdx-fx-press,.fdx-fx-notice,.fdx-loading61-ring,.fdx-loading61-track){animation:none!important;transition:none!important}html.fdx-fx .reveal{opacity:1;transform:none}#fdx-fx-particles,#particles.fdx-fx-canvas{display:none!important}::view-transition-old(root),::view-transition-new(root){animation:none!important}}
+/* Sweep two neon hues around the selected edge; no extra layers over card artwork. */
+@keyframes fdx-fx-glow{0%,100%{border-color:var(--fx-accent);box-shadow:2px 0 12px var(--fx-glow)}50%{border-color:var(--fx-secondary);box-shadow:-2px 0 18px color-mix(in srgb,var(--fx-secondary) 42%,transparent)}}
+html.fdx-fx[data-fdx-fx-mode=lite] :is(.ring-one,.ring-two,.type-cursor,.live-dot,.online-status i),html.fdx-fx[data-fdx-fx-mode=lite] .about-art::before{animation:none!important}
+@media(max-width:760px){html.fdx-fx[data-fdx-fx-mode=standard] :is(.ring-one,.ring-two),html.fdx-fx[data-fdx-fx-mode=standard] .about-art::before{animation-play-state:paused}}
