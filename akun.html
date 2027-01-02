@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#080e19"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://*.supabase.co; base-uri 'none'; object-src 'none'; form-action 'none'"><title>Akun Pelanggan | FANDIXD</title><link rel="stylesheet" href="account41.css?v=45"><script defer src="admin-config.js"></script><link rel="stylesheet" href="referral46.css?v=1"><script defer src="referral46-member.js?v=1"></script><link rel="stylesheet" href="invoice47.css?v=1"><script defer src="invoice47.js?v=1"></script><script defer src="account41.js?v=47"></script></head>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#080e19"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://*.supabase.co; base-uri 'none'; object-src 'none'; form-action 'none'"><title>Akun Pelanggan | FANDIXD</title><link rel="stylesheet" href="account41.css?v=45"><script defer src="admin-config.js"></script><link rel="stylesheet" href="referral46.css?v=1"><script defer src="referral46-member.js?v=1"></script><link rel="stylesheet" href="invoice47.css?v=1"><script defer src="invoice47.js?v=1"></script><link rel="stylesheet" href="review48.css?v=1"><script defer src="review48.js?v=1"></script><script defer src="account41.js?v=48"></script></head>
 <body><header><a class="brand" href="index.html"><img src="assets/brand-logo.webp" alt="" width="44" height="44"><span>FANDI<span class="accent">XD</span><small>DIGITAL CREATIVE</small></span></a><a href="index.html" class="back">Beranda ↗</a></header>
 <main><section class="intro" id="intro"><h1>Akun <span>FANDIXD.</span></h1><p>Masuk untuk menggunakan akun pelanggan FANDIXD. Buat akun dengan alamat email aktif dan kata sandi yang aman.</p><div class="info"><strong>Email terverifikasi</strong><span>Verifikasi alamat email sebelum masuk.</span></div></section>
 <section class="card" id="auth-card"><div class="tabs" aria-label="Pilihan akun"><button id="login-tab" type="button" aria-pressed="true">Masuk</button><button id="register-tab" type="button" aria-pressed="false">Daftar</button></div>
@@ -56,5 +56,16 @@
     <div class="i47-line i47-total"><span>Total pesanan (IDR)</span><strong id="i47-total"></strong></div>
     <p class="i47-small" id="i47-note"></p><p class="i47-small">Data diambil: <span id="i47-as-of"></span>. Invoice pesanan, bukan faktur pajak.</p><p class="i47-small">FANDIXD Digital Creative · www.fandixd.kdns.fr</p>
   </div>
+</dialog>
+<dialog id="rm48-dialog" aria-labelledby="rm48-title">
+ <div class="rv48-head"><h2 id="rm48-title">Ulasan pelanggan</h2><div><button type="button" class="secondary" id="rm48-reload" disabled>Muat ulang</button> <button type="button" class="secondary" id="rm48-close">Tutup</button></div></div>
+ <p id="rm48-message" role="status" aria-live="polite"></p>
+ <div class="rv48-content" id="rm48-content" hidden><p id="rm48-number"></p><p id="rm48-state"></p><p id="rm48-reason" class="muted"></p><p id="rm48-hint"></p>
+  <form id="rm48-form" hidden><label for="rm48-rating">Rating layanan</label><select id="rm48-rating" required><option value="">Pilih rating</option><option value="5">5 ★★★★★ — Sangat puas</option><option value="4">4 ★★★★☆ — Puas</option><option value="3">3 ★★★☆☆ — Cukup</option><option value="2">2 ★★☆☆☆ — Kurang puas</option><option value="1">1 ★☆☆☆☆ — Tidak puas</option></select>
+   <label for="rm48-body">Ulasan (10–1.000 karakter)</label><textarea id="rm48-body" rows="5" minlength="10" maxlength="1000" placeholder="Ceritakan pengalaman yang benar-benar kamu alami." required></textarea>
+   <label class="rv48-consent"><input id="rm48-consent" type="checkbox" required><span>Saya setuju rating dan teks ini dipublikasikan secara anonim setelah moderasi. Jangan sertakan nomor pesanan, kontak, data pribadi, atau informasi rahasia.</span></label>
+   <button id="rm48-submit" type="submit" disabled>Kirim ulasan</button></form>
+  <button id="rm48-withdraw" class="secondary" type="button" hidden disabled>Tarik ulasan</button>
+ </div>
 </dialog>
 </body></html>
