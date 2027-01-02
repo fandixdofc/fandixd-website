@@ -118,7 +118,7 @@
   }
 
   const setBusy = value => {busy=value;$("reload").disabled=value;$("prev").disabled=value||offset===0;$("next").disabled=value||offset+pageSize>=count;for(const b of document.querySelectorAll("#orders button,#orders input,#orders select,#packages button,#packages input,#export,#filters button,#filters input,#filters select"))b.disabled=value;};
-  const reset = () => {transaction49.reset();review48.reset();invoice47.reset();referral46.reset();loyalty45.reset();vouchers44.reset();customers44.reset();backup43.reset();analytics38.reset();seo37.reset();page36.reset();nav35.reset();theme34.reset();media33.reset();builder32.reset();cms31.reset();reset30();token="";epoch++;requestId++;offset=0;count=0;query="";filter="all";busy=false;$("orders").replaceChildren();$("packages").replaceChildren();$("audit").replaceChildren();$("quoted-total").textContent="—";$("unquoted").textContent="—";$("page").textContent="";$("result-info").textContent="";for(const s of ["total","pending","active","completed"])$(""+s).textContent="—";$("query").value="";$("filter").value="all";$("password").value="";$("email").value="";$("dashboard").hidden=true;$("logout").hidden=true;$("login").hidden=false;};
+  const reset = () => {chat50.reset();transaction49.reset();review48.reset();invoice47.reset();referral46.reset();loyalty45.reset();vouchers44.reset();customers44.reset();backup43.reset();analytics38.reset();seo37.reset();page36.reset();nav35.reset();theme34.reset();media33.reset();builder32.reset();cms31.reset();reset30();token="";epoch++;requestId++;offset=0;count=0;query="";filter="all";busy=false;$("orders").replaceChildren();$("packages").replaceChildren();$("audit").replaceChildren();$("quoted-total").textContent="—";$("unquoted").textContent="—";$("page").textContent="";$("result-info").textContent="";for(const s of ["total","pending","active","completed"])$(""+s).textContent="—";$("query").value="";$("filter").value="all";$("password").value="";$("email").value="";$("dashboard").hidden=true;$("logout").hidden=true;$("login").hidden=false;};
   async function api(path,body,access="") {
     const headers={"apikey":key,"Content-Type":"application/json"};
     if(access)headers.Authorization="Bearer "+access;
@@ -140,6 +140,7 @@
   const customers44=window.FDXCUSTOMERS44.mount({rpc,session:()=>({token}),denied,onDenied:handle,statuses,payments});
  const vouchers44=window.FDXVOUCHER44.mount({rpc,session:()=>({token}),denied,onDenied:handle});
  const loyalty45=window.FDXLOYALTY45.mount({rpc,session:()=>({token}),denied,onDenied:handle});
+ const chat50=window.FDXCHAT50.mount({scope:"admin",rpc:(n,b,t)=>rpc("fandixd_chat50_"+n,b,t),session:()=>({token}),onDenied:handle});
  const transaction49=window.FDXTRANSACTION49.mount({scope:"admin",rpc:(n,b,t)=>rpc("fandixd_notify49_"+n,b,t),session:()=>({token}),onDenied:handle,onOpen:()=>switchTab("notifications")});
  $("na49-orders").addEventListener("click",()=>switchTab("orders"));
  $("n42-open").addEventListener("click",()=>transaction49.refresh());
@@ -271,7 +272,7 @@
       if(own!==epoch)return;
       if(allowed!==true){msg("Akun ini tidak memiliki izin admin.",true);return;}
       token=auth.access_token;
-      $("email").value="";$("login").hidden=true;$("dashboard").hidden=false;$("logout").hidden=false;offset=0;transaction49.start();
+      $("email").value="";$("login").hidden=true;$("dashboard").hidden=false;$("logout").hidden=false;offset=0;transaction49.start();chat50.start();
       await load();
     }catch(e){if(own===epoch){msg(e.status===400||e.status===401?"Email atau kata sandi tidak valid, atau akun belum aktif.":"Gagal masuk. Periksa koneksi dan konfigurasi.",true);}}
     finally{$("login-button").disabled=!configured;}
@@ -286,6 +287,7 @@
   window.addEventListener("pageshow", e=>{if(e.persisted){reset();msg("Masuk kembali untuk melihat pesanan.");}});
   if(!configured){$("login-button").disabled=true;msg("Konfigurasi admin belum lengkap. Isi publishable key di admin-config.js.",true);}
 })();
+
 
 
 

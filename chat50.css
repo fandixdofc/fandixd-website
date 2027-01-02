@@ -1,0 +1,37 @@
+.c50-badge{display:inline-flex;align-items:center;justify-content:center;min-width:23px;height:23px;border-radius:999px;padding:0 6px;background:#60dafa;color:#082132;font-size:12px;font-weight:800;margin-left:4px}
+.c50-badge[hidden],.c50 [hidden],#cm50-dialog [hidden]{display:none!important}
+#cm50-open{width:auto!important;min-height:40px!important;font-size:14px}
+#cm50-dialog{box-sizing:border-box;width:min(660px,calc(100% - 20px));max-width:none;max-height:92vh;max-height:92dvh;overflow:auto;padding:0;background:#111d2d;color:#edf6ff;border:1px solid #35546e;border-radius:18px;box-shadow:0 15px 85px #0009}
+#cm50-dialog::backdrop{background:#020712d9;backdrop-filter:blur(4px)}
+.c50 .c50-head,#cm50-dialog .c50-head{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid #30475c}
+#cm50-dialog .c50-head{padding:16px 18px 12px}
+.c50-head h2,.c50-head h3{margin:0;font-size:18px;overflow-wrap:anywhere}
+.c50-head .c50-state{color:#60dafa;font-size:13px;margin:3px 0}
+#cm50-dialog .c50-content{padding:12px 18px 18px;min-width:0}
+.c50-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.c50 button:not(.c50-thread),#cm50-dialog button{width:auto;min-height:40px;margin:0;padding:8px 12px;font-size:13px}
+.c50 .c50-privacy,#cm50-dialog .c50-privacy,.c50 .c50-status,#cm50-dialog .c50-status{font-size:12px;color:#aebdd0;line-height:1.5;margin:8px 0;overflow-wrap:anywhere}
+.c50 .c50-messages,#cm50-dialog .c50-messages{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:13px;min-height:180px;height:clamp(180px,35vh,390px);overflow-y:auto;overscroll-behavior:contain;border:1px solid #30475c;border-radius:12px;background:#080f1c;scrollbar-color:#48627b #0b1625}
+.c50-message{flex:0 0 auto;max-width:min(88%,580px);min-width:0;border:1px solid #30475c;border-radius:13px 13px 13px 3px;background:#142338;padding:9px 12px;overflow-wrap:anywhere}
+.c50-message[data-mine=true]{align-self:flex-end;background:#123753;border-color:#286b90;border-radius:13px 13px 3px 13px}
+.c50-sender{font-weight:750;font-size:12px;color:#60dafa;margin-bottom:3px}
+.c50-text{color:#edf6ff;font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;margin:3px 0}
+.c50-time{font-size:11px;color:#aebdd0}
+.c50-empty{color:#aebdd0;text-align:center;width:100%;font-size:13px;margin:auto;overflow-wrap:anywhere}
+.c50 .c50-compose,#cm50-dialog .c50-compose{display:grid;gap:7px;margin:12px 0 0}
+.c50 .c50-compose textarea,#cm50-dialog .c50-compose textarea{width:100%;box-sizing:border-box;padding:12px;min-height:78px;max-height:200px;resize:vertical;border:1px solid #415770;border-radius:11px;background:#0b1625;color:#edf6ff;font:inherit;font-size:14px}
+.c50 .c50-compose button,#cm50-dialog .c50-compose button{justify-self:end}
+.c50 .c50-layout{display:grid;grid-template-columns:minmax(220px, .8fr) minmax(0,1.35fr);gap:14px;margin-top:16px}
+.c50 .c50-layout>div{min-width:0}
+.c50 .c50-inbox{padding:12px;border:1px solid #30475c;border-radius:12px;background:#0b1625}
+.c50 .c50-inbox select{width:100%;margin:8px 0}
+.c50 .c50-list{display:grid;gap:8px;margin:12px 0}
+.c50 .c50-thread{display:grid;gap:5px;text-align:left;white-space:normal;width:100%;min-width:0;padding:10px;border:1px solid #30475c;background:#111e30;border-radius:10px;font-size:13px;color:#edf6ff;overflow-wrap:anywhere;margin:0}
+.c50 .c50-thread[aria-pressed=true]{border-color:#60dafa;background:#15344b}
+.c50-thread-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;flex-wrap:wrap}
+.c50-thread-top small,.c50-preview{color:#aebdd0;font-size:12px;line-height:1.45}
+.c50-preview{display:block;white-space:normal;overflow-wrap:anywhere}
+.c50-new{font-size:12px;color:#60dafa;font-weight:750}
+.c50-chat{min-width:0;border:1px solid #30475c;border-radius:12px;padding:13px;background:#0b1625}
+@media(max-width:900px){.c50 .c50-layout{grid-template-columns:1fr}.c50 .c50-list{max-height:300px;overflow-y:auto}.c50 .c50-messages,#cm50-dialog .c50-messages{height:clamp(180px,35vh,390px)}}
+@media(max-width:520px){#cm50-dialog .c50-head,#cm50-dialog .c50-content{padding:12px}.c50 button:not(.c50-thread),#cm50-dialog button{min-height:44px}.c50 .c50-layout{gap:10px}.c50-chat{padding:10px}#cm50-dialog .c50-messages{height:34dvh}.c50-message{max-width:94%}}
