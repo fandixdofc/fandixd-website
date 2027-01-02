@@ -70,3 +70,27 @@ html[data-fdx-fx-mode=lite]::view-transition-old(root),html[data-fdx-fx-mode=lit
 @keyframes fdx-fx-glow{0%,100%{border-color:var(--fx-accent);box-shadow:2px 0 12px var(--fx-glow)}50%{border-color:var(--fx-secondary);box-shadow:-2px 0 18px color-mix(in srgb,var(--fx-secondary) 42%,transparent)}}
 html.fdx-fx[data-fdx-fx-mode=lite] :is(.ring-one,.ring-two,.type-cursor,.live-dot,.online-status i),html.fdx-fx[data-fdx-fx-mode=lite] .about-art::before{animation:none!important}
 @media(max-width:760px){html.fdx-fx[data-fdx-fx-mode=standard] :is(.ring-one,.ring-two),html.fdx-fx[data-fdx-fx-mode=standard] .about-art::before{animation-play-state:paused}}
+
+/* FANDIXD Visual Premium — scoped to the existing performance controller. */
+html.fdx-fx[data-fdx-fx-theme=ramadan]{--fx-accent:#77e8b0;--fx-secondary:#e6c16e}
+html.fdx-fx[data-fdx-fx-theme=merdeka]{--fx-accent:#ff888f;--fx-secondary:#f6f5ff}
+html.fdx-fx[data-fdx-fx-theme=natal]{--fx-accent:#8de2b0;--fx-secondary:#f47a85}
+html.fdx-fx[data-fdx-fx-theme=tahunbaru]{--fx-accent:#e6bcff;--fx-secondary:#ffc96d}
+.fdx-premium-wallpaper{position:fixed;inset:-6%;z-index:0;pointer-events:none!important;display:none;background:radial-gradient(ellipse at 14% 21%,color-mix(in srgb,var(--fx-accent) 12%,transparent),transparent 42%),radial-gradient(ellipse at 80% 74%,color-mix(in srgb,var(--fx-secondary) 14%,transparent),transparent 43%),repeating-linear-gradient(125deg,transparent 0 90px,color-mix(in srgb,var(--fx-accent) 3%,transparent) 91px 92px,transparent 94px 180px);opacity:.65}
+html.fdx-fx[data-fdx-premium=ultra][data-fdx-premium-wallpaper=true] .fdx-premium-wallpaper{display:block;animation:fdx-premium-wallpaper 13s ease-in-out infinite alternate;will-change:transform}
+html.fdx-fx[data-fdx-premium=standard][data-fdx-premium-wallpaper=true] .fdx-premium-wallpaper{display:block;opacity:.32}
+@keyframes fdx-premium-wallpaper{0%{transform:translate(-3%,-2%) scale(1)}100%{transform:translate(3%,2%) scale(1.08)}}
+html.fdx-fx[data-fdx-premium=ultra][data-fdx-premium-hologram=true] body>header .brand{animation:fdx-premium-hologram 5.5s ease-in-out infinite}
+html.fdx-fx[data-fdx-premium=standard][data-fdx-premium-hologram=true] body>header .brand{text-shadow:0 0 9px var(--fx-glow)}
+@keyframes fdx-premium-hologram{0%,100%{filter:drop-shadow(0 0 2px var(--fx-accent))}50%{filter:drop-shadow(2px 0 5px var(--fx-secondary)) drop-shadow(-2px 0 3px var(--fx-accent))}}
+/* Traveling edge glow is limited to the focused/hovered card, never replaces its content. */
+html.fdx-fx[data-fdx-premium=ultra][data-fdx-premium-border=true] :is(.service-card,.portfolio-item,.game,.package-card,.promo-card,.contact-card):is(:hover,:focus-within){animation:fdx-premium-edge 2.8s linear infinite}
+html.fdx-fx[data-fdx-premium=standard][data-fdx-premium-border=true] :is(.service-card,.portfolio-item,.game,.package-card,.promo-card,.contact-card){border-color:var(--fx-edge)}
+@keyframes fdx-premium-edge{0%,100%{border-color:var(--fx-accent);box-shadow:0 -3px 12px -3px var(--fx-accent),0 0 0 1px var(--fx-edge)}25%{border-color:var(--fx-edge);box-shadow:3px 0 12px -3px var(--fx-accent),0 0 0 1px var(--fx-edge)}50%{border-color:var(--fx-accent);box-shadow:0 3px 12px -3px var(--fx-accent),0 0 0 1px var(--fx-edge)}75%{border-color:var(--fx-edge);box-shadow:-3px 0 12px -3px var(--fx-accent),0 0 0 1px var(--fx-edge)}}
+.fdx-premium-cursor{position:fixed;left:-13px;top:-13px;width:26px;height:26px;border:1px solid var(--fx-accent);border-radius:50%;box-shadow:0 0 9px var(--fx-glow);z-index:98;pointer-events:none!important;display:none;opacity:.68}
+.fdx-premium-cursor::before,.fdx-premium-cursor::after{content:"";position:absolute;left:50%;top:50%;background:var(--fx-accent);transform:translate(-50%,-50%)}
+.fdx-premium-cursor::before{width:32px;height:1px;clip-path:polygon(0 0,22% 0,22% 100%,78% 100%,78% 0,100% 0,100% 100%,0 100%)}
+.fdx-premium-cursor::after{width:1px;height:32px}
+@media(hover:hover) and (pointer:fine) and (min-width:761px){html[data-fdx-premium=ultra][data-fdx-premium-cursor=true] .fdx-premium-cursor-visible{display:block}}
+html.fdx-fx[data-fdx-fx-mode=lite] .xd62-avatar{animation:none!important}
+@media(prefers-reduced-motion:reduce){.fdx-premium-wallpaper,.fdx-premium-cursor{display:none!important}html.fdx-fx body>header .brand,html.fdx-fx :is(.service-card,.portfolio-item,.game,.package-card,.promo-card,.contact-card){animation:none!important}}
