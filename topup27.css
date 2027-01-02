@@ -64,3 +64,6 @@ nav{padding-top:17px;padding-bottom:17px}
 .game::before,.hero::before{aspect-ratio:1}
 .hero::before{width:min(59%,450px);top:50%;transform:translateY(-50%)}
 @media(max-width:650px){.hero::before{width:88%;top:42%;right:-9%}}
+
+/* Expanded catalog: original typographic category cards. */
+.game-extra::before{content:attr(data-monogram);inset:2px 8px auto auto;width:auto;aspect-ratio:auto;background:none;color:#ffffff32;font-size:clamp(42px,6vw,76px);line-height:1;font-weight:950;letter-spacing:-.07em}.game-extra::after{background:linear-gradient(0deg,#080f1eee,transparent 85%)}.rb{--accent:#45576d}.cod{--accent:#685330}.val{--accent:#762f47}.hsr{--accent:#3c3883}.ef{--accent:#1d5980}

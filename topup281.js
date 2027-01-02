@@ -8,7 +8,12 @@ const meta=[
  {name:"Free Fire",unit:"Diamond",theme:"ff"},
  {name:"PUBG Mobile",unit:"UC",theme:"pubg"},
  {name:"Honor of Kings",unit:"Token",theme:"hok"},
- {name:"Genshin Impact",unit:"Genesis Crystal",theme:"gi"}
+ {name:"Genshin Impact",unit:"Genesis Crystal",theme:"gi"},
+ {"name":"Roblox","unit":"Robux","theme":"rb","mono":"RBX","optional":true},
+ {"name":"Call of Duty Mobile","unit":"CP","theme":"cod","mono":"COD","optional":true},
+ {"name":"Valorant","unit":"VP","theme":"val","mono":"VP","optional":true},
+ {"name":"Honkai: Star Rail","unit":"Oneiric Shard","theme":"hsr","mono":"HSR","query":"Honkai","optional":true},
+ {"name":"eFootball","unit":"Coins","theme":"ef","mono":"EF","optional":true}
 ];
 let games=meta.map(g=>({...g,groups:[]})),game,selected,fresh=false;
 let buttons=[];
@@ -23,9 +28,9 @@ function resetFields(){
  nickMessage(selected&&fresh?"Siapkan pengecekan untuk nominal ini.":"Pilih nominal untuk mulai pengecekan.");
 }
 function nickSync(){
- $("nick-panel").hidden=!fresh||!game;
- $("mobile-nick").hidden=!selected||!fresh;
- $("summary-nick").hidden=!selected||!fresh;
+ $("nick-panel").hidden=!fresh||!game||!game.groups.length||!!game.optional;
+ $("mobile-nick").hidden=!selected||!fresh||!!game?.optional;
+ $("summary-nick").hidden=!selected||!fresh||!!game?.optional;
  const context=fresh&&selected?selected.id:"";
  if(context!==nickContext){nickContext=context;resetFields();}
  $("nick-heading").textContent="Cek nickname "+(game?.name||"game");
@@ -113,17 +118,18 @@ function summary(){
 }
 function render(){
  const container=$("packages");container.replaceChildren();
- if(!fresh){$("count").textContent="Harga belum tersedia di website.";const a=el("a","Cek nominal & harga di katalog resmi →","primary");a.href=$("all-game").href;container.append(a);summary();return;}
+ if(!fresh||!game.groups.length){$("count").textContent=fresh?"Paket belum tersinkronisasi. Cek ketersediaan di mitra.":"Harga belum tersedia di website.";const a=el("a","Cek nominal & harga di katalog resmi →","primary");a.href=$("all-game").href;container.append(a);summary();return;}
  const q=$("query").value.trim().toLowerCase(),list=decode(game,$("region").value).filter(p=>p.name.toLowerCase().includes(q)).sort((a,b)=>$("sort").value==="desc"?b.price-a.price:a.price-b.price);
  if(selected&&!list.some(p=>p.id===selected.id))selected=null;
  $("count").textContent=list.length+" pilihan ditampilkan";
  for(const p of list){const b=el("button",undefined,"package");b.type="button";b.dataset.id=p.id;b.setAttribute("aria-pressed",String(selected?.id===p.id));b.append(el("strong",p.name),el("span",money(p.price)));b.addEventListener("click",()=>{selected=p;for(const item of container.children)item.setAttribute("aria-pressed",String(item.dataset.id===p.id));summary();});container.append(b);}
  if(!list.length)container.append(el("p","Tidak ada nominal yang cocok. Buka katalog lengkap untuk pilihan lain.","muted"));summary();
 }
-function choose(g){game=g;selected=null;nickContext="";resetFields();buttons.forEach(([x,b])=>b.setAttribute("aria-pressed",String(x===g)));$("query").value="";$("region").replaceChildren(...g.groups.map(([r])=>{const o=el("option",r);o.value=r;return o;}));$("region").disabled=!fresh||!g.groups.length;$("query").disabled=!fresh;$("sort").disabled=!fresh;$("package-title").textContent="Pilih nominal "+g.name;$("all-game").href=base+"?jenis=game&q="+encodeURIComponent(g.name);render();}
-function build(preferred){$("games").replaceChildren();buttons=[];for(const g of games){const b=el("button",undefined,"game "+g.theme);b.type="button";b.dataset.monogram={ml:"ML",ff:"FF",pubg:"PUBG",hok:"HOK",gi:"GI"}[g.theme];b.append(el("strong",g.name),el("small",g.unit));b.addEventListener("click",()=>choose(g));buttons.push([g,b]);$("games").append(b);}choose(games.find(x=>x.name===preferred)||games[0]);}
-function validate(data){if(data.fresh!==true||!Array.isArray(data.games)||data.games.length!==5||!Number.isFinite(Date.parse(data.synced_at))||Date.now()-Date.parse(data.synced_at)>8*3600000||Date.parse(data.synced_at)>Date.now()+300000)throw Error("stale");
- const seen=new Set();return meta.map(m=>{const got=data.games.find(g=>g.name===m.name);if(!got||!Array.isArray(got.groups)||got.groups.length>5||!got.groups.length)throw Error("format");
+function choose(g){game=g;selected=null;nickContext="";resetFields();buttons.forEach(([x,b])=>b.setAttribute("aria-pressed",String(x===g)));$("query").value="";$("region").replaceChildren(...g.groups.map(([r])=>{const o=el("option",r);o.value=r;return o;}));$("region").disabled=!fresh||!g.groups.length;$("query").disabled=!fresh||!g.groups.length;$("sort").disabled=!fresh||!g.groups.length;$("package-title").textContent="Pilih nominal "+g.name;$("all-game").href=base+"?jenis=game&q="+encodeURIComponent(g.query||g.name);render();}
+function build(preferred){$("games").replaceChildren();buttons=[];for(const g of games){const b=el("button",undefined,"game "+g.theme);b.type="button";b.dataset.monogram=g.mono||{ml:"ML",ff:"FF",pubg:"PUBG",hok:"HOK",gi:"GI"}[g.theme];if(g.optional)b.classList.add("game-extra");b.append(el("strong",g.name),el("small",g.unit+(g.optional&&fresh&&!g.groups.length?" · Cek mitra":"")));b.addEventListener("click",()=>choose(g));buttons.push([g,b]);$("games").append(b);}choose(games.find(x=>x.name===preferred)||games[0]);}
+function validate(data){if(data.fresh!==true||!Array.isArray(data.games)||data.games.length<5||data.games.length>meta.length||!Number.isFinite(Date.parse(data.synced_at))||Date.now()-Date.parse(data.synced_at)>8*3600000||Date.parse(data.synced_at)>Date.now()+300000)throw Error("stale");
+ const names=new Set(data.games.map(g=>g?.name));if(names.size!==data.games.length||data.games.some(g=>!meta.some(m=>m.name===g?.name)))throw Error("format");
+ const seen=new Set();return meta.map(m=>{const got=data.games.find(g=>g.name===m.name);if(!got&&m.optional)return {...m,groups:[]};if(!got||!Array.isArray(got.groups)||got.groups.length>5||!got.groups.length)throw Error("format");
  const g={...m,groups:got.groups};let count=0;for(const pair of g.groups){if(!Array.isArray(pair)||pair.length!==2||typeof pair[0]!=="string"||pair[0].length>50||typeof pair[1]!=="string"||pair[1].length>20000)throw Error("format");
  for(const p of decode(g,pair[0])){if(seen.has(p.id))throw Error("duplicate");seen.add(p.id);count++;}}
  if(count<1||count>30)throw Error("size");return g;});}
