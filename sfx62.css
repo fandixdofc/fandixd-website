@@ -1,0 +1,13 @@
+/* Shared audio preferences; no layout changes outside the optional control. */
+.fdx-sound-settings{min-width:0;margin:12px 0;padding:12px;border:1px solid var(--fx-edge,#34576c);border-radius:12px;background:#0c1727;color:#e7f5ff;font:500 13px/1.5 system-ui,sans-serif}
+.fdx-fx-panel .fdx-sound-settings{border:1px solid var(--fx-edge,#34576c);padding:10px;margin:0 0 12px}
+.fdx-sound-settings legend{padding:0 4px;font-weight:750;color:#edf8ff}
+.fdx-sound-buttons{display:flex;gap:6px;flex-wrap:wrap}
+.fdx-sound-buttons button{font:600 12px/1.35 system-ui,sans-serif;border:1px solid #39516b;background:#122033;color:#dceaff;border-radius:9px;padding:8px 10px;min-height:44px;cursor:pointer}
+.fdx-sound-buttons button[aria-pressed=true]{border-color:var(--fx-accent,#51dcff);background:#14344b;color:#fff;box-shadow:0 0 0 1px var(--fx-accent,#51dcff)}
+.fdx-sound-buttons button:disabled{opacity:.5;cursor:not-allowed}
+.fdx-sound-buttons button:focus-visible,.fdx-sound-volume input:focus-visible{outline:2px solid var(--fx-accent,#51dcff);outline-offset:2px}
+.fdx-sound-volume{display:flex;align-items:center;gap:9px;margin-top:9px;min-height:44px;color:#dcefff}
+.fdx-sound-volume input{flex:1;min-width:60px;width:100%;height:36px;accent-color:var(--fx-accent,#51dcff);cursor:pointer}
+.fdx-sound-value{min-width:36px;text-align:right;font-variant-numeric:tabular-nums}
+.fdx-sound-hint{font:11px/1.5 system-ui,sans-serif;color:#a8bcd1;margin:5px 0 0}

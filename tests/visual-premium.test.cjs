@@ -23,16 +23,15 @@ function fixture({width=1280,reduce=false,saveData=false,pathname='/index.html',
  return {context,doc,events,globalEvents,rafs,calls,timers,run:s=>vm.runInNewContext(s,context),click:t=>{const n=find(doc.body,t);assert(n,t);n.events.click();},find:t=>find(doc.body,t),draw:()=>{const [id,cb]=rafs.entries().next().value;rafs.delete(id);cb(1000);},saved:()=>JSON.parse(saved),audio:()=>createdAudio};
 }
 let f=fixture();f.run(source);const data=f.doc.documentElement.dataset;
-assert.equal(data.fdxFxMode,'ultra');assert.equal(data.fdxPremium,'ultra');assert.equal(data.fdxPremiumSound,'false');assert.equal(f.audio(),0);
+assert.equal(data.fdxFxMode,'ultra');assert.equal(data.fdxPremium,'ultra');assert.equal(f.audio(),0);
 f.draw();assert(f.calls.includes('glyph')&&f.calls.includes('trail'));
 f.click('Cyber Rain');assert.equal(data.fdxPremiumRain,'false');f.calls.length=0;f.draw();assert(f.calls.includes('particle')&&!f.calls.includes('glyph'));
 for(const t of ['Ramadan','Kemerdekaan','Natal','Tahun Baru']){f.click(t);assert.equal(f.saved().theme,({Ramadan:'ramadan',Kemerdekaan:'merdeka',Natal:'natal','Tahun Baru':'tahunbaru'})[t]);}
-f.click('Suara interaksi');assert.equal(f.audio(),1);assert(f.calls.includes('sound'));f.click('Suara interaksi');assert.equal(data.fdxPremiumSound,'false');
 f.click('Lite');assert.equal(data.fdxPremium,'off');assert.equal(f.rafs.size,0);f.click('Ultra');assert.equal(data.fdxPremium,'ultra');
 f.doc.hidden=true;f.events.visibilitychange();assert.equal(data.fdxPremium,'off');assert.equal(f.rafs.size,0);f.doc.hidden=false;f.events.visibilitychange();assert.equal(data.fdxPremium,'ultra');
 f.click('Kembalikan pengaturan');assert.equal(f.saved().theme,'default');assert.equal(f.saved().effects.sound,false);assert.equal(f.saved().mode,'auto');
 for(const [options,expected] of [[{width:390},'standard'],[{width:390,stored:'{"mode":"ultra","theme":"default"}'},'standard'],[{reduce:true},'off'],[{saveData:true},'off'],[{pathname:'/akun.html'},'off'],[{pathname:'/pembayaran.html'},'off']]){const e=fixture(options);e.run(source);assert.equal(e.doc.documentElement.dataset.fdxPremium,expected,JSON.stringify(options));assert.equal(e.audio(),0);}
-const old=fixture({stored:'{"mode":"standard","theme":"purple"}'});old.run(source);assert.equal(old.doc.documentElement.dataset.fdxFxTheme,'purple');assert.equal(old.doc.documentElement.dataset.fdxPremiumSound,'false');
+const old=fixture({stored:'{"mode":"standard","theme":"purple"}'});old.run(source);assert.equal(old.doc.documentElement.dataset.fdxFxTheme,'purple');
 const intro=fixture();intro.run(loader);assert(intro.doc.body.children[0].classList.contains('fdx-premium-intro'));assert([...intro.timers.values()].some(x=>x.ms===1100));intro.click('Lewati intro');assert.equal(intro.doc.body.children.length,0);
 for(const opts of [{width:390},{reduce:true},{saveData:true},{session:true},{pathname:'/order.html'},{stored:'{"mode":"lite","theme":"default"}'},{stored:'{"mode":"ultra","theme":"default","effects":{"intro":false}}'}]){const e=fixture(opts);e.run(loader);assert(!e.doc.body.children[0].classList.contains('fdx-premium-intro'),JSON.stringify(opts));}
-console.log('PASS: canvas rain/particles, 4 seasonal themes, sound opt-in, Lite, hidden tab, mobile Ultra cap, reduced motion, transaction guard, legacy preferences, reset and cinematic skip/guards');
+console.log('PASS: canvas rain/particles, 4 seasonal themes, Lite, hidden tab, mobile Ultra cap, reduced motion, transaction guard, legacy preferences, reset and cinematic skip/guards');

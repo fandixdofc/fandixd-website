@@ -24,7 +24,7 @@ form.addEventListener("submit", event => {
   const code = reference.value.trim();
   const description = details.value.trim();
   if (!code && !description) {
-    error.hidden = false;
+    error.hidden = false;window.FDXSfx?.play("warning");
     reference.setAttribute("aria-invalid", "true");
     details.setAttribute("aria-invalid", "true");
     reference.focus();

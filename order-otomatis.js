@@ -67,9 +67,9 @@ form.addEventListener("submit",async e=>{
     $("receipt-total").textContent=Number.isInteger(data.amount_idr)?rupiah(data.amount_idr):"Menunggu penawaran admin";
     $("receipt-payment").textContent=data.payment_status==="paid"?"Lunas":data.payment_status==="unpaid"?"Belum dibayar":"Konfirmasi admin";
     $("contact").href="https://wa.me/6281213958463?text="+encodeURIComponent("Halo FANDIXD, saya ingin konfirmasi pesanan "+data.order_number+".");
-    $("form-panel").hidden=true;document.querySelector(".summary").hidden=true;$("receipt").hidden=false;
+    $("form-panel").hidden=true;document.querySelector(".summary").hidden=true;$("receipt").hidden=false;if(data.payment_status==="paid")window.FDXSfx?.play("success");else window.FDXSfx?.play("answer");
     form.reset();msg.textContent="";
-  }catch(err){msg.textContent=err.name==="TimeoutError"?"Koneksi terputus. Ulangi dengan data yang sama tanpa memuat ulang halaman.":err.message||"Koneksi bermasalah. Ulangi dengan data yang sama.";}
+  }catch(err){window.FDXSfx?.play("warning");msg.textContent=err.name==="TimeoutError"?"Koneksi terputus. Ulangi dengan data yang sama tanpa memuat ulang halaman.":err.message||"Koneksi bermasalah. Ulangi dengan data yang sama.";}
   finally{busy=false;token="";if(!done&&widget!==null){try{window.turnstile.reset(widget);}catch{}}updateButton();}
 });
 $("copy").addEventListener("click",async()=>{

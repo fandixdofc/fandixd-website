@@ -11,7 +11,7 @@ form.addEventListener("submit", function (event) {
   const details = document.getElementById("details").value.trim();
 
   if (!name || !service || !details) {
-    document.getElementById("formStatus").textContent = "Mohon lengkapi nama, layanan, dan detail kebutuhan.";
+    document.getElementById("formStatus").textContent = "Mohon lengkapi nama, layanan, dan detail kebutuhan.";window.FDXSfx?.play("warning");
     return;
   }
 

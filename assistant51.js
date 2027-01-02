@@ -33,15 +33,15 @@
   }
   function ask(text){
     const q=text.trim();
-    if(q.length===0||Array.from(q).length>500){$("state").textContent="Tulis pertanyaan 1–500 karakter.";return;}
+    if(q.length===0||Array.from(q).length>500){$("state").textContent="Tulis pertanyaan 1–500 karakter.";window.FDXSfx?.play("warning");return;}
     let answer;
     try{answer=model.respond(q);}catch{
-      $("state").textContent="Asisten sedang tidak tersedia. Gunakan Live Chat admin.";return;
+      $("state").textContent="Asisten sedang tidak tersedia. Gunakan Live Chat admin.";window.FDXSfx?.play("warning");return;
     }
     // Do not render or retain a question that looks like it contains private identifiers.
     const redact=answer.redact===true;
     add(true,redact?"[Pertanyaan disembunyikan untuk keamanan]":q);
-    add(false,answer.answer,answer.links);
+    add(false,answer.answer,answer.links);window.FDXSfx?.play("answer");
     $("state").textContent="Siap membantu · otomatis";
     input.value="";
   }

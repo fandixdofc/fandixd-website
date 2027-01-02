@@ -14,7 +14,7 @@ setInterval(()=>{if(document.hidden||document.documentElement.dataset.fdxFxMode=
 // Poster lightbox
 const lightbox=document.getElementById('lightbox'),lightboxImage=document.getElementById('lightboxImage'),lightboxTitle=document.getElementById('lightboxTitle');
 document.querySelectorAll('.poster-button').forEach(button=>button.addEventListener('click',()=>{lightboxImage.src=button.dataset.image;lightboxTitle.textContent=button.dataset.title;lightbox.classList.add('open');lightbox.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}));
-function closeLightbox(){lightbox.classList.remove('open');lightbox.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+function closeLightbox(){if(lightbox.classList.contains('open'))window.FDXSfx?.play('close');lightbox.classList.remove('open');lightbox.setAttribute('aria-hidden','true');document.body.style.overflow='';}
 document.getElementById('lightboxClose').addEventListener('click',closeLightbox);lightbox.addEventListener('click',e=>{if(e.target===lightbox)closeLightbox();});addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox();});
 // Card tilt and particles are now handled once by visual615.js.
 

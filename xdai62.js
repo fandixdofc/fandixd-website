@@ -37,9 +37,9 @@
   }
   function reset(){log.replaceChildren();input.value="";status.textContent="Siap membantu";add(false,"Halo! Aku XD.AI, asisten FANDIXD. Tanyakan layanan, order, harga, akun atau top up. Apa yang bisa kubantu?");}
   function ask(value){
-    const q=value.trim();if(!q||Array.from(q).length>500){status.textContent="Tulis pertanyaan 1–500 karakter.";return;}
-    try{const answer=model.respond(q);add(true,answer.redact?"[Pertanyaan disembunyikan untuk keamanan]":q);add(false,answer.answer,answer.links);input.value="";status.textContent="Siap membantu";react(image);}
-    catch{status.textContent="Asisten belum tersedia. Gunakan Live Chat admin.";}
+    const q=value.trim();if(!q||Array.from(q).length>500){status.textContent="Tulis pertanyaan 1–500 karakter.";window.FDXSfx?.play("warning");return;}
+    try{const answer=model.respond(q);add(true,answer.redact?"[Pertanyaan disembunyikan untuk keamanan]":q);add(false,answer.answer,answer.links);input.value="";status.textContent="Siap membantu";react(image);window.FDXSfx?.play("answer");}
+    catch{status.textContent="Asisten belum tersedia. Gunakan Live Chat admin.";window.FDXSfx?.play("warning");}
   }
   for(const [name,q] of [["Layanan","Layanan apa saja?"],["Harga","Berapa harga jasa?"],["Order","Bagaimana cara order?"],["Top up","Cara top up game?"],["Akun","Cara daftar akun?"]]){
     const b=button(name);b.addEventListener("click",()=>ask(q));topics.append(b);
@@ -48,9 +48,9 @@
   clear.addEventListener("click",()=>{reset();input.focus();});
   controls.append(topics,form,status,actions,el("p","xd62-note","Asisten otomatis non-generatif. Chat diproses di browser, tidak disimpan atau dikirim. Jangan masukkan data rahasia."));
   dialog.append(head,log,controls);
-  launch.addEventListener("click",()=>{if(!dialog.open){dialog.showModal();launch.setAttribute("aria-expanded","true");close.focus();react(image);}});
+  launch.addEventListener("click",()=>{if(!dialog.open){dialog.showModal();launch.setAttribute("aria-expanded","true");close.focus();react(image);window.FDXSfx?.play("activation");}});
   close.addEventListener("click",()=>dialog.close());
-  dialog.addEventListener("close",()=>{launch.setAttribute("aria-expanded","false");launch.focus();});
+  dialog.addEventListener("close",()=>{launch.setAttribute("aria-expanded","false");launch.focus();window.FDXSfx?.play("close");});
   window.addEventListener("pagehide",()=>{reset();if(dialog.open)dialog.close();});
   reset();document.body.append(launch,dialog);
 })();
