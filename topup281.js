@@ -126,13 +126,14 @@ function render(){
  if(!list.length)container.append(el("p","Tidak ada nominal yang cocok. Buka katalog lengkap untuk pilihan lain.","muted"));summary();
 }
 function choose(g){game=g;selected=null;nickContext="";resetFields();buttons.forEach(([x,b])=>b.setAttribute("aria-pressed",String(x===g)));$("query").value="";$("region").replaceChildren(...g.groups.map(([r])=>{const o=el("option",r);o.value=r;return o;}));$("region").disabled=!fresh||!g.groups.length;$("query").disabled=!fresh||!g.groups.length;$("sort").disabled=!fresh||!g.groups.length;$("package-title").textContent="Pilih nominal "+g.name;$("all-game").href=base+"?jenis=game&q="+encodeURIComponent(g.query||g.name);render();}
-function build(preferred){$("games").replaceChildren();buttons=[];for(const g of games){const b=el("button",undefined,"game "+g.theme);b.type="button";b.dataset.monogram=g.mono||{ml:"ML",ff:"FF",pubg:"PUBG",hok:"HOK",gi:"GI"}[g.theme];if(g.optional)b.classList.add("game-extra");b.append(el("strong",g.name),el("small",g.unit+(g.optional&&fresh&&!g.groups.length?" · Cek mitra":"")));b.addEventListener("click",()=>choose(g));buttons.push([g,b]);$("games").append(b);}choose(games.find(x=>x.name===preferred)||games[0]);}
+function build(preferred){$("games").replaceChildren();buttons=[];for(const g of games){const b=el("button",undefined,"game "+g.theme);b.type="button";b.dataset.monogram=g.mono||{ml:"ML",ff:"FF",pubg:"PUBG",hok:"HOK",gi:"GI"}[g.theme];if(g.optional)b.classList.add("game-extra");b.append(el("strong",g.name),el("small",g.unit+(g.optional&&fresh&&!g.groups.length?" · Cek mitra":"")));b.addEventListener("click",()=>choose(g));buttons.push([g,b]);$("games").append(b);}choose(games.find(x=>x.name===preferred)||games[0]);window.FDXGAMING64_PUBLIC?.sync(games.map(g=>({name:g.name,unit:g.unit,variants:fresh?g.groups.flatMap(([r])=>decode(g,r)):[]})));}
 function validate(data){if(data.fresh!==true||!Array.isArray(data.games)||data.games.length<5||data.games.length>meta.length||!Number.isFinite(Date.parse(data.synced_at))||Date.now()-Date.parse(data.synced_at)>8*3600000||Date.parse(data.synced_at)>Date.now()+300000)throw Error("stale");
  const names=new Set(data.games.map(g=>g?.name));if(names.size!==data.games.length||data.games.some(g=>!meta.some(m=>m.name===g?.name)))throw Error("format");
  const seen=new Set();return meta.map(m=>{const got=data.games.find(g=>g.name===m.name);if(!got&&m.optional)return {...m,groups:[]};if(!got||!Array.isArray(got.groups)||got.groups.length>5||!got.groups.length)throw Error("format");
  const g={...m,groups:got.groups};let count=0;for(const pair of g.groups){if(!Array.isArray(pair)||pair.length!==2||typeof pair[0]!=="string"||pair[0].length>50||typeof pair[1]!=="string"||pair[1].length>20000)throw Error("format");
  for(const p of decode(g,pair[0])){if(seen.has(p.id))throw Error("duplicate");seen.add(p.id);count++;}}
  if(count<1||count>30)throw Error("size");return g;});}
+window.FDXGAMING64_PUBLIC?.mount({chooseGame(name,variant){const g=games.find(x=>x.name===name);if(!g)return;choose(g);if(variant&&fresh){const p=g.groups.flatMap(([r])=>decode(g,r)).find(x=>x.id===variant);if(p){$("region").value=p.region;selected=p;render();}}$("game-title").scrollIntoView({block:"start",behavior:"auto"});}});
 $("region").addEventListener("change",()=>{selected=null;render();});$("query").addEventListener("input",render);$("sort").addEventListener("change",render);build();
 async function init(){
  const preference=game?.name;
@@ -147,3 +148,4 @@ async function init(){
 }
 init();
 })();
+

@@ -41,7 +41,7 @@
 <script defer src="backup58.js?v=1"></script>
 <link rel="stylesheet" href="customers44.css?v=44">
 <script defer src="customers44.js?v=44"></script>
-<link rel="stylesheet" href="voucher44-admin.css?v=1"><script defer src="voucher44-admin.js?v=1"></script><link rel="stylesheet" href="loyalty45-admin.css?v=1"><script defer src="loyalty45-admin.js?v=63"></script><link rel="stylesheet" href="referral46-admin.css?v=1"><script defer src="referral46-admin.js?v=1"></script><link rel="stylesheet" href="invoice47.css?v=1"><script defer src="invoice47.js?v=1"></script><link rel="stylesheet" href="review48.css?v=1"><script defer src="review48.js?v=1"></script><link rel="stylesheet" href="transaction49.css?v=1"><script defer src="transaction49.js?v=1"></script><link rel="stylesheet" href="chat50.css?v=1"><script defer src="chat50.js?v=1"></script><link rel="stylesheet" href="crm52.css?v=1"><script defer src="crm52.js?v=1"></script><link rel="stylesheet" href="finance53.css?v=1"><script defer src="finance53.js?v=1"></script><link rel="stylesheet" href="report54.css?v=1"><script defer src="report54.js?v=1"></script><link rel="stylesheet" href="stock55.css?v=1"><script defer src="stock55.js?v=1"></script><link rel="stylesheet" href="staff56.css?v=1"><script defer src="staff56.js?v=1"></script><link rel="stylesheet" href="monitor57.css?v=1"><script defer src="monitor57.js?v=1"></script><link rel="stylesheet" href="session-persist.css?v=1"><script defer src="session-persist.js?v=1"></script><link rel="stylesheet" href="rewards63.css?v=1"><script defer src="rewards63-admin.js?v=1"></script><script defer src="admin38.js?v=63"></script>
+<link rel="stylesheet" href="voucher44-admin.css?v=1"><script defer src="voucher44-admin.js?v=1"></script><link rel="stylesheet" href="loyalty45-admin.css?v=1"><script defer src="loyalty45-admin.js?v=63"></script><link rel="stylesheet" href="referral46-admin.css?v=1"><script defer src="referral46-admin.js?v=1"></script><link rel="stylesheet" href="invoice47.css?v=1"><script defer src="invoice47.js?v=1"></script><link rel="stylesheet" href="review48.css?v=1"><script defer src="review48.js?v=1"></script><link rel="stylesheet" href="transaction49.css?v=1"><script defer src="transaction49.js?v=1"></script><link rel="stylesheet" href="chat50.css?v=1"><script defer src="chat50.js?v=1"></script><link rel="stylesheet" href="crm52.css?v=1"><script defer src="crm52.js?v=1"></script><link rel="stylesheet" href="finance53.css?v=1"><script defer src="finance53.js?v=1"></script><link rel="stylesheet" href="report54.css?v=1"><script defer src="report54.js?v=1"></script><link rel="stylesheet" href="stock55.css?v=1"><script defer src="stock55.js?v=1"></script><link rel="stylesheet" href="staff56.css?v=1"><script defer src="staff56.js?v=1"></script><link rel="stylesheet" href="monitor57.css?v=1"><script defer src="monitor57.js?v=1"></script><link rel="stylesheet" href="session-persist.css?v=1"><script defer src="session-persist.js?v=1"></script><link rel="stylesheet" href="rewards63.css?v=1"><script defer src="rewards63-admin.js?v=1"></script><link rel="stylesheet" href="gaming64.css?v=1"><script defer src="gaming64-admin.js?v=1"></script><script defer src="admin38.js?v=64"></script>
 <link rel="stylesheet" href="loading61.css?v=1">
 </head>
 <body>
@@ -73,7 +73,7 @@
 <button type="button" id="ca50-open" data-tab="support" aria-pressed="false">Live Chat <span id="ca50-badge" class="c50-badge" hidden>0</span></button>
 <button type="button" data-tab="vouchers" aria-pressed="false">Voucher &amp; diskon</button>
 <button type="button" data-tab="packages" aria-pressed="false">Harga jasa</button>
-<button type="button" data-tab="games" aria-pressed="false">Game Store</button>
+<button type="button" data-tab="games" aria-pressed="false">Game Store</button><button type="button" data-tab="gaming64" aria-pressed="false">Gaming Hub</button>
 <button type="button" data-tab="content" aria-pressed="false">Konten website</button>
 <button type="button" data-tab="builder" aria-pressed="false">Visual Builder</button>
 <button type="button" data-tab="media" aria-pressed="false">Media Manager</button>
@@ -112,6 +112,13 @@
 <p id="result-info" class="muted"></p><div id="orders"></div>
 <div class="pagination"><button class="secondary" id="prev">Sebelumnya</button><span id="page"></span><button class="secondary" id="next">Berikutnya</button></div>
 </section>
+<section data-screen="gaming64" hidden><div class="panel g64-panel">
+<div class="g64-head"><h2>FANDIXD Gaming Hub</h2><button id="g64a-refresh" type="button" class="secondary">Muat ulang</button></div>
+<h3>Game rekomendasi admin</h3><p class="muted">Tandai game yang direkomendasikan. Label populer dihitung dari favorit member (minimal tiga akun), bukan klaim penjualan.</p><div id="g64a-games" class="g64-grid"></div>
+<h3>Jadwalkan flash sale mitra</h3><p class="muted">Atur harga promo di Omnisaku terlebih dahulu. Jadwal hanya dipublikasikan saat harga yang disetujui sama dengan harga katalog tersinkronisasi. Harga checkout tetap dikelola mitra. Waktu menggunakan WIB.</p>
+<form id="g64a-form" class="g64-form"><label>Paket mitra<select id="g64a-variant" required></select></label><label>Harga promo (Rp)<input id="g64a-price" type="number" min="1" max="1000000000" step="1" required></label><label>Mulai (WIB)<input id="g64a-start" type="datetime-local" required></label><label>Berakhir (WIB)<input id="g64a-end" type="datetime-local" required></label><button id="g64a-save" type="submit">Simpan jadwal</button></form>
+<p id="g64a-status" role="status" aria-live="polite"></p><div id="g64a-campaigns" class="g64-grid"></div>
+</div></section>
 <section data-screen="loyalty" hidden><div class="panel"><h2>FANDIXD Rewards &amp; Membership</h2><p class="muted">1 poin/Rp1.000 dari pesanan jasa lunas dan selesai. Bronze 0–99 · Silver 100–499 · Gold mulai 500; Platinum dan Diamond dapat dikonfigurasi. Refund memperbarui poin. Poin bukan uang.</p>
 <div class="r63-box">
 <h3>Konfigurasi membership &amp; bonus referral</h3>
@@ -466,6 +473,7 @@
   </div>
 </dialog>
 </body></html>
+
 
 
 

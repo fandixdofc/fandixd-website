@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#080e19"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://*.supabase.co; base-uri 'none'; object-src 'none'; form-action 'none'"><title>Akun Pelanggan | FANDIXD</title><link rel="stylesheet" href="account41.css?v=45"><link rel="stylesheet" href="sfx62.css?v=2">
 <script defer src="sfx62.js?v=2"></script>
-<script defer src="admin-config.js"></script><link rel="stylesheet" href="referral46.css?v=1"><script defer src="referral46-member.js?v=1"></script><link rel="stylesheet" href="invoice47.css?v=1"><script defer src="invoice47.js?v=1"></script><link rel="stylesheet" href="review48.css?v=1"><script defer src="review48.js?v=1"></script><link rel="stylesheet" href="transaction49.css?v=1"><script defer src="transaction49.js?v=sfx2"></script><link rel="stylesheet" href="chat50.css?v=1"><script defer src="chat50.js?v=1"></script><link rel="stylesheet" href="session-persist.css?v=1"><script defer src="session-persist.js?v=1"></script><link rel="stylesheet" href="rewards63.css?v=1"><script defer src="rewards63-member.js?v=1"></script><script defer src="account41.js?v=63"></script><link rel="stylesheet" href="loading61.css?v=1">
+<script defer src="admin-config.js"></script><link rel="stylesheet" href="referral46.css?v=1"><script defer src="referral46-member.js?v=1"></script><link rel="stylesheet" href="invoice47.css?v=1"><script defer src="invoice47.js?v=1"></script><link rel="stylesheet" href="review48.css?v=1"><script defer src="review48.js?v=1"></script><link rel="stylesheet" href="transaction49.css?v=1"><script defer src="transaction49.js?v=sfx2"></script><link rel="stylesheet" href="chat50.css?v=1"><script defer src="chat50.js?v=1"></script><link rel="stylesheet" href="session-persist.css?v=1"><script defer src="session-persist.js?v=1"></script><link rel="stylesheet" href="rewards63.css?v=1"><script defer src="rewards63-member.js?v=1"></script><link rel="stylesheet" href="gaming64.css?v=1"><script defer src="gaming64-member.js?v=1"></script><script defer src="account41.js?v=64"></script><link rel="stylesheet" href="loading61.css?v=1">
 <link rel="stylesheet" href="visual615.css?v=premium1">
 <script defer src="visual615.js?v=sfx2"></script>
 </head>
@@ -15,7 +15,7 @@
   <div class="dashboard-head"><div><p class="verified">● Email terverifikasi</p><h1>Halo, <span id="member-name">Pelanggan</span></h1><p id="member-email" class="muted"></p></div><div class="n49-head-actions"><a href="#nt49-panel" id="nt49-open">Notifikasi transaksi <span id="nt49-badge" class="n49-badge" hidden>0</span></a><button id="cm50-open" type="button" class="secondary">Live Chat <span id="cm50-badge" class="c50-badge" hidden>0</span></button><button id="logout" type="button" class="secondary">Keluar akun</button></div></div>
   <div class="dash-grid">
     <section class="card dash-services"><h2>Akses cepat</h2><div class="quick-grid">
-      <a href="topup.html"><span class="quick-icon" aria-hidden="true">◇</span><strong>Top Up Game</strong><small>Pilih game dan nominal</small><span class="arrow" aria-hidden="true">↗</span></a>
+      <a href="topup.html"><span class="quick-icon" aria-hidden="true">◇</span><strong>Gaming Hub</strong><small>Pilih game dan nominal</small><span class="arrow" aria-hidden="true">↗</span></a>
       <a href="cari.html"><span class="quick-icon" aria-hidden="true">⌕</span><strong>Cari layanan</strong><small>Temukan jasa digital</small><span class="arrow" aria-hidden="true">↗</span></a>
       <a href="order-otomatis.html"><span class="quick-icon" aria-hidden="true">+</span><strong>Order layanan</strong><small>Buat pesanan otomatis</small><span class="arrow" aria-hidden="true">↗</span></a>
       <a href="status.html"><span class="quick-icon" aria-hidden="true">✓</span><strong>Cek status</strong><small>Lacak pesanan layanan</small><span class="arrow" aria-hidden="true">↗</span></a>
@@ -28,6 +28,14 @@
       <form id="profile-edit"><label for="edit-name">Nama tampilan</label><input id="edit-name" type="text" maxlength="80" required autocomplete="name" disabled><button id="edit-submit" class="primary" type="submit" disabled>Simpan nama</button></form><p id="profile-status" class="note" role="status">Memuat profil…</p>
     </section>
   </div>
+  <section class="card g64-panel" aria-labelledby="gaming64-heading">
+<div class="g64-head"><h2 id="gaming64-heading">Gaming Hub • riwayat top up</h2><button id="g64m-refresh" type="button" class="secondary">Muat ulang</button></div>
+<p class="note">Favorit akun tersimpan di Supabase dan tersedia lintas perangkat di halaman akun. <a href="topup.html">Buka katalog game ↗</a></p><div id="g64m-favorites" class="g64-grid"></div>
+<h3>Transaksi top up yang terhubung ke akun</h3><div id="g64m-orders" class="g64-grid"></div><button id="g64m-more" type="button" class="secondary" hidden>Muat berikutnya</button>
+<h3>Catatan invoice Omnisaku</h3><p class="note">Catat Ref ID sendiri agar mudah dilacak. Catatan ini bukan bukti pembayaran atau status yang terverifikasi. Jangan masukkan password, OTP, atau informasi pembayaran.</p>
+<form id="g64m-form" class="g64-form"><label>Game<select id="g64m-game" required></select></label><label>Ref ID invoice<input id="g64m-ref" required maxlength="80" pattern="[A-Za-z0-9._\-]{3,80}" autocomplete="off"></label><button type="submit" id="g64m-save" class="secondary">Simpan catatan</button></form>
+<div id="g64m-notes" class="g64-grid"></div><a href="game-status.html">Cek status resmi top up ↗</a><p id="g64m-status" class="note" role="status"></p>
+</section>
   <section class="card loyalty45" aria-labelledby="loyalty45-heading">
     <div class="history-head"><h2 id="loyalty45-heading">FANDIXD Rewards &amp; Membership</h2><button id="l45-refresh" class="secondary" type="button">Muat ulang</button></div>
     <div class="l45-stats"><div><small>Level member</small><strong id="l45-tier">—</strong></div><div><small>FANDIXD Points tersedia</small><strong id="l45-available">—</strong></div><div><small>Poin terkumpul</small><strong id="l45-earned">—</strong></div><div><small>Poin dipesan / ditukar</small><strong id="l45-spent">—</strong></div></div>
@@ -93,6 +101,7 @@
  <form class="c50-compose" id="cm50-form"><label for="cm50-body">Pesan</label><textarea id="cm50-body" maxlength="2000" rows="3" required disabled placeholder="Tulis pesan…"></textarea><button id="cm50-send" type="submit" disabled>Kirim pesan</button></form>
  <p class="c50-privacy">Jangan kirim password, OTP, atau informasi pembayaran sensitif. Pesan disimpan secara privat untuk percakapan dukungan.</p></div></dialog>
 </body></html>
+
 
 
 
