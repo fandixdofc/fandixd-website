@@ -39,7 +39,7 @@
 <script defer src="backup43.js?v=43"></script>
 <link rel="stylesheet" href="customers44.css?v=44">
 <script defer src="customers44.js?v=44"></script>
-<link rel="stylesheet" href="voucher44-admin.css?v=1"><script defer src="voucher44-admin.js?v=1"></script><link rel="stylesheet" href="loyalty45-admin.css?v=1"><script defer src="loyalty45-admin.js?v=1"></script><link rel="stylesheet" href="referral46-admin.css?v=1"><script defer src="referral46-admin.js?v=1"></script><link rel="stylesheet" href="invoice47.css?v=1"><script defer src="invoice47.js?v=1"></script><script defer src="admin38.js?v=47"></script>
+<link rel="stylesheet" href="voucher44-admin.css?v=1"><script defer src="voucher44-admin.js?v=1"></script><link rel="stylesheet" href="loyalty45-admin.css?v=1"><script defer src="loyalty45-admin.js?v=1"></script><link rel="stylesheet" href="referral46-admin.css?v=1"><script defer src="referral46-admin.js?v=1"></script><link rel="stylesheet" href="invoice47.css?v=1"><script defer src="invoice47.js?v=1"></script><link rel="stylesheet" href="review48.css?v=1"><script defer src="review48.js?v=1"></script><script defer src="admin38.js?v=48"></script>
 </head>
 <body>
 <header><a class="brand" href="index.html">FANDI<span>XD</span><small>DIGITAL CREATIVE</small></a><button class="secondary" id="logout" hidden>Keluar</button></header>
@@ -59,6 +59,7 @@
 <button type="button" data-tab="payments" aria-pressed="false">Pembayaran</button>
 <button type="button" data-tab="loyalty" aria-pressed="false">Member &amp; poin</button>
 <button type="button" data-tab="referral" aria-pressed="false">Referral &amp; komisi</button>
+<button type="button" data-tab="reviews" aria-pressed="false">Ulasan pelanggan</button>
 <button type="button" data-tab="vouchers" aria-pressed="false">Voucher &amp; diskon</button>
 <button type="button" data-tab="packages" aria-pressed="false">Harga jasa</button>
 <button type="button" data-tab="games" aria-pressed="false">Game Store</button>
@@ -93,6 +94,10 @@
 <h3>Buat reward</h3><form id="la45-form" class="la45-form"><label>Nama reward<input id="la45-title" required maxlength="100" placeholder="Contoh: Bonus revisi desain"></label><label>Biaya poin<input id="la45-points" required type="number" min="1" max="100000000" step="1"></label><label class="la45-description">Ketentuan hadiah<textarea id="la45-description" maxlength="300" rows="3" placeholder="Jelaskan hadiah dan cara klaim."></textarea></label><button type="submit" id="la45-create">Buat reward nonaktif</button></form>
 <p class="muted">Aktifkan hanya jika hadiah tersedia. Pelanggan menghubungi admin menggunakan nomor permintaan. Selesaikan setelah hadiah diberikan; penolakan melepaskan poin yang ditahan.</p>
 <div class="la45-toolbar"><label>Tampilkan<select id="la45-kind"><option value="requests">Permintaan penukaran</option><option value="rewards">Daftar reward</option><option value="members">Daftar member</option></select></label><button type="button" class="secondary" id="la45-reload">Muat ulang</button></div><p id="la45-status" role="status" aria-live="polite"></p><div id="la45-list" class="la45-list"></div><button type="button" class="secondary" id="la45-more" hidden>Muat berikutnya</button></div></section>
+<section data-screen="reviews" hidden><div class="panel"><h2>Ulasan Pelanggan Terverifikasi</h2><p class="muted">Tinjau ulasan dari pesanan pelanggan yang lunas dan selesai. Publikasi dilakukan secara anonim tanpa identitas atau nomor pesanan. Moderasi hanya untuk konten yang tidak layak dipublikasikan atau transaksi yang tidak memenuhi syarat, bukan berdasarkan tinggi-rendah rating.</p>
+<div class="rv48-toolbar"><label>Status ulasan<select id="ra48-filter"><option value="pending">Menunggu moderasi</option><option value="published">Dipublikasikan</option><option value="rejected">Tidak dipublikasikan</option><option value="withdrawn">Ditarik pelanggan</option><option value="all">Semua ulasan</option></select></label><button class="secondary" type="button" id="ra48-reload">Muat ulang</button></div>
+<p id="ra48-message" role="status" aria-live="polite"></p><div id="ra48-list" class="rv48-admin-list"></div><button type="button" id="ra48-more" class="secondary" hidden>Ulasan berikutnya</button><p class="muted"><a href="testimoni.html" target="_blank" rel="noopener noreferrer">Buka halaman Testimoni ↗</a></p>
+</div></section>
 <section data-screen="referral" hidden><div class="panel"><h2>Referral &amp; Komisi</h2><p class="muted">Satu atribusi per pelanggan baru, sebelum pesanan pertama dan maksimal 7 hari sejak akun dibuat. Komisi dari jasa pertama yang memenuhi syarat (lunas, selesai, setelah atribusi). Tidak berlaku untuk top up game.</p>
 <form id="ra46-form" class="ra46-form"><label>Status program<select id="ra46-enabled" disabled><option value="false">Nonaktif</option><option value="true">Aktif</option></select></label><label>Tarif komisi (%)<input type="number" id="ra46-rate" min="1" max="20" step="1" required disabled></label><button type="submit" id="ra46-save" disabled>Simpan konfigurasi</button></form>
 <p class="muted" id="ra46-current"></p><p class="muted">Tarif baru berlaku untuk atribusi baru. Pencairan tidak dikirim otomatis. Catat hanya setelah transfer eksternal benar-benar dilakukan. Perubahan/refund setelah pencairan ditandai untuk review manual.</p>
@@ -270,4 +275,5 @@
   </div>
 </dialog>
 </body></html>
+
 
