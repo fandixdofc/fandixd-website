@@ -52,7 +52,7 @@ window.FDXTRANSACTION49=(()=>{
     if(scope==="member"&&cursor===null){
       if(soundHigh!==null&&d.high_water>soundHigh){
         const changed=entries.filter(r=>r.id>soundHigh&&r.kind==="changed"&&r.payment_changed);
-        if(changed.some(r=>r.payment_status==="paid"))window.FDXSfx?.play("success");
+        if(changed.some(r=>r.payment_status==="paid")){window.FDXSfx?.play("success");window.FDXVisual2?.achievement("payment");}
         else if(changed.some(r=>r.payment_status==="failed"||r.payment_status==="expired"))window.FDXSfx?.play("warning");
       }
       soundHigh=Math.max(soundHigh??0,d.high_water);
@@ -79,3 +79,4 @@ window.FDXTRANSACTION49=(()=>{
  }
  return {mount};
 })();
+
