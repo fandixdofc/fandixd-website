@@ -37,9 +37,10 @@
 <script defer src="health41.js?v=42"></script>
 <link rel="stylesheet" href="backup43.css?v=43">
 <script defer src="backup43.js?v=43"></script>
+<script defer src="backup58.js?v=1"></script>
 <link rel="stylesheet" href="customers44.css?v=44">
 <script defer src="customers44.js?v=44"></script>
-<link rel="stylesheet" href="voucher44-admin.css?v=1"><script defer src="voucher44-admin.js?v=1"></script><link rel="stylesheet" href="loyalty45-admin.css?v=1"><script defer src="loyalty45-admin.js?v=1"></script><link rel="stylesheet" href="referral46-admin.css?v=1"><script defer src="referral46-admin.js?v=1"></script><link rel="stylesheet" href="invoice47.css?v=1"><script defer src="invoice47.js?v=1"></script><link rel="stylesheet" href="review48.css?v=1"><script defer src="review48.js?v=1"></script><link rel="stylesheet" href="transaction49.css?v=1"><script defer src="transaction49.js?v=1"></script><link rel="stylesheet" href="chat50.css?v=1"><script defer src="chat50.js?v=1"></script><link rel="stylesheet" href="crm52.css?v=1"><script defer src="crm52.js?v=1"></script><link rel="stylesheet" href="finance53.css?v=1"><script defer src="finance53.js?v=1"></script><link rel="stylesheet" href="report54.css?v=1"><script defer src="report54.js?v=1"></script><link rel="stylesheet" href="stock55.css?v=1"><script defer src="stock55.js?v=1"></script><link rel="stylesheet" href="staff56.css?v=1"><script defer src="staff56.js?v=1"></script><link rel="stylesheet" href="monitor57.css?v=1"><script defer src="monitor57.js?v=1"></script><link rel="stylesheet" href="session-persist.css?v=1"><script defer src="session-persist.js?v=1"></script><script defer src="admin38.js?v=58a"></script>
+<link rel="stylesheet" href="voucher44-admin.css?v=1"><script defer src="voucher44-admin.js?v=1"></script><link rel="stylesheet" href="loyalty45-admin.css?v=1"><script defer src="loyalty45-admin.js?v=1"></script><link rel="stylesheet" href="referral46-admin.css?v=1"><script defer src="referral46-admin.js?v=1"></script><link rel="stylesheet" href="invoice47.css?v=1"><script defer src="invoice47.js?v=1"></script><link rel="stylesheet" href="review48.css?v=1"><script defer src="review48.js?v=1"></script><link rel="stylesheet" href="transaction49.css?v=1"><script defer src="transaction49.js?v=1"></script><link rel="stylesheet" href="chat50.css?v=1"><script defer src="chat50.js?v=1"></script><link rel="stylesheet" href="crm52.css?v=1"><script defer src="crm52.js?v=1"></script><link rel="stylesheet" href="finance53.css?v=1"><script defer src="finance53.js?v=1"></script><link rel="stylesheet" href="report54.css?v=1"><script defer src="report54.js?v=1"></script><link rel="stylesheet" href="stock55.css?v=1"><script defer src="stock55.js?v=1"></script><link rel="stylesheet" href="staff56.css?v=1"><script defer src="staff56.js?v=1"></script><link rel="stylesheet" href="monitor57.css?v=1"><script defer src="monitor57.js?v=1"></script><link rel="stylesheet" href="session-persist.css?v=1"><script defer src="session-persist.js?v=1"></script><script defer src="admin38.js?v=58b"></script>
 </head>
 <body>
 <header><a class="brand" href="index.html">FANDI<span>XD</span><small>DIGITAL CREATIVE</small></a><button class="secondary" id="logout" hidden>Keluar</button></header>
@@ -339,6 +340,19 @@
 </div></section>
 <section data-screen="backup" hidden>
 <h2 class="screen-title">Backup &amp; Restore Manager</h2>
+<div class="panel section-gap" id="b58-panel">
+<h2>Backup Database &amp; Pemulihan (Upgrade 58)</h2>
+<p class="muted">Snapshot privat harian dan manual. Maksimal 7 snapshot masing-masing; 4 MB per snapshot. Unduh salinan terpisah untuk perlindungan jika proyek bermasalah.</p>
+<button id="b58-create" type="button">Buat Backup Sekarang</button> <button id="b58-refresh" class="secondary" type="button">Muat Daftar</button>
+<label for="b58-list">Cadangan tersimpan</label><select id="b58-list"><option value="">Muat daftar cadangan</option></select>
+<button id="b58-download" type="button" disabled>Unduh JSON Privat</button> <button id="b58-check" class="secondary" type="button" disabled>Periksa &amp; Pratinjau</button>
+<label for="b58-file">Periksa file cadangan offline</label><input id="b58-file" type="file" accept=".json,application/json">
+<pre id="b58-report" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
+<button id="b58-convert" class="secondary" type="button" disabled>Siapkan File Pemulihan Draft Website</button>
+<p class="muted note">File berisi data bisnis dan pelanggan: jangan unggah ke GitHub atau bagikan. Pemeriksaan tidak menimpa data aktif. Untuk pemulihan pesanan, pembayaran, atau seluruh database gunakan proses pemulihan terpisah melalui Supabase. Snapshot ini bukan backup penuh; tidak mencakup Auth, Storage, kredensial, atau seluruh tabel.</p>
+<p id="b58-status" role="status" aria-live="polite" class="muted note"></p>
+</div>
+
 <div class="panel b43-panel">
 <h2>Unduh cadangan</h2><p class="muted">Cadangkan konfigurasi yang sudah disimpan ke file JSON. Pilih draft atau versi terbit. Simpan file secara pribadi.</p>
 <label for="b43-source">Sumber cadangan</label><select id="b43-source"><option value="draft">Draft tersimpan</option><option value="published">Versi terbit</option></select>
