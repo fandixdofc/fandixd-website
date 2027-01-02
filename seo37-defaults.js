@@ -8,7 +8,7 @@ window.FDXSEO37={
     "share_description": "",
     "image": "assets/brand-logo.webp",
     "noindex": false,
-    "url": "https://fandixdofc.github.io/fandixd-website/"
+    "url": "https://www.fandixd.kdns.fr/"
   },
   "topup.html": {
     "label": "Top Up Game",
@@ -18,7 +18,7 @@ window.FDXSEO37={
     "share_description": "",
     "image": "assets/brand-logo.webp",
     "noindex": false,
-    "url": "https://fandixdofc.github.io/fandixd-website/topup.html"
+    "url": "https://www.fandixd.kdns.fr/topup.html"
   },
   "pricelist.html": {
     "label": "Daftar Harga",
@@ -28,7 +28,7 @@ window.FDXSEO37={
     "share_description": "",
     "image": "assets/brand-logo.webp",
     "noindex": false,
-    "url": "https://fandixdofc.github.io/fandixd-website/pricelist.html"
+    "url": "https://www.fandixd.kdns.fr/pricelist.html"
   },
   "promo.html": {
     "label": "Promo",
@@ -38,7 +38,7 @@ window.FDXSEO37={
     "share_description": "",
     "image": "assets/brand-logo.webp",
     "noindex": false,
-    "url": "https://fandixdofc.github.io/fandixd-website/promo.html"
+    "url": "https://www.fandixd.kdns.fr/promo.html"
   },
   "faq.html": {
     "label": "FAQ",
@@ -48,7 +48,7 @@ window.FDXSEO37={
     "share_description": "",
     "image": "assets/brand-logo.webp",
     "noindex": false,
-    "url": "https://fandixdofc.github.io/fandixd-website/faq.html"
+    "url": "https://www.fandixd.kdns.fr/faq.html"
   },
   "kontak.html": {
     "label": "Kontak",
@@ -58,7 +58,7 @@ window.FDXSEO37={
     "share_description": "",
     "image": "assets/brand-logo.webp",
     "noindex": false,
-    "url": "https://fandixdofc.github.io/fandixd-website/kontak.html"
+    "url": "https://www.fandixd.kdns.fr/kontak.html"
   },
   "panduan.html": {
     "label": "Panduan",
@@ -68,7 +68,7 @@ window.FDXSEO37={
     "share_description": "",
     "image": "assets/brand-logo.webp",
     "noindex": false,
-    "url": "https://fandixdofc.github.io/fandixd-website/panduan.html"
+    "url": "https://www.fandixd.kdns.fr/panduan.html"
   },
   "ketentuan.html": {
     "label": "Syarat & Ketentuan",
@@ -78,7 +78,7 @@ window.FDXSEO37={
     "share_description": "",
     "image": "assets/brand-logo.webp",
     "noindex": false,
-    "url": "https://fandixdofc.github.io/fandixd-website/ketentuan.html"
+    "url": "https://www.fandixd.kdns.fr/ketentuan.html"
   },
   "privasi.html": {
     "label": "Privasi",
@@ -88,7 +88,7 @@ window.FDXSEO37={
     "share_description": "",
     "image": "assets/brand-logo.webp",
     "noindex": false,
-    "url": "https://fandixdofc.github.io/fandixd-website/privasi.html"
+    "url": "https://www.fandixd.kdns.fr/privasi.html"
   },
   "testimoni.html": {
     "label": "Contoh Layanan",
@@ -98,6 +98,6 @@ window.FDXSEO37={
     "share_description": "",
     "image": "assets/brand-logo.webp",
     "noindex": false,
-    "url": "https://fandixdofc.github.io/fandixd-website/testimoni.html"
+    "url": "https://www.fandixd.kdns.fr/testimoni.html"
   }
 };
