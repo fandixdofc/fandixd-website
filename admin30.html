@@ -39,7 +39,7 @@
 <script defer src="backup43.js?v=43"></script>
 <link rel="stylesheet" href="customers44.css?v=44">
 <script defer src="customers44.js?v=44"></script>
-<link rel="stylesheet" href="voucher44-admin.css?v=1"><script defer src="voucher44-admin.js?v=1"></script><link rel="stylesheet" href="loyalty45-admin.css?v=1"><script defer src="loyalty45-admin.js?v=1"></script><link rel="stylesheet" href="referral46-admin.css?v=1"><script defer src="referral46-admin.js?v=1"></script><link rel="stylesheet" href="invoice47.css?v=1"><script defer src="invoice47.js?v=1"></script><link rel="stylesheet" href="review48.css?v=1"><script defer src="review48.js?v=1"></script><link rel="stylesheet" href="transaction49.css?v=1"><script defer src="transaction49.js?v=1"></script><link rel="stylesheet" href="chat50.css?v=1"><script defer src="chat50.js?v=1"></script><link rel="stylesheet" href="crm52.css?v=1"><script defer src="crm52.js?v=1"></script><script defer src="admin38.js?v=52"></script>
+<link rel="stylesheet" href="voucher44-admin.css?v=1"><script defer src="voucher44-admin.js?v=1"></script><link rel="stylesheet" href="loyalty45-admin.css?v=1"><script defer src="loyalty45-admin.js?v=1"></script><link rel="stylesheet" href="referral46-admin.css?v=1"><script defer src="referral46-admin.js?v=1"></script><link rel="stylesheet" href="invoice47.css?v=1"><script defer src="invoice47.js?v=1"></script><link rel="stylesheet" href="review48.css?v=1"><script defer src="review48.js?v=1"></script><link rel="stylesheet" href="transaction49.css?v=1"><script defer src="transaction49.js?v=1"></script><link rel="stylesheet" href="chat50.css?v=1"><script defer src="chat50.js?v=1"></script><link rel="stylesheet" href="crm52.css?v=1"><script defer src="crm52.js?v=1"></script><link rel="stylesheet" href="finance53.css?v=1"><script defer src="finance53.js?v=1"></script><script defer src="admin38.js?v=53"></script>
 </head>
 <body>
 <header><a class="brand" href="index.html">FANDI<span>XD</span><small>DIGITAL CREATIVE</small></a><button class="secondary" id="logout" hidden>Keluar</button></header>
@@ -58,6 +58,7 @@
 <button type="button" data-tab="customers" aria-pressed="false">Pelanggan</button>
 <button type="button" data-tab="crm52" aria-pressed="false">CRM Pelanggan</button>
 <button type="button" data-tab="payments" aria-pressed="false">Pembayaran</button>
+<button type="button" data-tab="finance53" aria-pressed="false">Keuangan</button>
 <button type="button" data-tab="loyalty" aria-pressed="false">Member &amp; poin</button>
 <button type="button" data-tab="referral" aria-pressed="false">Referral &amp; komisi</button>
 <button type="button" data-tab="reviews" aria-pressed="false">Ulasan pelanggan</button>
@@ -204,6 +205,30 @@
 <p class="muted">Kunjungan berarti pageview, bukan pengunjung unik. Klik bukan bukti pembayaran. Data dapat tidak lengkap karena pemblokir skrip, pilihan privasi, koneksi, atau kunjungan bot. Statistik mulai dihitung setelah fitur dipublikasikan.</p>
 </div></section>
 
+<section data-screen="finance53" hidden><div class="panel f53">
+<div class="section-heading"><h2>Manajemen Keuangan</h2><button type="button" class="secondary" id="f53-reload">Muat ulang</button></div>
+<p class="muted">Buku kas bisnis dalam Rupiah. Catat uang yang benar-benar diterima atau dikeluarkan. Pesanan website hanya referensi, tidak otomatis ditambahkan ke buku kas.</p>
+<form id="f53-filter-form" class="f53-grid f53-filters">
+<div><label for="f53-from">Dari (WIB)</label><input type="date" id="f53-from" required min="2000-01-01"></div>
+<div><label for="f53-to">Sampai (WIB)</label><input type="date" id="f53-to" required min="2000-01-01"></div>
+<div><label for="f53-direction">Jenis transaksi</label><select id="f53-direction"><option value="all">Semua</option><option value="income">Pemasukan</option><option value="expense">Pengeluaran</option></select></div>
+<div><label for="f53-state">Status</label><select id="f53-state"><option value="all">Semua</option><option value="active">Aktif</option><option value="voided">Dibatalkan</option></select></div>
+<button type="submit" id="f53-filter">Terapkan filter</button></form>
+<h3>Ringkasan kas periode</h3><div class="mini-grid f53-stats"><div><span>Pemasukan</span><strong id="f53-income">—</strong></div><div><span>Pengeluaran</span><strong id="f53-expense">—</strong></div><div><span>Arus kas bersih</span><strong id="f53-net">—</strong></div></div>
+<p class="muted" id="f53-counts"></p><p class="muted note">Arus kas bersih bukan laba bersih dan bukan saldo rekening. Ringkasan mencakup semua entri aktif dalam periode, terlepas dari filter jenis/status.</p>
+<div class="f53-reference"><h3>Referensi pesanan website</h3><div class="mini-grid f53-stats"><div><span>Lunas (nominal pesanan)</span><strong id="f53-paid">—</strong><small id="f53-paid-count"></small></div><div><span>Belum lunas (nominal pesanan)</span><strong id="f53-unpaid">—</strong><small id="f53-unpaid-count"></small></div></div><p class="muted note">Berdasarkan status di database FANDIXD. Tidak mencakup checkout eksternal yang belum tercatat; nominal bukan bukti dana diterima. Untuk lunas digunakan tanggal pembayaran, belum lunas menggunakan tanggal pesanan.</p></div>
+<div class="f53-entry"><h3>Catat transaksi kas</h3><form id="f53-add" class="f53-grid">
+<div><label for="f53-date">Tanggal transaksi (WIB)</label><input type="date" id="f53-date" required min="2000-01-01"></div>
+<div><label for="f53-kind">Jenis</label><select id="f53-kind"><option value="income">Pemasukan</option><option value="expense">Pengeluaran</option></select></div>
+<div><label for="f53-category">Kategori</label><select id="f53-category" required></select></div>
+<div><label for="f53-amount">Nominal (Rp)</label><input id="f53-amount" type="number" min="1" max="1000000000000" step="1" inputmode="numeric" required placeholder="25000"></div>
+<div><label for="f53-method">Metode</label><select id="f53-method"><option value="cash">Tunai</option><option value="bank">Transfer bank</option><option value="ewallet">E-wallet</option><option value="qris">QRIS</option><option value="other">Lainnya</option></select></div>
+<div><label for="f53-ref">Referensi internal (opsional)</label><input id="f53-ref" maxlength="100" placeholder="Nomor pesanan atau bukti"></div>
+<div class="f53-wide"><label for="f53-desc">Keterangan</label><textarea id="f53-desc" required maxlength="300" rows="2" placeholder="Contoh: pembayaran paket website"></textarea></div>
+<button id="f53-save" type="submit">Simpan transaksi</button><button id="f53-discard" type="button" class="secondary" hidden>Batalkan percobaan</button></form>
+<p class="muted note">Jangan isi nomor rekening, PIN, token, atau data sensitif. Entri yang salah dapat dibatalkan dengan alasan; catatan lama tetap tersimpan.</p><p id="f53-add-status" role="status" aria-live="polite"></p></div>
+<h3>Riwayat buku kas</h3><p id="f53-status" role="status" aria-live="polite" class="muted"></p><div id="f53-list" class="f53-list"></div>
+<div class="pagination"><button type="button" class="secondary" id="f53-prev" disabled>Sebelumnya</button><span id="f53-page" class="muted"></span><button type="button" class="secondary" id="f53-next" disabled>Berikutnya</button></div></div></section>
 <section data-screen="crm52" id="crm52-panel" hidden>
 <div class="panel crm52">
  <div class="section-heading"><h2>CRM &amp; Customer Management</h2><button type="button" class="secondary" id="crm52-reload">Muat ulang</button></div>
