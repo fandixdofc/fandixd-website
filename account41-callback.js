@@ -1,0 +1,1 @@
+"use strict";(()=>{const q=new URLSearchParams(location.search),h=new URLSearchParams(location.hash.slice(1));if(q.has("code")||q.has("error_code")||h.has("access_token")||h.has("error_code")){const failed=q.has("error_code")||h.has("error_code");history.replaceState(null,"",location.pathname);location.replace("akun.html?konfirmasi="+(failed?"gagal":"selesai"));}})();
