@@ -15,8 +15,9 @@
   if(!res.ok){const e=Error("request_failed");e.code=d?.error_code||d?.code;e.status=res.status;throw e;}return d;
  }
  const gaming64=window.FDXGAMING64_MEMBER?.mount({rpc:(name,body,t)=>request("/rest/v1/rpc/fandixd_gaming64_"+name,{method:"POST",body,token:t}),session:()=>({token:access}),onDenied:expire});
+ const wallet65=window.FDXWALLET65?.mount({rpc:(name,body,t)=>request("/rest/v1/rpc/fandixd_wallet65_"+name,{method:"POST",body,token:t}),session:()=>({token:access}),onDenied:expire});
  let activeId="",renewing=false;
- function clear(purge=true){if(purge)vault.clear();activeId="";renewing=false;epoch++;chat50.reset();transaction49.reset();review48.reset();invoice47.reset();referral46.reset();clearLoyalty();window.FDXVisual2?.resetMember();gaming64?.reset();historySeq++;historyOffset=0;historyBusy=false;$("history-list").replaceChildren();$("history-message").textContent="";$("history-filter").value="";$("history-more").hidden=true;access="";until=0;clearTimeout(timer);$("member-name").textContent="";$("member-email").textContent="";profileId="";$("member-since").textContent="—";$("edit-name").value="";$("profile-status").textContent="";$("intro").hidden=false;document.body.classList.remove("signed-in");$("account").hidden=true;$("auth-card").hidden=false;busy=false;controls();}
+ function clear(purge=true){if(purge)vault.clear();activeId="";renewing=false;epoch++;chat50.reset();transaction49.reset();review48.reset();invoice47.reset();referral46.reset();clearLoyalty();window.FDXVisual2?.resetMember();gaming64?.reset();wallet65?.reset();historySeq++;historyOffset=0;historyBusy=false;$("history-list").replaceChildren();$("history-message").textContent="";$("history-filter").value="";$("history-more").hidden=true;access="";until=0;clearTimeout(timer);$("member-name").textContent="";$("member-email").textContent="";profileId="";$("member-since").textContent="—";$("edit-name").value="";$("profile-status").textContent="";$("intro").hidden=false;document.body.classList.remove("signed-in");$("account").hidden=true;$("auth-card").hidden=false;busy=false;controls();}
  function expire(){if(access&&Date.now()>=until&&vault.read()){clear(false);msg("Memulihkan sesi…");void restore();return;}clear();msg("Sesi sudah berakhir. Silakan masuk kembali.",true);}
  function arm(){clearTimeout(timer);timer=setTimeout(()=>void renew(),Math.max(1000,until-Date.now()-90000));}
  async function renew(){
@@ -94,7 +95,7 @@
   if(!Number.isFinite(exp)||exp<=Date.now())throw Error("expired");
   const s=auth?vault.save(auth,$("remember-customer").checked):vault.read();if(!s||s.access!==t)throw Error("session_changed");activeId=s.id;access=t;until=exp;arm();
   $("member-name").textContent=safeName(u.user_metadata?.display_name);$("member-email").textContent=u.email;$("auth-card").hidden=true;$("account").hidden=false;$("intro").hidden=true;document.body.classList.add("signed-in");$("profile-status").textContent="Memuat profil…";msg("Berhasil masuk.");transaction49.start();chat50.start(new URLSearchParams(location.search).get("chat")==="1");void loadHistory();
-  try{await profile(u,t,own);if(own===epoch){void loadLoyalty();void referral46.load();void gaming64?.load();}}catch{if(own===epoch)$("profile-status").textContent="Profil belum dapat dimuat. Coba keluar dan masuk kembali.";}
+  try{await profile(u,t,own);if(own===epoch){void loadLoyalty();void referral46.load();void gaming64?.load();void wallet65?.load();}}catch{if(own===epoch)$("profile-status").textContent="Profil belum dapat dimuat. Coba keluar dan masuk kembali.";}
  }
  function error(e){
   const c=e.code;
