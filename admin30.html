@@ -37,7 +37,9 @@
 <script defer src="health41.js?v=42"></script>
 <link rel="stylesheet" href="backup43.css?v=43">
 <script defer src="backup43.js?v=43"></script>
-<script defer src="admin38.js?v=43"></script>
+<link rel="stylesheet" href="customers44.css?v=44">
+<script defer src="customers44.js?v=44"></script>
+<script defer src="admin38.js?v=44"></script>
 </head>
 <body>
 <header><a class="brand" href="index.html">FANDI<span>XD</span><small>DIGITAL CREATIVE</small></a><button class="secondary" id="logout" hidden>Keluar</button></header>
@@ -53,6 +55,7 @@
 <nav class="admin-nav" aria-label="Menu admin">
 <button type="button" data-tab="overview" aria-pressed="true">Ringkasan</button>
 <button type="button" data-tab="orders" aria-pressed="false">Pesanan jasa</button>
+<button type="button" data-tab="customers" aria-pressed="false">Pelanggan</button>
 <button type="button" data-tab="payments" aria-pressed="false">Pembayaran</button>
 <button type="button" data-tab="packages" aria-pressed="false">Harga jasa</button>
 <button type="button" data-tab="games" aria-pressed="false">Game Store</button>
@@ -176,6 +179,18 @@
 <p class="muted">Kunjungan berarti pageview, bukan pengunjung unik. Klik bukan bukti pembayaran. Data dapat tidak lengkap karena pemblokir skrip, pilihan privasi, koneksi, atau kunjungan bot. Statistik mulai dihitung setelah fitur dipublikasikan.</p>
 </div></section>
 
+<section data-screen="customers" hidden>
+<h2 class="screen-title">Customer Management</h2>
+<div class="panel c44-panel">
+<div class="section-heading"><h2>Direktori pelanggan</h2><button id="c44-reload" type="button" class="secondary">Muat ulang pelanggan</button></div>
+<p class="muted">Dibentuk dari pesanan jasa terbaru yang dimuat. Tidak termasuk pembeli Game Store Omnisaku.</p>
+<div class="c44-summary"><div><span>Pelanggan teridentifikasi</span><strong id="c44-total">—</strong></div><div><span>Pelanggan berulang</span><strong id="c44-repeat">—</strong></div><div><span>Pesanan dimuat</span><strong id="c44-orders">—</strong></div></div>
+<div class="c44-controls"><div><label for="c44-search">Cari pelanggan</label><input id="c44-search" type="search" maxlength="120" placeholder="Nama, nomor WA, layanan, atau nomor pesanan" autocomplete="off"></div><div><label for="c44-filter">Filter</label><select id="c44-filter"><option value="all">Semua pelanggan</option><option value="repeat">Pelanggan berulang</option><option value="single">Satu pesanan</option></select></div></div>
+<p id="c44-status" class="muted note" role="status"></p><p id="c44-scope" class="muted note"></p>
+<div id="c44-list" class="c44-list"></div>
+<button id="c44-more" class="secondary c44-more" type="button" disabled hidden>Muat 25 pesanan lagi</button>
+<p class="muted note">Nomor yang sama dikelompokkan sebagai satu kontak; tidak membuktikan identitas orang yang sama. Nomor tidak valid dikecualikan dari direktori. Data hanya selama sesi admin, tanpa ekspor kontak atau pengiriman pesan otomatis.</p>
+</div></section>
 <section data-screen="backup" hidden>
 <h2 class="screen-title">Backup &amp; Restore Manager</h2>
 <div class="panel b43-panel">
