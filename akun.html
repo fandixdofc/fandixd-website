@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#080e19"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://*.supabase.co; base-uri 'none'; object-src 'none'; form-action 'none'"><title>Akun Pelanggan | FANDIXD</title><link rel="stylesheet" href="account41.css?v=43"><script defer src="admin-config.js"></script><script defer src="account41.js?v=44"></script></head>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#080e19"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://*.supabase.co; base-uri 'none'; object-src 'none'; form-action 'none'"><title>Akun Pelanggan | FANDIXD</title><link rel="stylesheet" href="account41.css?v=45"><script defer src="admin-config.js"></script><script defer src="account41.js?v=45"></script></head>
 <body><header><a class="brand" href="index.html"><img src="assets/brand-logo.webp" alt="" width="44" height="44"><span>FANDI<span class="accent">XD</span><small>DIGITAL CREATIVE</small></span></a><a href="index.html" class="back">Beranda ↗</a></header>
 <main><section class="intro" id="intro"><h1>Akun <span>FANDIXD.</span></h1><p>Masuk untuk menggunakan akun pelanggan FANDIXD. Buat akun dengan alamat email aktif dan kata sandi yang aman.</p><div class="info"><strong>Email terverifikasi</strong><span>Verifikasi alamat email sebelum masuk.</span></div></section>
 <section class="card" id="auth-card"><div class="tabs" aria-label="Pilihan akun"><button id="login-tab" type="button" aria-pressed="true">Masuk</button><button id="register-tab" type="button" aria-pressed="false">Daftar</button></div>
@@ -20,6 +20,13 @@
       <form id="profile-edit"><label for="edit-name">Nama tampilan</label><input id="edit-name" type="text" maxlength="80" required autocomplete="name" disabled><button id="edit-submit" class="primary" type="submit" disabled>Simpan nama</button></form><p id="profile-status" class="note" role="status">Memuat profil…</p>
     </section>
   </div>
+  <section class="card loyalty45" aria-labelledby="loyalty45-heading">
+    <div class="history-head"><h2 id="loyalty45-heading">Member &amp; poin loyalitas</h2><button id="l45-refresh" class="secondary" type="button">Muat ulang</button></div>
+    <div class="l45-stats"><div><small>Level member</small><strong id="l45-tier">—</strong></div><div><small>Poin tersedia</small><strong id="l45-available">—</strong></div><div><small>Poin terkumpul</small><strong id="l45-earned">—</strong></div><div><small>Poin dipesan / ditukar</small><strong id="l45-spent">—</strong></div></div>
+    <p class="note">1 poin per Rp1.000 (dibulatkan ke bawah per pesanan) dari jasa yang lunas, selesai, dan terhubung ke akun. Level Bronze: 0–99, Silver: 100–499, Gold: 500+. Refund atau pembatalan mengurangi poin. Poin bukan saldo uang.</p><p id="l45-deficit" class="note" hidden></p><p id="l45-status" role="status" aria-live="polite"></p>
+    <h3>Hadiah member</h3><div id="l45-rewards" class="l45-list"></div>
+    <h3>Permintaan penukaran</h3><p class="note">Setelah meminta reward, hubungi admin dengan nomor permintaan. Poin ditahan sampai permintaan diselesaikan atau ditolak. <a href="kontak.html">Hubungi admin</a>.</p><div id="l45-requests" class="l45-list"></div>
+  </section>
   <section class="card dash-history" aria-labelledby="history-heading">
  <div class="history-head"><h2 id="history-heading">Riwayat transaksi</h2><button type="button" id="history-refresh" class="secondary">Muat ulang</button></div>
  <p class="muted">Pesanan layanan otomatis yang dibuat saat masuk akun FANDIXD. Status diperbarui dari database; pesanan lama dan checkout Omnisaku belum terhubung.</p>

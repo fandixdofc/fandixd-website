@@ -3,7 +3,7 @@
  const $=id=>document.getElementById(id),cfg=window.FANDIXD_ADMIN_CONFIG||{},base=String(cfg.supabaseUrl||"").replace(/\/$/,""),key=String(cfg.publishableKey||"");
  const site="https://www.fandixd.kdns.fr/",slot="fandixd-customer41-session";
  const configured=/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(base)&&/^sb_publishable_[A-Za-z0-9_-]+$/.test(key)&&location.origin===new URL(site).origin;
- let access="",until=0,busy=false,registration=false,epoch=0,timer=null,profileId="",historySeq=0,historyOffset=0,historyBusy=false;
+ let access="",until=0,busy=false,registration=false,epoch=0,timer=null,profileId="",historySeq=0,historyOffset=0,historyBusy=false,loyalBusy=false,loyalSeq=0,loyalIds=new Map();
  function msg(s,error=false){$("notice").textContent=s;$("notice").dataset.error=String(error);}
  function controls(){for(const id of ["login-submit","login-tab","register-tab","logout"])$(id).disabled=busy||!configured;$("reg-submit").disabled=busy||!registration;$("edit-name").disabled=busy||!profileId;$("edit-submit").disabled=busy||!profileId;}
  function switchTo(reg){$("login").hidden=reg;$("register").hidden=!reg;$("login-tab").setAttribute("aria-pressed",String(!reg));$("register-tab").setAttribute("aria-pressed",String(reg));$("login-password").value="";$("reg-password").value="";$("reg-confirm").value="";}
@@ -14,7 +14,7 @@
   if(!res.ok){const e=Error("request_failed");e.code=d?.error_code||d?.code;e.status=res.status;throw e;}return d;
  }
  function erase(){try{sessionStorage.removeItem(slot);}catch{}}
- function clear(){epoch++;historySeq++;historyOffset=0;historyBusy=false;$("history-list").replaceChildren();$("history-message").textContent="";$("history-filter").value="";$("history-more").hidden=true;access="";until=0;clearTimeout(timer);erase();$("member-name").textContent="";$("member-email").textContent="";profileId="";$("member-since").textContent="—";$("edit-name").value="";$("profile-status").textContent="";$("intro").hidden=false;document.body.classList.remove("signed-in");$("account").hidden=true;$("auth-card").hidden=false;busy=false;controls();}
+ function clear(){epoch++;clearLoyalty();historySeq++;historyOffset=0;historyBusy=false;$("history-list").replaceChildren();$("history-message").textContent="";$("history-filter").value="";$("history-more").hidden=true;access="";until=0;clearTimeout(timer);erase();$("member-name").textContent="";$("member-email").textContent="";profileId="";$("member-since").textContent="—";$("edit-name").value="";$("profile-status").textContent="";$("intro").hidden=false;document.body.classList.remove("signed-in");$("account").hidden=true;$("auth-card").hidden=false;busy=false;controls();}
  function save(){try{sessionStorage.setItem(slot,JSON.stringify({access,until}));}catch{}}
  function expire(){clear();msg("Sesi sudah berakhir. Silakan masuk kembali.",true);}
  function arm(){clearTimeout(timer);timer=setTimeout(expire,Math.max(0,until-Date.now()));}
@@ -52,6 +52,33 @@
   finally{if(seq===historySeq&&owner===epoch){historyBusy=false;$("history-refresh").disabled=false;}}
  }
  $("history-refresh").onclick=()=>loadHistory();$("history-filter").onchange=()=>loadHistory();$("history-more").onclick=()=>loadHistory(false);
+ const fmtPoints=n=>new Intl.NumberFormat("id-ID").format(n);
+ function clearLoyalty(){loyalSeq++;loyalBusy=false;loyalIds.clear();for(const id of ["tier","available","earned","spent"])$("l45-"+id).textContent="—";$("l45-rewards").replaceChildren();$("l45-requests").replaceChildren();$("l45-status").textContent="";$("l45-deficit").hidden=true;$("l45-deficit").textContent="";$("l45-refresh").disabled=false;}
+ function loyalControls(){const active=loyalBusy||!access;$("l45-refresh").disabled=active;for(const b of $("l45-rewards").querySelectorAll("button"))b.disabled=active||b.dataset.eligible!=="true";}
+ function renderLoyalty(d){
+  if(!d||!["Bronze","Silver","Gold"].includes(d.tier)||!["earned","available","pending","used","deficit"].every(k=>Number.isSafeInteger(d[k])&&d[k]>=0)||!Array.isArray(d.rewards)||!Array.isArray(d.requests))throw Error("loyalty");
+  $("l45-tier").textContent=d.tier;$("l45-available").textContent=fmtPoints(d.available);$("l45-earned").textContent=fmtPoints(d.earned);$("l45-spent").textContent=fmtPoints(d.pending)+" / "+fmtPoints(d.used);$("l45-deficit").hidden=!d.deficit;$("l45-deficit").textContent=d.deficit?"Terdapat kekurangan "+fmtPoints(d.deficit)+" poin setelah koreksi transaksi. Penukaran baru menunggu poin mencukupi.":"";
+  const rewards=d.rewards.map(r=>{const c=node("article",undefined,"l45-item");c.append(node("strong",r.title),node("p",r.description||"Hadiah member","muted"),node("p",fmtPoints(r.points)+" poin","l45-cost"));const b=node("button","Tukar poin","secondary");b.type="button";b.dataset.eligible=String(d.available>=r.points);b.onclick=()=>redeemLoyalty(r);c.append(b);return c;});
+  $("l45-rewards").replaceChildren(...(rewards.length?rewards:[node("p","Belum ada reward aktif.","muted")]));
+  const states={pending:"Menunggu admin",fulfilled:"Diselesaikan",rejected:"Ditolak · poin dilepas"};const requests=d.requests.map(r=>{const c=node("article",undefined,"l45-item");c.append(node("strong",r.reward_title),node("p",fmtPoints(r.points)+" poin · "+(states[r.state]||"Status tidak diketahui"),"muted"),node("p","Nomor permintaan: "+r.id,"note"));return c;});
+  $("l45-requests").replaceChildren(...(requests.length?requests:[node("p","Belum ada penukaran reward.","muted")]));
+ }
+ async function loadLoyalty(notice=""){
+  if(loyalBusy||!access||!profileId)return;if(Date.now()>=until){expire();return;}
+  const seq=++loyalSeq,owner=epoch,t=access;loyalBusy=true;loyalControls();$("l45-status").textContent="Memuat program member…";
+  try{const d=await request("/rest/v1/rpc/fandixd_member45_summary",{method:"POST",body:{},token:t});if(seq!==loyalSeq||owner!==epoch)return;if(Date.now()>=until){expire();return;}renderLoyalty(d);$("l45-status").textContent=notice;}
+  catch(e){if(seq===loyalSeq&&owner===epoch){if(e.status===401){expire();return;}$("l45-status").textContent="Data member belum tersedia. Coba muat ulang.";$("l45-rewards").replaceChildren();$("l45-requests").replaceChildren();}}
+  finally{if(seq===loyalSeq&&owner===epoch){loyalBusy=false;loyalControls();}}
+ }
+ async function redeemLoyalty(r){
+  if(loyalBusy||!access||!profileId)return;if(Date.now()>=until){expire();return;}if(!window.confirm("Tukar "+fmtPoints(r.points)+" poin untuk "+r.title+"? Poin ditahan sampai admin memproses."))return;
+  const seq=++loyalSeq,owner=epoch,t=access,req=loyalIds.get(r.id)||crypto.randomUUID();loyalIds.set(r.id,req);loyalBusy=true;loyalControls();$("l45-status").textContent="Mengirim permintaan…";let success=false;
+  try{const d=await request("/rest/v1/rpc/fandixd_member45_redeem",{method:"POST",token:t,body:{p_reward:r.id,p_request:req}});if(seq!==loyalSeq||owner!==epoch)return;if(d!==true)throw Error("redeem");loyalIds.delete(r.id);success=true;}
+  catch(e){if(seq===loyalSeq&&owner===epoch){if(e.status===401){expire();return;}$("l45-status").textContent="Permintaan belum terkonfirmasi. Periksa poin atau muat ulang sebelum mencoba lagi.";}}
+  finally{if(seq===loyalSeq&&owner===epoch){loyalBusy=false;loyalControls();}}
+  if(success&&seq===loyalSeq&&owner===epoch)await loadLoyalty("Permintaan berhasil. Catat nomor permintaan dan hubungi admin.");
+ }
+ $("l45-refresh").onclick=()=>loadLoyalty();
  async function activate(t,exp,own){
   const u=await request("/auth/v1/user",{token:t});if(own!==epoch)return;
   if(!validUser(u))throw Error("unverified");
@@ -60,7 +87,7 @@
   if(!Number.isFinite(exp)||exp<=Date.now())throw Error("expired");
   access=t;until=Math.min(exp,Date.now()+3600000);save();arm();
   $("member-name").textContent=safeName(u.user_metadata?.display_name);$("member-email").textContent=u.email;$("auth-card").hidden=true;$("account").hidden=false;$("intro").hidden=true;document.body.classList.add("signed-in");$("profile-status").textContent="Memuat profil…";msg("Berhasil masuk.");void loadHistory();
-  try{await profile(u,t,own);}catch{if(own===epoch)$("profile-status").textContent="Profil belum dapat dimuat. Coba keluar dan masuk kembali.";}
+  try{await profile(u,t,own);if(own===epoch)void loadLoyalty();}catch{if(own===epoch)$("profile-status").textContent="Profil belum dapat dimuat. Coba keluar dan masuk kembali.";}
  }
  function error(e){
   const c=e.code;
