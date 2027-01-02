@@ -11,7 +11,7 @@ function getSession(){if(location.origin!==canonicalOrigin)return null;try{const
 const orderMode=$("order-mode");
 function accountHint(){const s=getSession();$("account-hint").textContent=orderMode.value==="account"?s&&s.until>Date.now()?"Pesanan akan terhubung setelah akun diverifikasi server.":"Sesi berakhir. Masuk kembali sebelum memesan.":"Pesanan tamu tidak akan masuk riwayat akun.";}
 if(getSession()){$("order-account").hidden=false;$("order-account-login").hidden=true;orderMode.value="account";accountHint();}
-orderMode.addEventListener("change",accountHint);
+orderMode.addEventListener("change",()=>{accountHint();voucherField();});function voucherField(){const allowed=orderMode.value==="account"&&["starter","creator","business"].includes(pkg.value);$("voucher-field").hidden=!allowed;if(!allowed)$("voucher-code").value="";}
 
 function updateButton(){submit.disabled=busy||done||!token;}
 function hint(){
@@ -20,7 +20,7 @@ function hint(){
   $("selected").textContent=names[code]||"Belum memilih paket.";
   $("estimate").textContent=prices[code]?rupiah(prices[code]):custom?"Menunggu penawaran":"—";
 }
-pkg.addEventListener("change",hint);hint();
+pkg.addEventListener("change",()=>{hint();voucherField();});hint();voucherField();
 function validConfig(){
   try{
     const u=new URL(cfg.supabaseUrl);
@@ -48,8 +48,8 @@ else {
 form.addEventListener("submit",async e=>{
   e.preventDefault();if(busy||done||!token||!validConfig()||!form.reportValidity())return;
   const payload={name:$("name").value.trim(),whatsapp:$("whatsapp").value.trim(),package_code:pkg.value,
-    service:pkg.value==="custom"?$("service").value.trim():"",details:$("details").value.trim()};
-  const account=orderMode.value==="account";const session=account?getSession():null;if(account&&(!session||session.until<=Date.now())){msg.textContent="Sesi akun berakhir. Masuk kembali sebelum membuat pesanan.";accountHint();return;}const accountToken=session?.access||"";const fingerprint=JSON.stringify(payload);
+    service:pkg.value==="custom"?$("service").value.trim():"",details:$("details").value.trim(),voucher_code:$("voucher-code").value.trim().toUpperCase()};
+  const account=orderMode.value==="account";const session=account?getSession():null;if(account&&(!session||session.until<=Date.now())){msg.textContent="Sesi akun berakhir. Masuk kembali sebelum membuat pesanan.";accountHint();return;}const accountToken=session?.access||"";if(payload.voucher_code&&(!account||!(/^[A-Z0-9][A-Z0-9_-]{2,31}$/.test(payload.voucher_code)))){msg.textContent="Gunakan kode 3–32 karakter (huruf, angka, - atau _), dengan akun pelanggan.";return;}const fingerprint=JSON.stringify(payload);
   if(fingerprint!==lastPayload||lastAccount!==accountToken||!requestId){requestId=crypto.randomUUID();lastPayload=fingerprint;lastAccount=accountToken;}
   busy=true;updateButton();msg.textContent="Sedang membuat pesanan...";
   try{
@@ -62,6 +62,7 @@ form.addEventListener("submit",async e=>{
     if(!res.ok||typeof data.order_number!=="string")throw new Error(data.error||"Pesanan belum terkonfirmasi. Ulangi dengan data yang sama.");
     done=true; $("receipt-account").textContent=data.account_linked===true?"Pesanan tersimpan di riwayat akun.":account?"Pesanan dibuat, tetapi tautan akun belum terkonfirmasi. Simpan nomor pesanan.":"Pesanan tamu. Simpan nomor pesanan."; $("receipt-history").hidden=data.account_linked!==true;
     $("number").textContent=data.order_number;$("receipt-service").textContent=data.service_name||"—";
+    const discount=Number.isSafeInteger(data.discount_idr)&&data.discount_idr>0&&typeof data.voucher_code==="string";$("voucher-receipt-label").hidden=$("voucher-receipt-value").hidden=!discount;if(discount)$("voucher-receipt-value").textContent=data.voucher_code+" · hemat "+rupiah(data.discount_idr)+" dari "+rupiah(data.original_amount_idr);
     $("receipt-total").textContent=Number.isInteger(data.amount_idr)?rupiah(data.amount_idr):"Menunggu penawaran admin";
     $("receipt-payment").textContent=data.payment_status==="paid"?"Lunas":data.payment_status==="unpaid"?"Belum dibayar":"Konfirmasi admin";
     $("contact").href="https://wa.me/6281213958463?text="+encodeURIComponent("Halo FANDIXD, saya ingin konfirmasi pesanan "+data.order_number+".");

@@ -36,13 +36,13 @@
   payment.dataset.paid=String(r.payment_status==="paid");info.append(node("strong",r.service_name),node("small",r.order_number,"muted"));head.append(info,payment);card.append(head);
   const date=new Intl.DateTimeFormat("id-ID",{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Jakarta"}).format(new Date(r.created_at))+" WIB";
   const price=Number.isSafeInteger(r.amount_idr)&&r.amount_idr>0?new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(r.amount_idr):"Menunggu penawaran";
-  const foot=node("div",undefined,"history-row history-foot");foot.append(node("span",date,"muted"),node("strong",price));card.append(foot,node("p","Pesanan: "+(orderLabels[r.order_status]||"Status belum diketahui"),"note"));return card;
+  const foot=node("div",undefined,"history-row history-foot");foot.append(node("span",date,"muted"),node("strong",price));card.append(foot,node("p","Pesanan: "+(orderLabels[r.order_status]||"Status belum diketahui"),"note"));if(typeof r.voucher44_code==="string"&&Number.isSafeInteger(r.voucher44_discount)&&r.voucher44_discount>0)card.append(node("p","Voucher "+r.voucher44_code+" · hemat "+new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(r.voucher44_discount),"note"));return card;
  }
  async function loadHistory(reset=true){
   if(!access)return;if(Date.now()>=until){expire();return;}if(historyBusy&&!reset)return;
   const seq=++historySeq,owner=epoch,t=access;historyBusy=true;
   if(reset){historyOffset=0;$("history-list").replaceChildren();}$("history-more").hidden=true;$("history-refresh").disabled=true;$("history-message").textContent="Memuat transaksi…";
-  let path="/rest/v1/fandixd_orders?select=order_number,service_name,amount_idr,order_status,payment_status,created_at,updated_at&order=created_at.desc,order_number.desc&limit=21&offset="+historyOffset;
+  let path="/rest/v1/fandixd_orders?select=order_number,service_name,amount_idr,order_status,payment_status,created_at,updated_at,voucher44_code,voucher44_original,voucher44_discount&order=created_at.desc,order_number.desc&limit=21&offset="+historyOffset;
   const filter=$("history-filter").value;if(Object.hasOwn(paymentLabels,filter))path+="&payment_status=eq."+encodeURIComponent(filter);
   try{const rows=await request(path,{token:t});if(seq!==historySeq||owner!==epoch)return;if(Date.now()>=until){expire();return;}if(!Array.isArray(rows)||rows.length>21)throw Error("history");
    const cards=rows.slice(0,20).map(transactionCard);$("history-list").append(...cards);historyOffset+=cards.length;

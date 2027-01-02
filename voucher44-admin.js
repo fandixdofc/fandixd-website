@@ -1,0 +1,23 @@
+"use strict";
+window.FDXVOUCHER44=(()=>{function mount({rpc,session,denied,onDenied}){
+ const $=id=>document.getElementById("v44-"+id),E=(tag,t,cls)=>{const e=document.createElement(tag);if(t!=null)e.textContent=String(t);if(cls)e.className=cls;return e;};
+ const money=n=>new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(n);
+ let epoch=0,busy=false,offset=0,more=false,loaded=false;
+ function controls(){for(const id of ["create","reload","more","code","kind","value","min","max","date"])$(id).disabled=busy;$("more").hidden=!more;for(const b of $("list").querySelectorAll("button"))b.disabled=busy;}
+ function reset(){epoch++;busy=false;offset=0;more=false;loaded=false;$("form").reset();$("value").max="90";$("list").replaceChildren();$("status").textContent="";controls();}
+ function card(v){const a=E("article",null,"v44-card"),expired=Date.parse(v.expires_at)<=Date.now(),full=v.used_count>=v.max_uses;const title=E("div",null,"v44-top");title.append(E("h3",v.code),E("span",expired?"Kedaluwarsa":full?"Kuota habis":v.active?"Aktif":"Nonaktif","v44-state"));a.append(title,E("strong",v.kind==="percent"?v.value+"%":money(v.value)),E("p","Minimum "+money(v.min_amount)+" · Terpakai "+v.used_count+"/"+v.max_uses),E("p","Batas waktu: "+new Intl.DateTimeFormat("id-ID",{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Jakarta"}).format(new Date(v.expires_at))+" WIB","muted"));
+ if(v.active||(!expired&&!full)){const b=E("button",v.active?"Nonaktifkan":"Aktifkan","secondary");b.type="button";b.onclick=()=>{if(confirm((v.active?"Nonaktifkan ":"Aktifkan ")+v.code+"?"))mutate("fandixd_voucher44_toggle",{p_code:v.code,p_active:!v.active},"Status voucher diperbarui.");};a.append(b);}return a;}
+ async function load(replace=true,notice=""){const access=session().token;if(!access||busy)return;const own=++epoch;busy=true;controls();$("status").textContent="Memuat voucher…";const start=replace?0:offset;
+ try{const rows=await rpc("fandixd_voucher44_list",{p_offset:start},access);if(own!==epoch||session().token!==access)return;if(!Array.isArray(rows)||rows.length>51)throw Error("invalid");
+ const cards=rows.slice(0,50).map(card);if(replace)$("list").replaceChildren();$("list").append(...cards);offset=start+cards.length;more=rows.length>50;loaded=true;$("status").textContent=notice||(offset?offset+" voucher dimuat.":"Belum ada voucher.");}
+ catch(e){if(own===epoch&&session().token===access){if(denied(e))onDenied(e);else $("status").textContent="Gagal memuat voucher.";}}
+ finally{if(own===epoch&&session().token===access){busy=false;controls();}}}
+ async function mutate(fn,args,notice){const access=session().token;if(!access||busy)return;const own=++epoch;busy=true;controls();$("status").textContent="Menyimpan…";let ok=false;try{const result=await rpc(fn,args,access);if(own!==epoch||session().token!==access)return;if(result!==true)throw Error("invalid");ok=true;if(fn.endsWith("_create")){$("form").reset();$("value").max="90";}}
+ catch(e){if(own===epoch&&session().token===access){if(denied(e))onDenied(e);else $("status").textContent=e.code==="23505"?"Kode sudah digunakan. Pilih kode berbeda.":"Voucher belum tersimpan. Periksa ketentuan dan masa berlaku.";}}
+ finally{if(own===epoch&&session().token===access){busy=false;controls();}}if(ok&&own===epoch&&session().token===access)await load(true,notice);}
+ $("kind").onchange=()=>{$("value").max=$("kind").value==="percent"?"90":"1000000000";};
+ $("form").onsubmit=e=>{e.preventDefault();if(busy||!$("form").reportValidity())return;const code=$("code").value.trim().toUpperCase(),kind=$("kind").value,value=Number($("value").value),min=Number($("min").value),max=Number($("max").value),end=Date.parse($("date").value+"T00:00:00+07:00")+86400000;
+ if(!/^[A-Z0-9][A-Z0-9_-]{2,31}$/.test(code)||!["percent","fixed"].includes(kind)||!Number.isInteger(value)||value<1||value>(kind==="percent"?90:1000000000)||!Number.isInteger(min)||min<0||min>1000000000||!Number.isInteger(max)||max<1||max>100000||!Number.isFinite(end)||end<=Date.now()){ $("status").textContent="Periksa kode, nilai, kuota, dan tanggal.";return;}
+ return mutate("fandixd_voucher44_create",{p_code:code,p_kind:kind,p_value:value,p_min_amount:min,p_max_uses:max,p_expires_at:new Date(end).toISOString()},"Voucher dibuat dalam keadaan nonaktif.");};
+ $("reload").onclick=()=>load();$("more").onclick=()=>load(false);document.querySelector('[data-tab="vouchers"]').addEventListener("click",()=>{if(!loaded)load();});reset();return{reset};
+}return{mount};})();

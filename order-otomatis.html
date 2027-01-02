@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="order-otomatis.css">
 <script src="order-config.js?v=16b" defer></script>
-<script src="order-otomatis.js?v=43" defer></script>
+<script src="order-otomatis.js?v=44" defer></script>
 <script defer src="admin-config.js"></script>
 <script defer src="cms31-public.js?v=31"></script>
 <link rel="stylesheet" href="theme34-public.css?v=34">
@@ -33,7 +33,7 @@
 <div id="custom-field" hidden><label for="service">Nama layanan</label><input id="service" maxlength="120" placeholder="Contoh: Video Editing"></div>
 <label for="details">Detail kebutuhan</label><textarea id="details" maxlength="2000" rows="4" placeholder="Jelaskan kebutuhanmu. Jangan masukkan PIN, OTP, atau kata sandi."></textarea>
 <label class="consent"><input type="checkbox" id="consent" required><span>Saya setuju data di atas digunakan untuk memproses pesanan dan telah membaca <a href="privasi.html" target="_blank" rel="noopener">kebijakan privasi</a>.</span></label>
-<div id="captcha"></div>
+<div id="voucher-field" hidden><label for="voucher-code">Kode voucher (opsional)</label><input id="voucher-code" maxlength="32" autocapitalize="characters" autocomplete="off" placeholder="Masukkan kode voucher"><p class="muted">Satu penggunaan per akun per kode. Diskon dan harga akhir diverifikasi saat pesanan dibuat. Kuota terpakai saat pesanan berhasil dibuat, bukan saat pembayaran.</p></div><div id="captcha"></div>
 <p id="message" role="status" aria-live="polite"></p>
 <button id="submit" disabled type="submit">Buat pesanan <span>↗</span></button>
 <noscript>Aktifkan JavaScript atau gunakan <a href="order.html">Order via WhatsApp</a>.</noscript>
@@ -48,7 +48,7 @@
 <section id="receipt" class="panel" hidden aria-live="polite">
 <h2>Pesanan berhasil dibuat</h2><p class="muted">Simpan nomor ini untuk konfirmasi ke admin.</p>
 <p id="number" class="number"></p>
-<dl><dt>Layanan</dt><dd id="receipt-service"></dd><dt>Total</dt><dd id="receipt-total"></dd><dt>Pembayaran</dt><dd id="receipt-payment"></dd></dl>
+<dl><dt>Layanan</dt><dd id="receipt-service"></dd><dt id="voucher-receipt-label" hidden>Voucher</dt><dd id="voucher-receipt-value" hidden></dd><dt>Total</dt><dd id="receipt-total"></dd><dt>Pembayaran</dt><dd id="receipt-payment"></dd></dl>
 <button id="copy" type="button">Salin nomor pesanan</button>
 <a id="contact" class="action" target="_blank" rel="noopener noreferrer">Konfirmasi ke admin ↗</a>
 <p id="receipt-account" class="muted"></p><a href="akun.html" id="receipt-history" hidden>Lihat riwayat akun →</a><a href="status.html">Cek status pesanan →</a>

@@ -118,7 +118,7 @@
   }
 
   const setBusy = value => {busy=value;$("reload").disabled=value;$("prev").disabled=value||offset===0;$("next").disabled=value||offset+pageSize>=count;for(const b of document.querySelectorAll("#orders button,#orders input,#orders select,#packages button,#packages input,#export,#filters button,#filters input,#filters select"))b.disabled=value;};
-  const reset = () => {customers44.reset();backup43.reset();analytics38.reset();seo37.reset();page36.reset();nav35.reset();theme34.reset();media33.reset();builder32.reset();cms31.reset();reset30();token="";epoch++;requestId++;offset=0;count=0;query="";filter="all";busy=false;$("orders").replaceChildren();$("packages").replaceChildren();$("audit").replaceChildren();$("quoted-total").textContent="—";$("unquoted").textContent="—";$("page").textContent="";$("result-info").textContent="";for(const s of ["total","pending","active","completed"])$(""+s).textContent="—";$("query").value="";$("filter").value="all";$("password").value="";$("email").value="";$("dashboard").hidden=true;$("logout").hidden=true;$("login").hidden=false;};
+  const reset = () => {vouchers44.reset();customers44.reset();backup43.reset();analytics38.reset();seo37.reset();page36.reset();nav35.reset();theme34.reset();media33.reset();builder32.reset();cms31.reset();reset30();token="";epoch++;requestId++;offset=0;count=0;query="";filter="all";busy=false;$("orders").replaceChildren();$("packages").replaceChildren();$("audit").replaceChildren();$("quoted-total").textContent="—";$("unquoted").textContent="—";$("page").textContent="";$("result-info").textContent="";for(const s of ["total","pending","active","completed"])$(""+s).textContent="—";$("query").value="";$("filter").value="all";$("password").value="";$("email").value="";$("dashboard").hidden=true;$("logout").hidden=true;$("login").hidden=false;};
   async function api(path,body,access="") {
     const headers={"apikey":key,"Content-Type":"application/json"};
     if(access)headers.Authorization="Bearer "+access;
@@ -138,6 +138,7 @@
   const analytics38=window.FDXANALYTICS38.mount({rpc,session:()=>({token,base,key}),denied,onDenied:handle});
   const backup43=window.FDXBACKUP43.mount({rpc,session:()=>({token,base}),denied,onDenied:handle,onRestore:kind=>({cms:cms31,builder:builder32,theme:theme34,nav:nav35,page:page36})[kind]?.reset()});
   const customers44=window.FDXCUSTOMERS44.mount({rpc,session:()=>({token}),denied,onDenied:handle,statuses,payments});
+ const vouchers44=window.FDXVOUCHER44.mount({rpc,session:()=>({token}),denied,onDenied:handle});
   function denied(e){return e.status===401||e.status===403||e.code==="42501"||e.code==="PGRST301";}
   function handle(e){if(denied(e)){reset();msg("Sesi berakhir atau akses admin dicabut. Silakan masuk kembali.",true);}else msg("Permintaan gagal. Coba muat ulang atau periksa koneksi.",true);}
   function drawOrder(o){

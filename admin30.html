@@ -39,7 +39,7 @@
 <script defer src="backup43.js?v=43"></script>
 <link rel="stylesheet" href="customers44.css?v=44">
 <script defer src="customers44.js?v=44"></script>
-<script defer src="admin38.js?v=44"></script>
+<link rel="stylesheet" href="voucher44-admin.css?v=1"><script defer src="voucher44-admin.js?v=1"></script><script defer src="admin38.js?v=44voucher"></script>
 </head>
 <body>
 <header><a class="brand" href="index.html">FANDI<span>XD</span><small>DIGITAL CREATIVE</small></a><button class="secondary" id="logout" hidden>Keluar</button></header>
@@ -57,6 +57,7 @@
 <button type="button" data-tab="orders" aria-pressed="false">Pesanan jasa</button>
 <button type="button" data-tab="customers" aria-pressed="false">Pelanggan</button>
 <button type="button" data-tab="payments" aria-pressed="false">Pembayaran</button>
+<button type="button" data-tab="vouchers" aria-pressed="false">Voucher &amp; diskon</button>
 <button type="button" data-tab="packages" aria-pressed="false">Harga jasa</button>
 <button type="button" data-tab="games" aria-pressed="false">Game Store</button>
 <button type="button" data-tab="content" aria-pressed="false">Konten website</button>
@@ -86,6 +87,9 @@
 <p id="result-info" class="muted"></p><div id="orders"></div>
 <div class="pagination"><button class="secondary" id="prev">Sebelumnya</button><span id="page"></span><button class="secondary" id="next">Berikutnya</button></div>
 </section>
+<section data-screen="vouchers" hidden><div class="panel"><h2>Voucher &amp; Diskon</h2><p class="muted">Berlaku untuk paket jasa otomatis pelanggan yang login. Satu kali per akun per kode; kuota terpakai saat pesanan dibuat. Tidak berlaku untuk top up Omnisaku atau penawaran custom.</p>
+<form id="v44-form" class="v44-form"><label>Kode voucher<input id="v44-code" maxlength="32" required autocapitalize="characters" placeholder="HEMAT10"></label><label>Jenis diskon<select id="v44-kind"><option value="percent">Persen (%)</option><option value="fixed">Nominal rupiah</option></select></label><label>Nilai diskon<input id="v44-value" type="number" min="1" max="90" required step="1" placeholder="10"></label><label>Minimum pesanan (Rp)<input id="v44-min" type="number" min="0" max="1000000000" step="1" value="0" required></label><label>Kuota penggunaan<input id="v44-max" type="number" min="1" max="100000" step="1" value="50" required></label><label>Aktif hingga (tanggal WIB, inklusif)<input id="v44-date" type="date" required></label><button id="v44-create" type="submit">Buat voucher nonaktif</button></form>
+<p class="muted">Nominal dan ketentuan tidak dapat diubah setelah dibuat. Buat kode baru jika perlu. Aktifkan voucher hanya jika siap dibagikan.</p><button id="v44-reload" class="secondary" type="button">Muat ulang daftar</button><p id="v44-status" role="status" aria-live="polite"></p><div id="v44-list" class="v44-list"></div><button id="v44-more" class="secondary" type="button" hidden>Muat berikutnya</button></div></section>
 <section class="panel" id="package-section" data-screen="packages" hidden><h2>Pengaturan harga paket</h2><p class="muted">Simpan draft harga baru. Harga aktif di website dan server tidak berubah sampai sinkronisasi katalog berikutnya.</p><div id="packages"></div></section>
 <section class="panel" id="audit-section" data-screen="audit" hidden><h2>Riwayat aktivitas</h2><p class="muted">50 perubahan terakhir: status pengerjaan, draft harga, dan penawaran custom.</p><div id="audit"></div></section>
 <section data-screen="payments" hidden>
