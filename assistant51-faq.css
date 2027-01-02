@@ -1,0 +1,5 @@
+.a51-faq-actions{display:flex;flex-wrap:wrap;gap:10px;flex:0 0 auto;max-width:100%;align-items:center}
+.a51-faq-actions .cta-button{display:inline-block;text-align:center}
+@media(max-width:810px){.a51-faq-actions{flex-direction:column;align-items:stretch}}
+@media(max-width:600px){.a51-faq-actions{flex-direction:row}}
+@media(max-width:360px){.a51-faq-actions{flex-direction:column;width:100%}}
