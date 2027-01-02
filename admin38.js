@@ -41,7 +41,9 @@
     const card=el("article",null,"page-card");
     card.append(el("h3",name),fixedLink("Buka panel ↗",url));$("service-links").append(card);
   }
+  const health41=window.FDXHEALTH41.mount({base});
   function reset30(){
+    health41.reset();
     catalogRows=[];
     for(const id of ["quick-catalog","quick-worker","game-count","game-state","worker-state","worker-usage"])$(id).textContent="—";
     for(const id of ["monitor-time","game-sync","game-error","game-results","worker-time"])$(id).textContent="";
@@ -101,8 +103,10 @@
     $("worker-usage").textContent=w&&Number.isSafeInteger(w.requests_today)?w.requests_today+" / "+w.limit_today:"—";
     $("worker-time").textContent=w?.heartbeat?"Heartbeat terakhir: "+fmtDate(w.heartbeat):"Belum ada data heartbeat.";
     $("monitor-time").textContent="Data diambil "+fmtDate(data.as_of)+". Tekan Muat ulang untuk memperbarui.";
+    health41.render(data,catalogRows.length);
   }
   function monitorUnavailable(){
+    health41.unavailable();
     catalogRows=[];for(const id of ["quick-catalog","quick-worker","game-count","game-state","worker-state","worker-usage"])$(id).textContent="—";
     for(const id of ["payment-counts","sandbox-counts","game-rows"])$(id).replaceChildren();
     for(const id of ["game-sync","game-error","game-results","worker-time"])$(id).textContent="";
