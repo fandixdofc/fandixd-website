@@ -39,7 +39,7 @@
 <script defer src="backup43.js?v=43"></script>
 <link rel="stylesheet" href="customers44.css?v=44">
 <script defer src="customers44.js?v=44"></script>
-<link rel="stylesheet" href="voucher44-admin.css?v=1"><script defer src="voucher44-admin.js?v=1"></script><link rel="stylesheet" href="loyalty45-admin.css?v=1"><script defer src="loyalty45-admin.js?v=1"></script><link rel="stylesheet" href="referral46-admin.css?v=1"><script defer src="referral46-admin.js?v=1"></script><link rel="stylesheet" href="invoice47.css?v=1"><script defer src="invoice47.js?v=1"></script><link rel="stylesheet" href="review48.css?v=1"><script defer src="review48.js?v=1"></script><link rel="stylesheet" href="transaction49.css?v=1"><script defer src="transaction49.js?v=1"></script><link rel="stylesheet" href="chat50.css?v=1"><script defer src="chat50.js?v=1"></script><script defer src="admin38.js?v=50"></script>
+<link rel="stylesheet" href="voucher44-admin.css?v=1"><script defer src="voucher44-admin.js?v=1"></script><link rel="stylesheet" href="loyalty45-admin.css?v=1"><script defer src="loyalty45-admin.js?v=1"></script><link rel="stylesheet" href="referral46-admin.css?v=1"><script defer src="referral46-admin.js?v=1"></script><link rel="stylesheet" href="invoice47.css?v=1"><script defer src="invoice47.js?v=1"></script><link rel="stylesheet" href="review48.css?v=1"><script defer src="review48.js?v=1"></script><link rel="stylesheet" href="transaction49.css?v=1"><script defer src="transaction49.js?v=1"></script><link rel="stylesheet" href="chat50.css?v=1"><script defer src="chat50.js?v=1"></script><link rel="stylesheet" href="crm52.css?v=1"><script defer src="crm52.js?v=1"></script><script defer src="admin38.js?v=52"></script>
 </head>
 <body>
 <header><a class="brand" href="index.html">FANDI<span>XD</span><small>DIGITAL CREATIVE</small></a><button class="secondary" id="logout" hidden>Keluar</button></header>
@@ -56,6 +56,7 @@
 <button type="button" data-tab="overview" aria-pressed="true">Ringkasan</button>
 <button type="button" data-tab="orders" aria-pressed="false">Pesanan jasa</button>
 <button type="button" data-tab="customers" aria-pressed="false">Pelanggan</button>
+<button type="button" data-tab="crm52" aria-pressed="false">CRM Pelanggan</button>
 <button type="button" data-tab="payments" aria-pressed="false">Pembayaran</button>
 <button type="button" data-tab="loyalty" aria-pressed="false">Member &amp; poin</button>
 <button type="button" data-tab="referral" aria-pressed="false">Referral &amp; komisi</button>
@@ -203,6 +204,31 @@
 <p class="muted">Kunjungan berarti pageview, bukan pengunjung unik. Klik bukan bukti pembayaran. Data dapat tidak lengkap karena pemblokir skrip, pilihan privasi, koneksi, atau kunjungan bot. Statistik mulai dihitung setelah fitur dipublikasikan.</p>
 </div></section>
 
+<section data-screen="crm52" id="crm52-panel" hidden>
+<div class="panel crm52">
+ <div class="section-heading"><h2>CRM &amp; Customer Management</h2><button type="button" class="secondary" id="crm52-reload">Muat ulang</button></div>
+ <p class="muted note">Pelanggan terdaftar dan terverifikasi. Pesanan tamu tetap ada di menu Pelanggan. Segmentasi CRM: Baru (belum lunas), Aktif (1 pesanan lunas), Loyal (2+ pesanan lunas), VIP (ditetapkan admin). Pesanan dibatalkan atau refund tidak dihitung. Ini bukan level member.</p>
+ <div class="mini-grid crm52-stats"><div><span>Total akun</span><strong id="crm52-total">—</strong></div><div><span>Baru</span><strong id="crm52-new">—</strong></div><div><span>Aktif</span><strong id="crm52-active">—</strong></div><div><span>Loyal</span><strong id="crm52-loyal">—</strong></div><div><span>VIP</span><strong id="crm52-vip-count">—</strong></div><div><span>Follow-up jatuh tempo</span><strong id="crm52-followup-count">—</strong></div></div>
+ <form id="crm52-search-form" class="filters"><div><label for="crm52-query">Cari pelanggan</label><input id="crm52-query" maxlength="120" placeholder="Nama atau email"></div><div><label for="crm52-filter">Segmen</label><select id="crm52-filter"><option value="all">Semua</option><option value="new">Baru</option><option value="active">Aktif</option><option value="loyal">Loyal</option><option value="vip">VIP</option><option value="followup">Follow-up jatuh tempo</option></select></div><button type="submit">Cari</button></form>
+ <p id="crm52-status" role="status" aria-live="polite" class="muted note"></p><div id="crm52-list" class="crm52-list"></div>
+ <div class="pagination"><button type="button" class="secondary" id="crm52-prev" disabled>Sebelumnya</button><span id="crm52-page" class="muted"></span><button type="button" class="secondary" id="crm52-next" disabled>Berikutnya</button></div>
+ <section id="crm52-detail" class="crm52-detail" hidden aria-label="Detail pelanggan">
+  <div class="section-heading"><h2 id="crm52-name"></h2><button type="button" class="secondary" id="crm52-close">Tutup detail</button></div>
+  <p class="muted" id="crm52-info"></p>
+  <p id="crm52-summary"></p><form id="crm52-save-form" class="crm52-form">
+  <label class="crm52-check"><input type="checkbox" id="crm52-vip"> Tandai VIP (internal)</label>
+  <label for="crm52-followup">Tanggal follow-up (WIB, opsional)</label><input type="date" id="crm52-followup" min="2000-01-01" max="2100-12-31">
+  <label for="crm52-note">Tambahkan catatan internal (opsional)</label><textarea id="crm52-note" maxlength="1000" rows="3" placeholder="Catat kebutuhan, tindak lanjut, atau kesepakatan yang relevan."></textarea>
+  <p class="muted note">Catatan hanya untuk admin. Jangan simpan password, OTP, data kartu, atau informasi rahasia. Catatan tersimpan sebagai riwayat; follow-up tidak mengirim pesan otomatis.</p>
+  <button type="submit" id="crm52-save">Simpan CRM</button></form>
+  <p id="crm52-detail-status" role="status" aria-live="polite" class="muted note"></p>
+  <div class="crm52-histories">
+    <div><h3>Riwayat pesanan</h3><div id="crm52-orders"></div><div class="pagination"><button type="button" id="crm52-orders-prev" class="secondary">Lebih baru</button><button type="button" id="crm52-orders-next" class="secondary">Lebih lama</button></div></div>
+    <div><h3>Riwayat Live Chat</h3><p class="muted note">Baca saja; balas melalui menu Live Chat.</p><div id="crm52-chat"></div><div class="pagination"><button type="button" id="crm52-chat-prev" class="secondary">Lebih baru</button><button type="button" id="crm52-chat-next" class="secondary">Lebih lama</button></div></div>
+    <div><h3>Catatan admin</h3><div id="crm52-notes"></div><div class="pagination"><button type="button" id="crm52-notes-prev" class="secondary">Lebih baru</button><button type="button" id="crm52-notes-next" class="secondary">Lebih lama</button></div></div>
+  </div>
+ </section>
+</div></section>
 <section data-screen="customers" hidden>
 <h2 class="screen-title">Customer Management</h2>
 <div class="panel c44-panel">
@@ -287,6 +313,7 @@
   </div>
 </dialog>
 </body></html>
+
 
 
 
