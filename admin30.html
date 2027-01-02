@@ -39,7 +39,7 @@
 <script defer src="backup43.js?v=43"></script>
 <link rel="stylesheet" href="customers44.css?v=44">
 <script defer src="customers44.js?v=44"></script>
-<link rel="stylesheet" href="voucher44-admin.css?v=1"><script defer src="voucher44-admin.js?v=1"></script><link rel="stylesheet" href="loyalty45-admin.css?v=1"><script defer src="loyalty45-admin.js?v=1"></script><link rel="stylesheet" href="referral46-admin.css?v=1"><script defer src="referral46-admin.js?v=1"></script><link rel="stylesheet" href="invoice47.css?v=1"><script defer src="invoice47.js?v=1"></script><link rel="stylesheet" href="review48.css?v=1"><script defer src="review48.js?v=1"></script><link rel="stylesheet" href="transaction49.css?v=1"><script defer src="transaction49.js?v=1"></script><link rel="stylesheet" href="chat50.css?v=1"><script defer src="chat50.js?v=1"></script><link rel="stylesheet" href="crm52.css?v=1"><script defer src="crm52.js?v=1"></script><link rel="stylesheet" href="finance53.css?v=1"><script defer src="finance53.js?v=1"></script><link rel="stylesheet" href="report54.css?v=1"><script defer src="report54.js?v=1"></script><link rel="stylesheet" href="stock55.css?v=1"><script defer src="stock55.js?v=1"></script><link rel="stylesheet" href="staff56.css?v=1"><script defer src="staff56.js?v=1"></script><script defer src="admin38.js?v=56"></script>
+<link rel="stylesheet" href="voucher44-admin.css?v=1"><script defer src="voucher44-admin.js?v=1"></script><link rel="stylesheet" href="loyalty45-admin.css?v=1"><script defer src="loyalty45-admin.js?v=1"></script><link rel="stylesheet" href="referral46-admin.css?v=1"><script defer src="referral46-admin.js?v=1"></script><link rel="stylesheet" href="invoice47.css?v=1"><script defer src="invoice47.js?v=1"></script><link rel="stylesheet" href="review48.css?v=1"><script defer src="review48.js?v=1"></script><link rel="stylesheet" href="transaction49.css?v=1"><script defer src="transaction49.js?v=1"></script><link rel="stylesheet" href="chat50.css?v=1"><script defer src="chat50.js?v=1"></script><link rel="stylesheet" href="crm52.css?v=1"><script defer src="crm52.js?v=1"></script><link rel="stylesheet" href="finance53.css?v=1"><script defer src="finance53.js?v=1"></script><link rel="stylesheet" href="report54.css?v=1"><script defer src="report54.js?v=1"></script><link rel="stylesheet" href="stock55.css?v=1"><script defer src="stock55.js?v=1"></script><link rel="stylesheet" href="staff56.css?v=1"><script defer src="staff56.js?v=1"></script><link rel="stylesheet" href="monitor57.css?v=1"><script defer src="monitor57.js?v=1"></script><script defer src="admin38.js?v=57"></script>
 </head>
 <body>
 <header><a class="brand" href="index.html">FANDI<span>XD</span><small>DIGITAL CREATIVE</small></a><button class="secondary" id="logout" hidden>Keluar</button></header>
@@ -80,6 +80,7 @@
 <button type="button" data-tab="analytics" aria-pressed="false">Website Analytics</button>
 <button type="button" data-tab="backup" aria-pressed="false">Backup &amp; Restore</button>
 <button type="button" data-tab="notifications" aria-pressed="false">Notifikasi <span id="n42-nav-count" class="n42-badge" hidden>0</span><span id="na49-nav-count" class="n49-badge" hidden>0</span></button>
+<button type="button" data-tab="monitor57" aria-pressed="false">Monitoring layanan</button>
 <button type="button" data-tab="systems" aria-pressed="false">Sistem &amp; integrasi</button>
 <button type="button" data-tab="audit" aria-pressed="false">Aktivitas</button>
 </nav>
@@ -371,6 +372,20 @@
 <p id="n42-status" role="status" class="muted note"></p>
 <div id="n42-list" class="n42-list"></div>
 <p class="muted note">Endpoint katalog diperiksa setiap 60 detik saat Admin Center aktif dan terlihat. Untuk data sinkronisasi internal serta heartbeat terbaru, tekan Muat ulang. Tidak mengirim notifikasi push, WhatsApp, atau Telegram.</p>
+</div></section>
+<section data-screen="monitor57" hidden>
+<div class="panel m57">
+<div class="section-heading"><h2>Monitoring Server &amp; Layanan</h2><button class="secondary" type="button" id="m57-refresh">Muat ulang</button></div>
+<p class="muted">Pemeriksaan otomatis tiap 15 menit, tanpa transaksi. Hasil HTTP dapat menyusul sekitar 2 menit.</p>
+<p id="m57-status" role="status" class="m57-status"></p>
+<div id="m57-cards" class="m57-grid"></div>
+<h3>Peringatan terkini</h3><ul id="m57-alerts" class="m57-alerts"></ul>
+<div class="m57-heading"><h3>Ringkasan pemeriksaan</h3><label for="m57-period">Periode <select id="m57-period"><option value="24">24 jam</option><option value="168">7 hari</option></select></label></div>
+<div class="m57-scroll"><table><thead><tr><th>Layanan</th><th>Normal</th><th>Perhatian</th><th>Gangguan</th><th>Belum diketahui</th></tr></thead><tbody id="m57-summary"></tbody></table></div>
+<p class="muted">Jumlah sampel, bukan jaminan uptime. Celah jadwal tidak dihitung sebagai normal.</p>
+<h3>Riwayat peringatan (maks. 100 terbaru)</h3>
+<div class="m57-scroll"><table><thead><tr><th>Waktu (WIB)</th><th>Layanan</th><th>Status</th><th>HTTP</th></tr></thead><tbody id="m57-history"></tbody></table></div>
+<p class="muted">Data disimpan 30 hari. Heartbeat hanya mengukur worker nickname, bukan CPU/RAM server. Pemeriksaan HTTP hanya mengukur respons URL publik, bukan checkout, pembayaran, atau kinerja internal provider.</p>
 </div></section>
 <section data-screen="systems" hidden>
 <h2 class="screen-title">Sistem &amp; integrasi</h2>
