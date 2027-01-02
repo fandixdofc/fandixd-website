@@ -7,7 +7,7 @@
   function normalize(s){return {enabled:s?.enabled===true,muted:s?.muted===true,volume:Number.isFinite(s?.volume)?Math.max(0,Math.min(100,Math.round(s.volume))):defaults.volume};}
   function initial(){try{const raw=localStorage.getItem(KEY);if(raw!==null)return normalize(JSON.parse(raw));return {...defaults,enabled:JSON.parse(localStorage.getItem(LEGACY)||"null")?.effects?.sound===true};}catch{return {...defaults};}}
   let settings=initial(),context=null,master=null,resuming=null,started=false,startupPending=false,version=0,lastHover=0;
-  const listeners=new Set(),sources=new Set(),last=new Map();
+  const listeners=new Set(),sources=new Set(),last=new Map();let ambientWanted=false,ambientSource=null,ambientFilter=null,ambientGain=null;
   const fine=matchMedia("(hover: hover) and (pointer: fine)");
   const home=location.pathname==="/"||location.pathname.endsWith("/index.html");
   const transaction=/^(akun|order|order-otomatis|status|pembayaran|game-status)\.html$/i.test(location.pathname.split("/").pop()||"");
@@ -26,8 +26,14 @@
   const available=()=>!!(window.AudioContext||window.webkitAudioContext);
   const audible=()=>settings.enabled&&!settings.muted&&settings.volume>0&&!document.hidden;
   function setGain(){if(!master||!context)return;try{master.gain.cancelScheduledValues(context.currentTime);master.gain.setValueAtTime(audible()?settings.volume/100*.65:0,context.currentTime);}catch{}}
-  function stop(){version++;for(const source of sources){try{source.stop();}catch{}}sources.clear();last.clear();}
-  function publish(save){if(save)try{localStorage.setItem(KEY,JSON.stringify(settings));}catch{}if(!audible())stop();setGain();document.documentElement.dataset.fdxPremiumSound=String(settings.enabled&&!settings.muted&&settings.volume>0);for(const cb of listeners)try{cb({...settings});}catch{}}
+  function stopAmbient(){if(ambientSource){try{ambientSource.stop();ambientSource.disconnect();ambientFilter?.disconnect();ambientGain?.disconnect();}catch{}ambientSource=ambientFilter=ambientGain=null;}}
+  function syncAmbient(){if(!ambientWanted||!audible()||transaction||context?.state!=="running"){stopAmbient();return;}if(ambientSource)return;
+    try{const n=Math.ceil(context.sampleRate*3),buffer=context.createBuffer(1,n,context.sampleRate),samples=buffer.getChannelData(0);let smooth=0;for(let i=0;i<n;i++){smooth=(smooth+(Math.random()*2-1)*.025)/1.025;samples[i]=smooth*3;}const seam=Math.min(1024,n>>2);for(let i=0;i<seam;i++)samples[n-seam+i]=samples[n-seam+i]*(1-i/seam)+samples[0]*(i/seam);
+      ambientSource=context.createBufferSource();ambientSource.buffer=buffer;ambientSource.loop=true;ambientFilter=context.createBiquadFilter();ambientFilter.type="lowpass";ambientFilter.frequency.value=350;ambientGain=context.createGain();ambientGain.gain.setValueAtTime(0,context.currentTime);ambientGain.gain.linearRampToValueAtTime(.12,context.currentTime+.6);ambientSource.connect(ambientFilter);ambientFilter.connect(ambientGain);ambientGain.connect(master);ambientSource.start();
+    }catch{stopAmbient();}}
+  function ambient(value,trusted=false){ambientWanted=value===true;if(!ambientWanted){stopAmbient();return;}if(trusted&&audible()){const result=unlock();Promise.resolve(result).then(ok=>{if(ok)syncAmbient();});}else syncAmbient();}
+  function stop(){stopAmbient();version++;for(const source of sources){try{source.stop();}catch{}}sources.clear();last.clear();}
+  function publish(save){if(save)try{localStorage.setItem(KEY,JSON.stringify(settings));}catch{}if(!audible())stop();setGain();syncAmbient();document.documentElement.dataset.fdxPremiumSound=String(settings.enabled&&!settings.muted&&settings.volume>0);for(const cb of listeners)try{cb({...settings});}catch{}}
   function update(patch){settings=normalize({...settings,...patch});publish(true);}
   // Resume only from a trusted browser gesture (touch, keyboard or click).
   function unlock(){
@@ -67,7 +73,7 @@
     if(resuming){startupPending=true;const own=version;resuming.then(ok=>{startupPending=false;if(ok&&own===version&&schedule("startup"))mark();});return true;}
     return false;
   }
-  function gesture(e){if(!e.isTrusted||!audible())return false;unlock();return startup();}
+  function gesture(e){if(!e.isTrusted||!audible())return false;const result=unlock();Promise.resolve(result).then(ok=>{if(ok)syncAmbient();});return startup();}
   const target=e=>e.target instanceof Element?e.target:null;
   document.addEventListener("click",e=>{
     if(!e.isTrusted)return;const el=target(e);if(!el)return;
@@ -99,15 +105,16 @@
     const val=make("output","fdx-sound-value"),label=make("label","fdx-sound-volume");label.append(make("span",null,"Volume"),volume,val);
     const hint=make("p","fdx-sound-hint","Suara opsional. Startup pada sentuhan/klik pertama; hover hanya desktop. Tes suara bukan konfirmasi transaksi.");
     function sync(s){enable.setAttribute("aria-pressed",String(s.enabled));mute.setAttribute("aria-pressed",String(s.muted));mute.textContent=s.muted?"Unmute":"Mute";volume.value=String(s.volume);val.textContent=s.volume+"%";preview.disabled=!s.enabled||s.muted||s.volume===0||!available();enable.disabled=!available();mute.disabled=!available();volume.disabled=!available();if(!available())hint.textContent="Browser ini tidak mendukung Web Audio.";}
-    enable.addEventListener("click",e=>{update({enabled:!settings.enabled});if(e.isTrusted&&settings.enabled){unlock();if(!startup())play("activation");}});
-    mute.addEventListener("click",e=>{update({muted:!settings.muted});if(e.isTrusted&&!settings.muted&&settings.enabled){unlock();if(!startup())play("click");}});
+    enable.addEventListener("click",e=>{update({enabled:!settings.enabled});if(e.isTrusted&&settings.enabled){Promise.resolve(unlock()).then(ok=>{if(ok)syncAmbient();});if(!startup())play("activation");}});
+    mute.addEventListener("click",e=>{update({muted:!settings.muted});if(e.isTrusted&&!settings.muted&&settings.enabled){Promise.resolve(unlock()).then(ok=>{if(ok)syncAmbient();});if(!startup())play("click");}});
     volume.addEventListener("input",()=>update({volume:Number(volume.value)}));
     volume.addEventListener("change",e=>{if(e.isTrusted&&audible()){unlock();if(!startup())play("click");}});
     preview.addEventListener("click",e=>{if(e.isTrusted){unlock();play("activation");}});
     buttons.append(enable,mute,preview);section.append(buttons,label,hint);container.append(section);listeners.add(sync);sync(settings);
   }
-  window.FDXSfx=Object.freeze({play,mount,get:()=>({...settings}),reset:()=>{settings={...defaults};publish(true);},types:Object.freeze(Object.keys(presets))});
+  window.FDXSfx=Object.freeze({play,mount,ambient,get:()=>({...settings}),reset:()=>{settings={...defaults};publish(true);},types:Object.freeze(Object.keys(presets))});
   publish(false);
   // Standalone assistant doesn't load the visual controller. Give it the same controls.
-  if(document.querySelector(".a51")){const spot=document.querySelector(".a51-side");if(spot)mount(spot);}
+  if(document.querySelector(".a51")&&!document.querySelector('script[src*="visual615.js"]')){const spot=document.querySelector(".a51-side");if(spot)mount(spot);}
 })();
+

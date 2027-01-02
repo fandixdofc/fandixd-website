@@ -22,3 +22,10 @@
 #fdx-loading61 .fdx-premium-intro-skip:focus-visible{outline:2px solid #66e9ff;outline-offset:2px}
 @keyframes fdx-premium-intro{from{opacity:.12;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){#fdx-loading61.fdx-premium-intro .fdx-loading61-card{animation:none}}
+
+
+/* Visual Experience 2.0 — upgrade artwork only; original hard deadline and skip retained. */
+#fdx-loading61.fdx-v2-loading .fdx-loading61-card{border-radius:22px;box-shadow:0 0 24px #1cc8ee36;position:relative;overflow:hidden;padding:24px}
+#fdx-loading61.fdx-v2-loading .fdx-loading61-card:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 20%,#32cfff19 47%,transparent 68%);transform:translateX(-100%);animation:fdx-v2-loading-sweep .75s ease-out 1}
+@keyframes fdx-v2-loading-sweep{to{transform:translateX(100%)}}
+@media(prefers-reduced-motion:reduce){#fdx-loading61.fdx-v2-loading .fdx-loading61-card:before{display:none}}
