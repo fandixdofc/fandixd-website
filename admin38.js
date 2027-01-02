@@ -27,6 +27,7 @@
     if(!canTab(name))return;
     tabs.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.tab===name)));
     screens.forEach(s=>{s.hidden=s.dataset.screen!==name;});
+    if(name==="overview")void business60Refresh();
   }
   tabs.forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));
   function stopRoleWatch(){if(roleTimer!==null)clearInterval(roleTimer);roleTimer=null;roleChecking=false;}
@@ -132,7 +133,7 @@
   }
 
   const setBusy = value => {busy=value;$("reload").disabled=value;$("prev").disabled=value||offset===0;$("next").disabled=value||offset+pageSize>=count;for(const b of document.querySelectorAll("#orders button,#orders input,#orders select,#packages button,#packages input,#export,#filters button,#filters input,#filters select"))b.disabled=value;};
-  const reset = (purge=true) => {if(purge)vault.clear();clearTimeout(refreshTimer);refreshTimer=null;activeId="";until=0;renewing=false;stopRoleWatch();monitor57.reset();resetSecurity59();backup58?.reset();staff56.reset();roleUi("none");clearOnboard();stock55.reset();report54.reset();finance53.reset();crm52.reset();chat50.reset();transaction49.reset();review48.reset();invoice47.reset();referral46.reset();loyalty45.reset();vouchers44.reset();customers44.reset();backup43.reset();analytics38.reset();seo37.reset();page36.reset();nav35.reset();theme34.reset();media33.reset();builder32.reset();cms31.reset();reset30();token="";epoch++;requestId++;offset=0;count=0;query="";filter="all";busy=false;$("orders").replaceChildren();$("packages").replaceChildren();$("audit").replaceChildren();$("quoted-total").textContent="—";$("unquoted").textContent="—";$("page").textContent="";$("result-info").textContent="";for(const s of ["total","pending","active","completed"])$(""+s).textContent="—";$("query").value="";$("filter").value="all";$("password").value="";$("email").value="";$("dashboard").hidden=true;$("logout").hidden=true;$("login").hidden=false;};
+  const reset = (purge=true) => {if(purge)vault.clear();clearTimeout(refreshTimer);refreshTimer=null;activeId="";until=0;renewing=false;stopRoleWatch();monitor57.reset();resetBusiness60();resetSecurity59();backup58?.reset();staff56.reset();roleUi("none");clearOnboard();stock55.reset();report54.reset();finance53.reset();crm52.reset();chat50.reset();transaction49.reset();review48.reset();invoice47.reset();referral46.reset();loyalty45.reset();vouchers44.reset();customers44.reset();backup43.reset();analytics38.reset();seo37.reset();page36.reset();nav35.reset();theme34.reset();media33.reset();builder32.reset();cms31.reset();reset30();token="";epoch++;requestId++;offset=0;count=0;query="";filter="all";busy=false;$("orders").replaceChildren();$("packages").replaceChildren();$("audit").replaceChildren();$("quoted-total").textContent="—";$("unquoted").textContent="—";$("page").textContent="";$("result-info").textContent="";for(const s of ["total","pending","active","completed"])$(""+s).textContent="—";$("query").value="";$("filter").value="all";$("password").value="";$("email").value="";$("dashboard").hidden=true;$("logout").hidden=true;$("login").hidden=false;};
   async function api(path,body,access="") {
     if(access&&access===token&&until<=Date.now()+30000&&!path.startsWith("/auth/v1/")){const own=epoch,s=await vault.ensure();if(own!==epoch||!s||s.id!==activeId){const e=Error("session_changed");e.status=401;throw e;}token=s.access;until=s.until;access=s.access;arm();}
     const headers={"apikey":key,"Content-Type":"application/json"};
@@ -328,6 +329,33 @@
     }catch(e){if(own===epoch){if(denied(e))handle(e);else report.textContent="Pemeriksaan belum berhasil. Coba kembali.";}
     }finally{if(own===epoch)check.disabled=others.disabled=false;}
   }
+  let bms60Request=0;
+  const bms60Keys=["orders","customers","income","expense","net","paid","pending","working","unpaid","low","support","reviews","attention","newcustomers","completed","stock","staff","backup","monitor"];
+  const bms60Number=n=>Number.isSafeInteger(n)&&n>=0?new Intl.NumberFormat("id-ID").format(n):"—";
+  const bms60Money=n=>Number.isSafeInteger(n)?new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(n):"—";
+  const bms60Time=t=>typeof t==="string"&&Number.isFinite(Date.parse(t))?new Date(t).toLocaleString("id-ID",{timeZone:"Asia/Jakarta"})+" WIB":"Belum tersedia";
+  function bms60Put(k,v){const e=$("bms60-"+k);if(e)e.textContent=v;}
+  function bms60Clear(){for(const k of bms60Keys)bms60Put(k,"—");const body=$("bms60-daily");if(body){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=4;td.textContent="Belum dimuat";tr.append(td);body.replaceChildren(tr);}}
+  function resetBusiness60(){bms60Request++;bms60Clear();bms60Put("status","Belum dimuat.");const p=$("bms60-period"),b=$("bms60-refresh");if(p){p.value="30";p.disabled=false;}if(b)b.disabled=false;}
+  async function business60Refresh(){
+    const panel=$("bms60-panel"),period=$("bms60-period"),btn=$("bms60-refresh");if(!panel||!period||!btn||!token||adminRole!=="super")return;
+    const days=Number(period.value);if(![7,30,90].includes(days))return;
+    const own=epoch,request=++bms60Request,live=()=>own===epoch&&request===bms60Request&&adminRole==="super"&&!!token;
+    btn.disabled=true;period.disabled=true;bms60Clear();bms60Put("status","Memuat ringkasan bisnis…");
+    try{
+      const d=await rpc("fandixd_bms60_summary",{p_days:days});if(!live())return;
+      if(!d||d.days!==days||!d.orders||!d.customers||!d.finance||!d.stock||!d.monitor||!Array.isArray(d.daily)||d.daily.length!==7)throw Error("invalid_summary");
+      const n=bms60Number,m=bms60Money;
+      const vals={orders:n(d.orders.new),customers:n(d.customers.total),income:m(d.finance.income),expense:m(d.finance.expense),net:Number.isSafeInteger(d.finance.income)&&Number.isSafeInteger(d.finance.expense)?m(d.finance.income-d.finance.expense):"—",paid:n(d.orders.paid_recorded),pending:n(d.orders.pending),working:n(d.orders.working),unpaid:n(d.orders.unpaid),low:Number.isSafeInteger(d.stock.low)&&Number.isSafeInteger(d.stock.empty)?n(d.stock.low+d.stock.empty):"—",support:n(d.support),reviews:n(d.reviews),attention:d.monitor.services>0?n(d.monitor.attention):"Belum ada data",newcustomers:n(d.customers.new),completed:n(d.orders.completed_now),stock:n(d.stock.active),staff:n(d.staff),backup:bms60Time(d.backup),monitor:bms60Time(d.monitor.latest)};
+      for(const [k,v] of Object.entries(vals))bms60Put(k,v);
+      const rows=d.daily.map(r=>{const tr=document.createElement("tr");for(const v of [r.date,n(r.orders),m(r.income),m(r.expense)]){const td=document.createElement("td");td.textContent=typeof v==="string"?v:"—";tr.append(td);}return tr;});$("bms60-daily").replaceChildren(...rows);
+      bms60Put("status","Periode "+d.from+" hingga "+d.through+" · diperbarui "+bms60Time(d.as_of));
+    }catch(e){if(live()){if(denied(e))handle(e);else bms60Put("status","Ringkasan belum tersedia. Coba muat ulang.");}}
+    finally{if(live()){btn.disabled=false;period.disabled=false;}}
+  }
+  $("bms60-refresh")?.addEventListener("click",business60Refresh);
+  $("bms60-period")?.addEventListener("change",business60Refresh);
+  document.querySelectorAll("[data-bms60-go]").forEach(b=>b.addEventListener("click",()=>{const tab=b.dataset.bms60Go;if(canTab(tab))tabs.find(x=>x.dataset.tab===tab)?.click();}));
   $("s59-check")?.addEventListener("click",()=>security59(false));
   $("s59-others")?.addEventListener("click",()=>security59(true));
   $("logout").addEventListener("click",()=>{const access=token;reset();msg("Kamu telah keluar.");if(access)api("/auth/v1/logout?scope=local",{},access).catch(()=>msg("Sesi perangkat dihapus; logout server belum terkonfirmasi.",true));});
