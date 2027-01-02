@@ -9,7 +9,7 @@ html.fdx-fx[data-fdx-fx-theme=gold]{--fx-accent:#ffd782;--fx-secondary:#f3a93d}
 #fdx-fx-particles,#particles.fdx-fx-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none!important;opacity:.47;display:block}
 html.fdx-fx[data-fdx-fx-mode=lite] :is(#fdx-fx-particles,#particles.fdx-fx-canvas){display:none}
 html.fdx-fx[data-fdx-fx-mode=standard] :is(#fdx-fx-particles,#particles.fdx-fx-canvas){opacity:.28}
-html.fdx-fx body{background-image:radial-gradient(ellipse at 14% 10%,color-mix(in srgb,var(--fx-accent) 8%,transparent),transparent 48%),radial-gradient(ellipse at 86% 2%,color-mix(in srgb,var(--fx-secondary) 11%,transparent),transparent 52%)}
+/* Keep each page's original body background intact. Decorative gradients live on the existing .fdx-premium-wallpaper layer, not the body. */
 /* Navigation stays in its existing layout and stacking context. */
 html.fdx-fx body>header{border-bottom-color:var(--fx-edge);box-shadow:0 1px 12px var(--fx-glow),0 5px 20px #0003}
 html.fdx-fx:not([data-fdx-fx-mode=lite]) body>header{background:color-mix(in srgb,var(--fdx34-bg,#080e19) 91%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
