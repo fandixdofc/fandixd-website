@@ -1,0 +1,34 @@
+begin;
+select set_config('test55.admin',(select user_id::text from public.fandixd_admins join auth.users on id=user_id where email_confirmed_at is not null and not is_anonymous and deleted_at is null limit 1),true);
+select set_config('test55.member',(select id::text from auth.users where email_confirmed_at is not null and not is_anonymous and deleted_at is null and not exists(select 1 from public.fandixd_admins where user_id=id) limit 1),true);
+set local role authenticated;
+do $$
+declare a text:=current_setting('test55.admin'); m text:=current_setting('test55.member'); d jsonb; r jsonb; i uuid; n uuid:=gen_random_uuid(); sku text:='TEST-'||upper(substr(replace(gen_random_uuid()::text,'-',''),1,20));
+begin
+ if nullif(a,'') is null or nullif(m,'') is null then raise exception 'missing_test_roles';end if;
+ perform set_config('request.jwt.claims',jsonb_build_object('sub',m,'role','authenticated','is_anonymous',false)::text,true);
+ begin perform public.fandixd_stock55_list('','all',0); raise exception 'member_list_allowed'; exception when insufficient_privilege then null;end;
+ begin perform public.fandixd_stock55_history(n,0); raise exception 'member_history_allowed'; exception when insufficient_privilege then null;end;
+ begin perform public.fandixd_stock55_apply(n,'create',null,0,sku,'Test','license',3,true,0,'TEST rollback'); raise exception 'member_write_allowed'; exception when insufficient_privilege then null;end;
+ perform set_config('request.jwt.claims',jsonb_build_object('sub',a,'role','authenticated','is_anonymous',false)::text,true);
+ d:=public.fandixd_stock55_apply(n,'create',null,0,sku,'Test','license',3,true,0,'TEST rollback');i:=(d->>'id')::uuid;
+ r:=public.fandixd_stock55_apply(n,'create',null,0,sku,'Test','license',3,true,0,'TEST rollback');if r->>'duplicate'<>'true' or (r->>'id')::uuid<>i then raise exception 'retry_create_failed';end if;
+ r:=public.fandixd_stock55_apply(gen_random_uuid(),'create',null,0,sku,'Test','license',3,true,0,'TEST rollback');if r->>'error'<>'sku_exists' then raise exception 'duplicate_sku_allowed';end if;
+ d:=public.fandixd_stock55_list(sku,'empty',0);if (d->>'count')::int<>1 then raise exception 'empty_filter';end if;
+ n:=gen_random_uuid();perform public.fandixd_stock55_apply(n,'adjust',i,1,null,null,null,null,null,10,'TEST inbound');
+ r:=public.fandixd_stock55_apply(n,'adjust',i,1,null,null,null,null,null,10,'TEST inbound');if r->>'duplicate'<>'true' then raise exception 'retry_adjust_failed';end if;
+ begin perform public.fandixd_stock55_apply(n,'adjust',i,1,null,null,null,null,null,9,'TEST inbound');raise exception 'nonce_conflict_allowed';exception when invalid_parameter_value then null;end;
+ r:=public.fandixd_stock55_apply(gen_random_uuid(),'adjust',i,1,null,null,null,null,null,-1,'stale');if r->>'error'<>'revision_conflict' then raise exception 'stale_revision_allowed';end if;
+ begin perform public.fandixd_stock55_apply(gen_random_uuid(),'adjust',i,2,null,null,null,null,null,-11,'negative');raise exception 'negative_stock_allowed';exception when invalid_parameter_value then null;end;
+ d:=public.fandixd_stock55_list(sku,'available',0);if (d->'rows'->0->>'quantity')::int<>10 then raise exception 'quantity_failure';end if;
+ perform public.fandixd_stock55_apply(gen_random_uuid(),'adjust',i,2,null,null,null,null,null,-8,'TEST outbound');
+ d:=public.fandixd_stock55_list(sku,'low',0);if (d->'rows'->0->>'quantity')::int<>2 then raise exception 'low_failure';end if;
+ perform public.fandixd_stock55_apply(gen_random_uuid(),'settings',i,3,null,'Test','license',3,false,0,'TEST archive');
+ d:=public.fandixd_stock55_list(sku,'archived',0);if (d->>'count')::int<>1 then raise exception 'archive_failure';end if;
+ begin perform public.fandixd_stock55_apply(gen_random_uuid(),'adjust',i,4,null,null,null,null,null,1,'archived');raise exception 'archived_adjust_allowed';exception when invalid_parameter_value then null;end;
+ perform public.fandixd_stock55_apply(gen_random_uuid(),'settings',i,4,null,'Test','license',3,true,0,'TEST restore');
+ d:=public.fandixd_stock55_history(i,0);if (d->>'count')::int<>5 or (d->'rows'->0->'after_data'->>'quantity')::int<>2 then raise exception 'history_failure';end if;
+end$$;
+reset role;
+rollback;
+select 'PASS: role gate, unique SKU, idempotency, revision conflict, negative stock rejection, status, archive/restore, history; rolled back' result;

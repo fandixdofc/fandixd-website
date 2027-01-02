@@ -39,7 +39,7 @@
 <script defer src="backup43.js?v=43"></script>
 <link rel="stylesheet" href="customers44.css?v=44">
 <script defer src="customers44.js?v=44"></script>
-<link rel="stylesheet" href="voucher44-admin.css?v=1"><script defer src="voucher44-admin.js?v=1"></script><link rel="stylesheet" href="loyalty45-admin.css?v=1"><script defer src="loyalty45-admin.js?v=1"></script><link rel="stylesheet" href="referral46-admin.css?v=1"><script defer src="referral46-admin.js?v=1"></script><link rel="stylesheet" href="invoice47.css?v=1"><script defer src="invoice47.js?v=1"></script><link rel="stylesheet" href="review48.css?v=1"><script defer src="review48.js?v=1"></script><link rel="stylesheet" href="transaction49.css?v=1"><script defer src="transaction49.js?v=1"></script><link rel="stylesheet" href="chat50.css?v=1"><script defer src="chat50.js?v=1"></script><link rel="stylesheet" href="crm52.css?v=1"><script defer src="crm52.js?v=1"></script><link rel="stylesheet" href="finance53.css?v=1"><script defer src="finance53.js?v=1"></script><link rel="stylesheet" href="report54.css?v=1"><script defer src="report54.js?v=1"></script><script defer src="admin38.js?v=54"></script>
+<link rel="stylesheet" href="voucher44-admin.css?v=1"><script defer src="voucher44-admin.js?v=1"></script><link rel="stylesheet" href="loyalty45-admin.css?v=1"><script defer src="loyalty45-admin.js?v=1"></script><link rel="stylesheet" href="referral46-admin.css?v=1"><script defer src="referral46-admin.js?v=1"></script><link rel="stylesheet" href="invoice47.css?v=1"><script defer src="invoice47.js?v=1"></script><link rel="stylesheet" href="review48.css?v=1"><script defer src="review48.js?v=1"></script><link rel="stylesheet" href="transaction49.css?v=1"><script defer src="transaction49.js?v=1"></script><link rel="stylesheet" href="chat50.css?v=1"><script defer src="chat50.js?v=1"></script><link rel="stylesheet" href="crm52.css?v=1"><script defer src="crm52.js?v=1"></script><link rel="stylesheet" href="finance53.css?v=1"><script defer src="finance53.js?v=1"></script><link rel="stylesheet" href="report54.css?v=1"><script defer src="report54.js?v=1"></script><link rel="stylesheet" href="stock55.css?v=1"><script defer src="stock55.js?v=1"></script><script defer src="admin38.js?v=55"></script>
 </head>
 <body>
 <header><a class="brand" href="index.html">FANDI<span>XD</span><small>DIGITAL CREATIVE</small></a><button class="secondary" id="logout" hidden>Keluar</button></header>
@@ -60,6 +60,7 @@
 <button type="button" data-tab="payments" aria-pressed="false">Pembayaran</button>
 <button type="button" data-tab="finance53" aria-pressed="false">Keuangan</button>
 <button type="button" data-tab="report54" aria-pressed="false">Laporan keuangan</button>
+<button type="button" data-tab="stock55" aria-pressed="false">Stok digital</button>
 <button type="button" data-tab="loyalty" aria-pressed="false">Member &amp; poin</button>
 <button type="button" data-tab="referral" aria-pressed="false">Referral &amp; komisi</button>
 <button type="button" data-tab="reviews" aria-pressed="false">Ulasan pelanggan</button>
@@ -206,6 +207,35 @@
 <p class="muted">Kunjungan berarti pageview, bukan pengunjung unik. Klik bukan bukti pembayaran. Data dapat tidak lengkap karena pemblokir skrip, pilihan privasi, koneksi, atau kunjungan bot. Statistik mulai dihitung setelah fitur dipublikasikan.</p>
 </div></section>
 
+<section data-screen="stock55" hidden><div class="panel s55">
+<div class="section-heading"><h2>Stok Produk Digital</h2><button type="button" id="s55-reload" class="secondary">Muat ulang</button></div>
+<p class="muted">Inventaris milik FANDIXD. Stok ditambah atau dikurangi secara manual setelah barang diterima atau diserahkan. Tidak mengubah katalog publik, pesanan, pembayaran, dan stok Omnisaku.</p>
+<div class="mini-grid s55-stats"><div><span>Total produk</span><strong id="s55-total">—</strong></div><div><span>Tersedia</span><strong id="s55-available">—</strong></div><div><span>Menipis</span><strong id="s55-low">—</strong></div><div><span>Habis</span><strong id="s55-empty">—</strong></div><div><span>Diarsipkan</span><strong id="s55-archived">—</strong></div></div>
+<p id="s55-alert" class="s55-alert" role="status" hidden></p>
+<details class="s55-box" id="s55-create-box"><summary>Tambah produk baru</summary>
+<form id="s55-create" class="s55-grid">
+<div><label for="s55-sku">SKU unik</label><input id="s55-sku" required minlength="2" maxlength="40" placeholder="LISENSI-01" autocomplete="off"></div>
+<div><label for="s55-name">Nama produk</label><input id="s55-name" required maxlength="120"></div>
+<div><label for="s55-category">Kategori</label><select id="s55-category"></select></div>
+<div><label for="s55-threshold">Batas stok menipis (unit)</label><input id="s55-threshold" type="number" min="0" max="1000000" step="1" value="5" required></div>
+<button type="submit" id="s55-add">Tambah produk</button></form>
+<p class="muted note">Produk dimulai dengan stok 0; catat stok masuk setelah ditambahkan. Jangan menyimpan akun, password, OTP, kunci lisensi, atau data pelanggan di sini.</p>
+</details>
+<div id="s55-retry-box" class="s55-box" hidden><p>Permintaan terakhir belum terkonfirmasi. Ulangi permintaan yang sama atau periksa riwayat sebelum melepaskannya.</p><div class="pagination"><button type="button" id="s55-retry">Ulangi penyimpanan</button><button type="button" id="s55-discard" class="secondary">Lepas percobaan</button></div></div>
+<p id="s55-write-status" role="status" aria-live="polite"></p>
+<form class="s55-grid s55-filters" id="s55-filter-form"><div><label for="s55-query">Cari produk/SKU</label><input id="s55-query" maxlength="120" placeholder="Cari…"></div><div><label for="s55-filter">Status</label><select id="s55-filter"><option value="all">Semua</option><option value="available">Tersedia</option><option value="low">Menipis</option><option value="empty">Habis</option><option value="archived">Diarsipkan</option></select></div><button type="submit" id="s55-search">Cari</button></form>
+<p id="s55-status" role="status" aria-live="polite" class="muted"></p><div id="s55-list" class="s55-list"></div>
+<div class="pagination"><button type="button" id="s55-prev" class="secondary" disabled>Sebelumnya</button><span id="s55-page" class="muted"></span><button type="button" id="s55-next" class="secondary" disabled>Berikutnya</button></div>
+<section class="s55-box" id="s55-detail" hidden><div class="section-heading"><h3 id="s55-title"></h3><button type="button" id="s55-close" class="secondary">Tutup</button></div><p id="s55-info"></p>
+<div class="s55-edit"><form id="s55-settings" class="s55-grid"><h3 class="s55-wide">Pengaturan produk</h3>
+<div><label for="s55-edit-name">Nama produk</label><input id="s55-edit-name" required maxlength="120"></div>
+<div><label for="s55-edit-category">Kategori</label><select id="s55-edit-category"></select></div>
+<div><label for="s55-edit-threshold">Batas stok menipis</label><input id="s55-edit-threshold" required type="number" min="0" max="1000000" step="1"></div>
+<div><label for="s55-edit-active">Status</label><select id="s55-edit-active"><option value="true">Aktif</option><option value="false">Diarsipkan</option></select></div>
+<div class="s55-wide"><label for="s55-edit-reason">Alasan perubahan</label><input id="s55-edit-reason" required maxlength="200"></div><button type="submit" id="s55-save">Simpan pengaturan</button></form>
+<form id="s55-adjust" class="s55-grid"><h3 class="s55-wide">Catat pergerakan stok</h3><div><label for="s55-move">Jenis</label><select id="s55-move"><option value="in">Stok masuk</option><option value="out">Stok keluar</option></select></div><div><label for="s55-qty">Jumlah unit</label><input id="s55-qty" required type="number" inputmode="numeric" min="1" max="1000000" step="1"></div><div class="s55-wide"><label for="s55-reason">Alasan / referensi internal</label><input id="s55-reason" required maxlength="200" placeholder="Contoh: penyerahan produk"></div><button type="submit" id="s55-move-save">Catat stok</button></form></div>
+<h3>Riwayat perubahan</h3><p id="s55-history-status" role="status" class="muted"></p><div id="s55-history" class="s55-history"></div><div class="pagination"><button type="button" id="s55-history-prev" class="secondary" disabled>Sebelumnya</button><button type="button" id="s55-history-next" class="secondary" disabled>Berikutnya</button></div></section>
+</div></section>
 <section data-screen="report54" hidden><div class="panel r54">
 <div class="section-heading"><h2>Laporan Keuangan</h2><button type="button" id="r54-export" class="secondary" disabled>Unduh CSV</button></div>
 <p class="muted">Berdasarkan buku kas Keuangan (Upgrade 53). Hanya transaksi aktif ikut dihitung. Tidak mengambil nominal pesanan, saldo bank, atau pembayaran eksternal secara otomatis.</p>
