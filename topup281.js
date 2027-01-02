@@ -9,10 +9,10 @@ const meta=[
  {name:"PUBG Mobile",unit:"UC",theme:"pubg"},
  {name:"Honor of Kings",unit:"Token",theme:"hok"},
  {name:"Genshin Impact",unit:"Genesis Crystal",theme:"gi"},
- {"name":"Roblox","unit":"Robux","theme":"rb","mono":"RBX","optional":true},
+ {"name":"Roblox","unit":"Robux","theme":"rb","mono":"RBX","query":"Roblox Via Username","optional":true},
  {"name":"Call of Duty Mobile","unit":"CP","theme":"cod","mono":"COD","optional":true},
  {"name":"Valorant","unit":"VP","theme":"val","mono":"VP","optional":true},
- {"name":"Honkai: Star Rail","unit":"Oneiric Shard","theme":"hsr","mono":"HSR","query":"Honkai","optional":true},
+ {"name":"Honkai: Star Rail","unit":"Oneiric Shard","theme":"hsr","mono":"HSR","query":"Honkai Star Rail","optional":true},
  {"name":"eFootball","unit":"Coins","theme":"ef","mono":"EF","optional":true}
 ];
 let games=meta.map(g=>({...g,groups:[]})),game,selected,fresh=false;

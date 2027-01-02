@@ -67,3 +67,7 @@ nav{padding-top:17px;padding-bottom:17px}
 
 /* Expanded catalog: original typographic category cards. */
 .game-extra::before{content:attr(data-monogram);inset:2px 8px auto auto;width:auto;aspect-ratio:auto;background:none;color:#ffffff32;font-size:clamp(42px,6vw,76px);line-height:1;font-weight:950;letter-spacing:-.07em}.game-extra::after{background:linear-gradient(0deg,#080f1eee,transparent 85%)}.rb{--accent:#45576d}.cod{--accent:#685330}.val{--accent:#762f47}.hsr{--accent:#3c3883}.ef{--accent:#1d5980}
+
+/* Original artwork for expanded top-up categories (3x2 square atlas). */
+.game-extra::before{content:"";position:absolute;z-index:-2;inset:0 0 auto;width:100%;aspect-ratio:1;background-image:url("assets/fandixd-games/atlas-expansion.webp");background-size:300% 200%;background-position:var(--art-position);background-repeat:no-repeat;color:transparent}.game-extra::after{background:linear-gradient(0deg,#080f1e 2%,#080f1ee8 24%,#080f1e40 70%,transparent)}
+.rb{--art-position:0% 0%}.cod{--art-position:50% 0%}.val{--art-position:100% 0%}.hsr{--art-position:0% 100%}.ef{--art-position:50% 100%}
