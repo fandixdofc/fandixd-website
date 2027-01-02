@@ -118,7 +118,7 @@
   }
 
   const setBusy = value => {busy=value;$("reload").disabled=value;$("prev").disabled=value||offset===0;$("next").disabled=value||offset+pageSize>=count;for(const b of document.querySelectorAll("#orders button,#orders input,#orders select,#packages button,#packages input,#export,#filters button,#filters input,#filters select"))b.disabled=value;};
-  const reset = () => {report54.reset();finance53.reset();crm52.reset();chat50.reset();transaction49.reset();review48.reset();invoice47.reset();referral46.reset();loyalty45.reset();vouchers44.reset();customers44.reset();backup43.reset();analytics38.reset();seo37.reset();page36.reset();nav35.reset();theme34.reset();media33.reset();builder32.reset();cms31.reset();reset30();token="";epoch++;requestId++;offset=0;count=0;query="";filter="all";busy=false;$("orders").replaceChildren();$("packages").replaceChildren();$("audit").replaceChildren();$("quoted-total").textContent="—";$("unquoted").textContent="—";$("page").textContent="";$("result-info").textContent="";for(const s of ["total","pending","active","completed"])$(""+s).textContent="—";$("query").value="";$("filter").value="all";$("password").value="";$("email").value="";$("dashboard").hidden=true;$("logout").hidden=true;$("login").hidden=false;};
+  const reset = () => {stock55.reset();report54.reset();finance53.reset();crm52.reset();chat50.reset();transaction49.reset();review48.reset();invoice47.reset();referral46.reset();loyalty45.reset();vouchers44.reset();customers44.reset();backup43.reset();analytics38.reset();seo37.reset();page36.reset();nav35.reset();theme34.reset();media33.reset();builder32.reset();cms31.reset();reset30();token="";epoch++;requestId++;offset=0;count=0;query="";filter="all";busy=false;$("orders").replaceChildren();$("packages").replaceChildren();$("audit").replaceChildren();$("quoted-total").textContent="—";$("unquoted").textContent="—";$("page").textContent="";$("result-info").textContent="";for(const s of ["total","pending","active","completed"])$(""+s).textContent="—";$("query").value="";$("filter").value="all";$("password").value="";$("email").value="";$("dashboard").hidden=true;$("logout").hidden=true;$("login").hidden=false;};
   async function api(path,body,access="") {
     const headers={"apikey":key,"Content-Type":"application/json"};
     if(access)headers.Authorization="Bearer "+access;
@@ -137,6 +137,7 @@
   const seo37=window.FDXSEOADMIN37.mount({rpc,session:()=>({token,base,key}),denied,onDenied:handle});
   const analytics38=window.FDXANALYTICS38.mount({rpc,session:()=>({token,base,key}),denied,onDenied:handle});
   const backup43=window.FDXBACKUP43.mount({rpc,session:()=>({token,base}),denied,onDenied:handle,onRestore:kind=>({cms:cms31,builder:builder32,theme:theme34,nav:nav35,page:page36})[kind]?.reset()});
+  const stock55=window.FDXSTOCK55.mount({rpc:(n,b,t)=>rpc("fandixd_stock55_"+n,b,t),session:()=>({token}),denied,onDenied:handle});
   const report54=window.FDXREPORT54.mount({rpc:(n,b,t)=>rpc("fandixd_report54_"+n,b,t),session:()=>({token}),denied,onDenied:handle});
   const finance53=window.FDXFINANCE53.mount({rpc:(n,b,t)=>rpc("fandixd_finance53_"+n,b,t),session:()=>({token}),denied,onDenied:handle});
   const crm52=window.FDXCRM52.mount({rpc:(n,b,t)=>rpc("fandixd_crm52_"+n,b,t),session:()=>({token}),denied,onDenied:handle,statuses,payments});
