@@ -6,11 +6,12 @@ const prices={starter:25000,creator:50000,business:175000};
 const names={starter:"Starter Package",creator:"Creator Package",business:"Business Package",custom:"Layanan lain"};
 const rupiah=n=>"Rp"+new Intl.NumberFormat("id-ID").format(n);
 let widget=null,token="",busy=false,done=false,requestId="",lastPayload="",lastAccount="";
-const sessionSlot="fandixd-customer41-session",canonicalOrigin="https://www.fandixd.kdns.fr";
-function getSession(){if(location.origin!==canonicalOrigin)return null;try{const s=JSON.parse(sessionStorage.getItem(sessionSlot)||"null");return s&&typeof s.access==="string"&&Number.isFinite(s.until)?s:null;}catch{return null;}}
+const vault=window.FDXSESSION.create("customer");
+function getSession(){return vault.read();}
 const orderMode=$("order-mode");
-function accountHint(){const s=getSession();$("account-hint").textContent=orderMode.value==="account"?s&&s.until>Date.now()?"Pesanan akan terhubung setelah akun diverifikasi server.":"Sesi berakhir. Masuk kembali sebelum memesan.":"Pesanan tamu tidak akan masuk riwayat akun.";}
-if(getSession()){$("order-account").hidden=false;$("order-account-login").hidden=true;orderMode.value="account";accountHint();}
+function accountHint(){const s=getSession();$("account-hint").textContent=orderMode.value==="account"?s?"Pesanan akan terhubung setelah akun diverifikasi server.":"Sesi berakhir. Masuk kembali sebelum memesan.":"Pesanan tamu tidak akan masuk riwayat akun.";}
+function syncAccount(initial=false){const has=!!getSession();$("order-account").hidden=!has;$("order-account-login").hidden=has;if(initial&&has)orderMode.value="account";if(!has)orderMode.value="guest";accountHint();voucherField();}
+syncAccount(true);window.addEventListener("storage",e=>{if(e.key===vault.slot||e.key===null){if(!busy)syncAccount();}});
 orderMode.addEventListener("change",()=>{accountHint();voucherField();});function voucherField(){const allowed=orderMode.value==="account"&&["starter","creator","business"].includes(pkg.value);$("voucher-field").hidden=!allowed;if(!allowed)$("voucher-code").value="";}
 
 function updateButton(){submit.disabled=busy||done||!token;}
@@ -49,8 +50,8 @@ form.addEventListener("submit",async e=>{
   e.preventDefault();if(busy||done||!token||!validConfig()||!form.reportValidity())return;
   const payload={name:$("name").value.trim(),whatsapp:$("whatsapp").value.trim(),package_code:pkg.value,
     service:pkg.value==="custom"?$("service").value.trim():"",details:$("details").value.trim(),voucher_code:$("voucher-code").value.trim().toUpperCase()};
-  const account=orderMode.value==="account";const session=account?getSession():null;if(account&&(!session||session.until<=Date.now())){msg.textContent="Sesi akun berakhir. Masuk kembali sebelum membuat pesanan.";accountHint();return;}const accountToken=session?.access||"";if(payload.voucher_code&&(!account||!(/^[A-Z0-9][A-Z0-9_-]{2,31}$/.test(payload.voucher_code)))){msg.textContent="Gunakan kode 3–32 karakter (huruf, angka, - atau _), dengan akun pelanggan.";return;}const fingerprint=JSON.stringify(payload);
-  if(fingerprint!==lastPayload||lastAccount!==accountToken||!requestId){requestId=crypto.randomUUID();lastPayload=fingerprint;lastAccount=accountToken;}
+  const account=orderMode.value==="account";let session=null;if(account){busy=true;updateButton();try{session=await vault.ensure();}catch{msg.textContent="Koneksi akun bermasalah. Coba lagi tanpa mengubah data.";return;}finally{busy=false;updateButton();}if(!session){msg.textContent="Sesi akun berakhir. Masuk kembali sebelum membuat pesanan.";accountHint();return;}}if(!token){msg.textContent="Verifikasi sudah kedaluwarsa. Silakan verifikasi ulang.";return;}const accountToken=session?.access||"";if(payload.voucher_code&&(!account||!(/^[A-Z0-9][A-Z0-9_-]{2,31}$/.test(payload.voucher_code)))){msg.textContent="Gunakan kode 3–32 karakter (huruf, angka, - atau _), dengan akun pelanggan.";return;}const fingerprint=JSON.stringify(payload);
+  if(fingerprint!==lastPayload||lastAccount!==(session?.id||"guest")||!requestId){requestId=crypto.randomUUID();lastPayload=fingerprint;lastAccount=session?.id||"guest";}
   busy=true;updateButton();msg.textContent="Sedang membuat pesanan...";
   try{
     const res=await fetch(cfg.supabaseUrl.replace(/\/$/,"")+"/functions/v1/create-fandixd-order",{

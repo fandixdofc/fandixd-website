@@ -1,23 +1,29 @@
 "use strict";
 (()=>{
  const $=id=>document.getElementById(id),cfg=window.FANDIXD_ADMIN_CONFIG||{},base=String(cfg.supabaseUrl||"").replace(/\/$/,""),key=String(cfg.publishableKey||"");
- const site="https://www.fandixd.kdns.fr/",slot="fandixd-customer41-session";
+ const site="https://www.fandixd.kdns.fr/",vault=window.FDXSESSION.create("customer");
  const configured=/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(base)&&/^sb_publishable_[A-Za-z0-9_-]+$/.test(key)&&location.origin===new URL(site).origin;
  let access="",until=0,busy=false,registration=false,epoch=0,timer=null,profileId="",historySeq=0,historyOffset=0,historyBusy=false,loyalBusy=false,loyalSeq=0,loyalIds=new Map();
  function msg(s,error=false){$("notice").textContent=s;$("notice").dataset.error=String(error);}
  function controls(){for(const id of ["login-submit","login-tab","register-tab","logout"])$(id).disabled=busy||!configured;$("reg-submit").disabled=busy||!registration;$("edit-name").disabled=busy||!profileId;$("edit-submit").disabled=busy||!profileId;}
  function switchTo(reg){$("login").hidden=reg;$("register").hidden=!reg;$("login-tab").setAttribute("aria-pressed",String(!reg));$("register-tab").setAttribute("aria-pressed",String(reg));$("login-password").value="";$("reg-password").value="";$("reg-confirm").value="";}
  async function request(path,{method="GET",body,token="",prefer}={}){
+  if(token&&token===access&&until<=Date.now()+30000){const own=epoch,s=await vault.ensure();if(own!==epoch||!s||s.id!==activeId){const e=Error("session_changed");e.status=401;throw e;}access=s.access;until=s.until;token=s.access;arm();}
   const headers={apikey:key};if(body!==undefined)headers["Content-Type"]="application/json";if(token)headers.Authorization="Bearer "+token;if(prefer)headers.Prefer=prefer;
   const res=await fetch(base+path,{method,headers,body:body===undefined?undefined:JSON.stringify(body),credentials:"omit",cache:"no-store",redirect:"error",signal:AbortSignal.timeout(16000)});
   let d=null;try{d=await res.json();}catch{}
   if(!res.ok){const e=Error("request_failed");e.code=d?.error_code||d?.code;e.status=res.status;throw e;}return d;
  }
- function erase(){try{sessionStorage.removeItem(slot);}catch{}}
- function clear(){epoch++;chat50.reset();transaction49.reset();review48.reset();invoice47.reset();referral46.reset();clearLoyalty();historySeq++;historyOffset=0;historyBusy=false;$("history-list").replaceChildren();$("history-message").textContent="";$("history-filter").value="";$("history-more").hidden=true;access="";until=0;clearTimeout(timer);erase();$("member-name").textContent="";$("member-email").textContent="";profileId="";$("member-since").textContent="—";$("edit-name").value="";$("profile-status").textContent="";$("intro").hidden=false;document.body.classList.remove("signed-in");$("account").hidden=true;$("auth-card").hidden=false;busy=false;controls();}
- function save(){try{sessionStorage.setItem(slot,JSON.stringify({access,until}));}catch{}}
- function expire(){clear();msg("Sesi sudah berakhir. Silakan masuk kembali.",true);}
- function arm(){clearTimeout(timer);timer=setTimeout(expire,Math.max(0,until-Date.now()));}
+ let activeId="",renewing=false;
+ function clear(purge=true){if(purge)vault.clear();activeId="";renewing=false;epoch++;chat50.reset();transaction49.reset();review48.reset();invoice47.reset();referral46.reset();clearLoyalty();historySeq++;historyOffset=0;historyBusy=false;$("history-list").replaceChildren();$("history-message").textContent="";$("history-filter").value="";$("history-more").hidden=true;access="";until=0;clearTimeout(timer);$("member-name").textContent="";$("member-email").textContent="";profileId="";$("member-since").textContent="—";$("edit-name").value="";$("profile-status").textContent="";$("intro").hidden=false;document.body.classList.remove("signed-in");$("account").hidden=true;$("auth-card").hidden=false;busy=false;controls();}
+ function expire(){if(access&&Date.now()>=until&&vault.read()){clear(false);msg("Memulihkan sesi…");void restore();return;}clear();msg("Sesi sudah berakhir. Silakan masuk kembali.",true);}
+ function arm(){clearTimeout(timer);timer=setTimeout(()=>void renew(),Math.max(1000,until-Date.now()-90000));}
+ async function renew(){
+  if(document.hidden||renewing||!access)return;renewing=true;const own=epoch,id=activeId;
+  try{const s=await vault.ensure();if(own!==epoch)return;if(!s||s.id!==id){clear(false);msg("Sesi berakhir atau berubah. Silakan masuk kembali.",true);if(vault.read())void restore();return;}access=s.access;until=s.until;arm();}
+  catch{if(own===epoch){if(Date.now()>=until){clear(false);msg("Koneksi terputus. Sesi akan dipulihkan saat koneksi kembali.",true);timer=setTimeout(()=>void restore(),15000);}else{clearTimeout(timer);timer=setTimeout(()=>void renew(),15000);}}}
+  finally{if(own===epoch)renewing=false;}
+ }
  function validUser(u){return !!u&&typeof u.id==="string"&&/^[a-f0-9-]{36}$/i.test(u.id)&&typeof u.email==="string"&&!!u.email_confirmed_at&&u.is_anonymous!==true;}
  function safeName(v){return typeof v==="string"&&v.trim().length>0&&Array.from(v.trim()).length<=80&&!/[\x00-\x1f\x7f]/.test(v)?v.trim():"Pelanggan FANDIXD";}
  async function profile(u,t,own){
@@ -79,13 +85,13 @@
   if(success&&seq===loyalSeq&&owner===epoch)await loadLoyalty("Permintaan berhasil. Catat nomor permintaan dan hubungi admin.");
  }
  $("l45-refresh").onclick=()=>loadLoyalty();
- async function activate(t,exp,own){
+ async function activate(t,exp,own,auth=null){
   const u=await request("/auth/v1/user",{token:t});if(own!==epoch)return;
   if(!validUser(u))throw Error("unverified");
   const admin=await request("/rest/v1/rpc/fandixd_admin_is_allowed",{method:"POST",token:t,body:{}});if(own!==epoch)return;
   if(admin!==false){if(admin===true)throw Error("admin_account");throw Error("permission_check");}
   if(!Number.isFinite(exp)||exp<=Date.now())throw Error("expired");
-  access=t;until=Math.min(exp,Date.now()+3600000);save();arm();
+  const s=auth?vault.save(auth,$("remember-customer").checked):vault.read();if(!s||s.access!==t)throw Error("session_changed");activeId=s.id;access=t;until=exp;arm();
   $("member-name").textContent=safeName(u.user_metadata?.display_name);$("member-email").textContent=u.email;$("auth-card").hidden=true;$("account").hidden=false;$("intro").hidden=true;document.body.classList.add("signed-in");$("profile-status").textContent="Memuat profil…";msg("Berhasil masuk.");transaction49.start();chat50.start(new URLSearchParams(location.search).get("chat")==="1");void loadHistory();
   try{await profile(u,t,own);if(own===epoch){void loadLoyalty();void referral46.load();}}catch{if(own===epoch)$("profile-status").textContent="Profil belum dapat dimuat. Coba keluar dan masuk kembali.";}
  }
@@ -110,7 +116,7 @@
  }
  $("login-tab").onclick=()=>{switchTo(false);msg("");};$("register-tab").onclick=()=>{switchTo(true);msg("");};
  $("login").onsubmit=async e=>{e.preventDefault();if(busy||!configured)return;busy=true;controls();const own=++epoch,email=$("login-email").value.trim(),password=$("login-password").value;$("login-password").value="";msg("Memeriksa akun…");
-  try{const a=await request("/auth/v1/token?grant_type=password",{method:"POST",body:{email,password}});if(own!==epoch)return;if(typeof a?.access_token!=="string"||!Number.isFinite(a.expires_in))throw Error("session");await activate(a.access_token,Date.now()+a.expires_in*1000,own);if(own===epoch)$("login-email").value="";}
+  try{const a=await request("/auth/v1/token?grant_type=password",{method:"POST",body:{email,password}});if(own!==epoch)return;if(typeof a?.access_token!=="string"||!Number.isFinite(a.expires_in))throw Error("session");await activate(a.access_token,Date.now()+a.expires_in*1000,own,a);if(own===epoch)$("login-email").value="";}
   catch(e){if(own===epoch){clear();msg(error(e),true);}}finally{if(own===epoch){busy=false;controls();}}};
  $("register").onsubmit=async e=>{e.preventDefault();if(busy||!registration)return;const display_name=$("reg-name").value.trim(),email=$("reg-email").value.trim(),password=$("reg-password").value,confirm=$("reg-confirm").value;if(safeName(display_name)!==display_name||password.length<12||password!==confirm){msg("Periksa nama dan ulangi kata sandi yang sama (minimal 12 karakter).",true);return;}busy=true;controls();const own=++epoch;$("reg-password").value="";$("reg-confirm").value="";msg("Mengirim permintaan pendaftaran…");
   try{const ch=await challenge();if(own!==epoch)return;const r=await request("/auth/v1/signup?redirect_to="+encodeURIComponent(site),{method:"POST",body:{email,password,data:{display_name},code_challenge:ch,code_challenge_method:"s256"}});if(own!==epoch)return;
@@ -127,13 +133,19 @@
   }catch(e){if(own===epoch){if(e.status===401){expire();return;}$("profile-status").textContent="Nama belum tersimpan. Periksa koneksi lalu coba lagi.";}}finally{if(own===epoch){busy=false;controls();}}
  };
  $("logout").onclick=async()=>{const old=access;clear();msg("Kamu telah keluar dari perangkat ini.");if(old)try{await request("/auth/v1/logout?scope=local",{method:"POST",token:old});}catch{msg("Sesi perangkat dibersihkan. Server logout tidak dapat dipastikan.",true);}};
- document.addEventListener("visibilitychange",()=>{if(!document.hidden&&access&&Date.now()>=until)expire();});
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden){if(access)void renew();else if(vault.read())void restore();}});
+ window.addEventListener("online",()=>{if(access)void renew();else if(vault.read())void restore();});
+ window.addEventListener("storage",e=>{if(e.key===vault.slot||e.key===null){const s=vault.read();if(access&&s?.id!==activeId){clear(false);msg("Sesi berubah pada tab lain.");}if(s){if(access)void renew();else void restore();}}});
+ window.addEventListener("pagehide",()=>clear(false));
  window.addEventListener("pageshow",e=>{if(e.persisted)location.reload();});
  async function init(){controls();const q=new URLSearchParams(location.search);if(q.has("konfirmasi")){msg(q.get("konfirmasi")==="gagal"?"Tautan konfirmasi gagal atau kedaluwarsa.":"Jika email telah terkonfirmasi, silakan masuk.");history.replaceState(null,"",location.pathname);}
   if(!configured){msg("Buka halaman akun melalui domain resmi FANDIXD.",true);return;}
-  checkRegistration();let saved;try{saved=JSON.parse(sessionStorage.getItem(slot)||"null");}catch{erase();}
-  if(!saved)return;if(typeof saved.access!=="string"||!Number.isFinite(saved.until)||saved.until<=Date.now()){erase();return;}
-  busy=true;controls();const own=++epoch;try{await activate(saved.access,saved.until,own);}catch(e){if(own===epoch){clear();msg("Sesi tidak dapat dipulihkan. Silakan masuk kembali.",true);}}finally{if(own===epoch){busy=false;controls();}}
+  checkRegistration();await restore();
+ }
+ async function restore(){if(!configured||busy||access||!vault.read()||document.hidden)return;busy=true;controls();const own=++epoch;msg("Memulihkan sesi…");
+  try{const saved=await vault.ensure();if(own!==epoch)return;if(!saved){clear(false);msg("Sesi berakhir. Silakan masuk kembali.",true);return;}await activate(saved.access,saved.until,own);}
+  catch(e){if(own===epoch){const invalid=[400,401,403].includes(e.status)||["unverified","admin_account","expired"].includes(e.message);clear(invalid);msg(invalid?"Sesi tidak dapat dipulihkan. Silakan masuk kembali.":"Koneksi bermasalah. Sesi akan dipulihkan otomatis.",true);if(!invalid)timer=setTimeout(()=>void restore(),15000);}}
+  finally{if(own===epoch){busy=false;controls();}}
  }
  const chat50=window.FDXCHAT50.mount({scope:"member",rpc:(n,b,t)=>request("/rest/v1/rpc/fandixd_chat50_"+n,{method:"POST",token:t,body:b}),session:()=>({token:access,until}),onDenied:expire});
  const transaction49=window.FDXTRANSACTION49.mount({scope:"member",rpc:(n,b,t)=>request("/rest/v1/rpc/fandixd_notify49_"+n,{method:"POST",token:t,body:b}),session:()=>({token:access,until}),onDenied:expire});
