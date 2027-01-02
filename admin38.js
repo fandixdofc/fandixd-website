@@ -132,7 +132,7 @@
   }
 
   const setBusy = value => {busy=value;$("reload").disabled=value;$("prev").disabled=value||offset===0;$("next").disabled=value||offset+pageSize>=count;for(const b of document.querySelectorAll("#orders button,#orders input,#orders select,#packages button,#packages input,#export,#filters button,#filters input,#filters select"))b.disabled=value;};
-  const reset = (purge=true) => {if(purge)vault.clear();clearTimeout(refreshTimer);refreshTimer=null;activeId="";until=0;renewing=false;stopRoleWatch();monitor57.reset();backup58?.reset();staff56.reset();roleUi("none");clearOnboard();stock55.reset();report54.reset();finance53.reset();crm52.reset();chat50.reset();transaction49.reset();review48.reset();invoice47.reset();referral46.reset();loyalty45.reset();vouchers44.reset();customers44.reset();backup43.reset();analytics38.reset();seo37.reset();page36.reset();nav35.reset();theme34.reset();media33.reset();builder32.reset();cms31.reset();reset30();token="";epoch++;requestId++;offset=0;count=0;query="";filter="all";busy=false;$("orders").replaceChildren();$("packages").replaceChildren();$("audit").replaceChildren();$("quoted-total").textContent="—";$("unquoted").textContent="—";$("page").textContent="";$("result-info").textContent="";for(const s of ["total","pending","active","completed"])$(""+s).textContent="—";$("query").value="";$("filter").value="all";$("password").value="";$("email").value="";$("dashboard").hidden=true;$("logout").hidden=true;$("login").hidden=false;};
+  const reset = (purge=true) => {if(purge)vault.clear();clearTimeout(refreshTimer);refreshTimer=null;activeId="";until=0;renewing=false;stopRoleWatch();monitor57.reset();resetSecurity59();backup58?.reset();staff56.reset();roleUi("none");clearOnboard();stock55.reset();report54.reset();finance53.reset();crm52.reset();chat50.reset();transaction49.reset();review48.reset();invoice47.reset();referral46.reset();loyalty45.reset();vouchers44.reset();customers44.reset();backup43.reset();analytics38.reset();seo37.reset();page36.reset();nav35.reset();theme34.reset();media33.reset();builder32.reset();cms31.reset();reset30();token="";epoch++;requestId++;offset=0;count=0;query="";filter="all";busy=false;$("orders").replaceChildren();$("packages").replaceChildren();$("audit").replaceChildren();$("quoted-total").textContent="—";$("unquoted").textContent="—";$("page").textContent="";$("result-info").textContent="";for(const s of ["total","pending","active","completed"])$(""+s).textContent="—";$("query").value="";$("filter").value="all";$("password").value="";$("email").value="";$("dashboard").hidden=true;$("logout").hidden=true;$("login").hidden=false;};
   async function api(path,body,access="") {
     if(access&&access===token&&until<=Date.now()+30000&&!path.startsWith("/auth/v1/")){const own=epoch,s=await vault.ensure();if(own!==epoch||!s||s.id!==activeId){const e=Error("session_changed");e.status=401;throw e;}token=s.access;until=s.until;access=s.access;arm();}
     const headers={"apikey":key,"Content-Type":"application/json"};
@@ -314,6 +314,22 @@
     catch(e){if(own===epoch){msg(e.status===400||e.status===401?"Email atau kata sandi tidak valid, atau akun belum aktif.":"Gagal masuk. Periksa koneksi dan konfigurasi.",true);}}
     finally{$("login-button").disabled=!configured;}
   });
+  function resetSecurity59(){const report=$("s59-report");if(report)report.textContent="Belum diperiksa.";for(const id of ["s59-check","s59-others"]){const b=$(id);if(b)b.disabled=false;}}
+  async function security59(revoke=false){
+    if(!token||adminRole!=="super")return;
+    if(revoke&&!window.confirm("Akhiri semua sesi lain akun ini? Perangkat ini tetap masuk. Akun pelanggan dengan email yang sama di perangkat lain juga dapat keluar."))return;
+    const own=epoch,check=$("s59-check"),others=$("s59-others"),report=$("s59-report");if(!check||!others||!report)return;
+    check.disabled=others.disabled=true;report.textContent="Memeriksa keamanan…";
+    try{
+      let d=await rpc("fandixd_security59_status",{});if(own!==epoch)return;
+      if(revoke){await api("/auth/v1/logout?scope=others",{},token);if(own!==epoch)return;d=await rpc("fandixd_security59_status",{});if(own!==epoch)return;}
+      if(!d||d.session_valid!==true||!Number.isInteger(d.public_tables)||!Number.isInteger(d.rls_enabled)||!Number.isInteger(d.active_session_records))throw Error("invalid_status");
+      report.textContent=(revoke?"Permintaan keluar sesi lain dikonfirmasi server. ":"")+"Sesi ini valid. RLS aktif: "+d.rls_enabled+"/"+d.public_tables+" tabel publik. Catatan sesi akun: "+d.active_session_records+". Jumlah bukan jumlah perangkat fisik.";
+    }catch(e){if(own===epoch){if(denied(e))handle(e);else report.textContent="Pemeriksaan belum berhasil. Coba kembali.";}
+    }finally{if(own===epoch)check.disabled=others.disabled=false;}
+  }
+  $("s59-check")?.addEventListener("click",()=>security59(false));
+  $("s59-others")?.addEventListener("click",()=>security59(true));
   $("logout").addEventListener("click",()=>{const access=token;reset();msg("Kamu telah keluar.");if(access)api("/auth/v1/logout?scope=local",{},access).catch(()=>msg("Sesi perangkat dihapus; logout server belum terkonfirmasi.",true));});
   window.addEventListener("online",()=>{if(token)void renew();else if(vault.read())void restore();});
   window.addEventListener("storage",e=>{if(e.key===vault.slot||e.key===null){const s=vault.read();if(token&&s?.id!==activeId){reset(false);msg("Sesi berubah pada tab lain.");}if(s){if(token)void renew();else void restore();}}});
