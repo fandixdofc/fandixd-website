@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#080e19"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://*.supabase.co; base-uri 'none'; object-src 'none'; form-action 'none'"><title>Akun Pelanggan | FANDIXD</title><link rel="stylesheet" href="account41.css?v=45"><script defer src="admin-config.js"></script><link rel="stylesheet" href="referral46.css?v=1"><script defer src="referral46-member.js?v=1"></script><script defer src="account41.js?v=46"></script></head>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#080e19"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://*.supabase.co; base-uri 'none'; object-src 'none'; form-action 'none'"><title>Akun Pelanggan | FANDIXD</title><link rel="stylesheet" href="account41.css?v=45"><script defer src="admin-config.js"></script><link rel="stylesheet" href="referral46.css?v=1"><script defer src="referral46-member.js?v=1"></script><link rel="stylesheet" href="invoice47.css?v=1"><script defer src="invoice47.js?v=1"></script><script defer src="account41.js?v=47"></script></head>
 <body><header><a class="brand" href="index.html"><img src="assets/brand-logo.webp" alt="" width="44" height="44"><span>FANDI<span class="accent">XD</span><small>DIGITAL CREATIVE</small></span></a><a href="index.html" class="back">Beranda ↗</a></header>
 <main><section class="intro" id="intro"><h1>Akun <span>FANDIXD.</span></h1><p>Masuk untuk menggunakan akun pelanggan FANDIXD. Buat akun dengan alamat email aktif dan kata sandi yang aman.</p><div class="info"><strong>Email terverifikasi</strong><span>Verifikasi alamat email sebelum masuk.</span></div></section>
 <section class="card" id="auth-card"><div class="tabs" aria-label="Pilihan akun"><button id="login-tab" type="button" aria-pressed="true">Masuk</button><button id="register-tab" type="button" aria-pressed="false">Daftar</button></div>
@@ -45,4 +45,16 @@
  <a href="order-otomatis.html">Buat pesanan baru ↗</a>
  </section>
 </section>
-<p id="notice" role="status" aria-live="polite"></p></main><footer>© FANDIXD Digital Creative · <a href="kontak.html">Bantuan</a></footer></body></html>
+<p id="notice" role="status" aria-live="polite"></p></main><footer>© FANDIXD Digital Creative · <a href="kontak.html">Bantuan</a></footer><dialog id="i47-dialog" aria-labelledby="i47-title">
+  <div class="i47-toolbar"><h2 id="i47-title">Invoice digital</h2><div class="i47-tools"><button type="button" class="secondary" id="i47-refresh" disabled>Muat ulang</button><button type="button" id="i47-print" disabled>Cetak / Simpan PDF</button><button type="button" class="secondary" id="i47-close">Tutup</button></div></div>
+  <p id="i47-message" role="status" aria-live="polite"></p>
+  <div id="i47-content" class="i47-paper" hidden>
+    <div class="i47-brand"><div class="i47-logo"><img src="assets/brand-logo.webp" alt="" width="48" height="48"><div><strong>FANDIXD</strong><small>DIGITAL CREATIVE</small></div></div><h3>INVOICE DIGITAL</h3></div>
+    <dl class="i47-meta"><div><dt>Nomor invoice</dt><dd id="i47-number"></dd></div><div><dt>Nomor pesanan</dt><dd id="i47-order"></dd></div><div><dt>Tanggal pesanan</dt><dd id="i47-created"></dd></div><div><dt>Nama pelanggan</dt><dd id="i47-customer"></dd></div><div><dt>Status pembayaran</dt><dd><span id="i47-payment" class="i47-status"></span></dd></div><div><dt>Status pengerjaan</dt><dd id="i47-order-status"></dd></div><div id="i47-paid-row" hidden><dt>Pembayaran tercatat</dt><dd id="i47-paid-at"></dd></div></dl>
+    <div class="i47-line"><span id="i47-service"></span><strong id="i47-subtotal"></strong></div>
+    <div class="i47-line" id="i47-discount-row" hidden><span id="i47-voucher"></span><strong id="i47-discount"></strong></div>
+    <div class="i47-line i47-total"><span>Total pesanan (IDR)</span><strong id="i47-total"></strong></div>
+    <p class="i47-small" id="i47-note"></p><p class="i47-small">Data diambil: <span id="i47-as-of"></span>. Invoice pesanan, bukan faktur pajak.</p><p class="i47-small">FANDIXD Digital Creative · www.fandixd.kdns.fr</p>
+  </div>
+</dialog>
+</body></html>
