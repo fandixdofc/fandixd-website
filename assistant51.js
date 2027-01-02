@@ -16,7 +16,7 @@
   function add(user,text,urls=[]){
     const article=create("article",null,"a51-message");
     if(user)article.dataset.user="true";
-    article.append(create("strong",user?"Anda":"Asisten FANDIXD"),create("p",text));
+    article.append(create("strong",user?"Anda":"XD.AI"),create("p",text));
     if(urls.length){
       const actions=create("div",null,"a51-links");
       for(const [label,path] of urls){
@@ -51,7 +51,7 @@
   }
   function reset(){
     log.replaceChildren();input.value="";
-    add(false,"Halo! Pilih topik atau tulis pertanyaan umum tentang FANDIXD.");
+    add(false,"Halo! Aku XD.AI. Pilih topik atau tulis pertanyaan umum tentang FANDIXD.");
     $("state").textContent="Siap membantu · otomatis";
   }
   $("clear").addEventListener("click",()=>{reset();input.focus();});
@@ -59,3 +59,4 @@
   form.hidden=false;$("topics").hidden=false;$("clear").disabled=false;
   $("state").textContent="Siap membantu · otomatis";
 })();
+
