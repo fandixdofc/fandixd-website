@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="order-otomatis.css">
 <script src="order-config.js?v=16b" defer></script>
-<script src="order-otomatis.js?v=16b" defer></script>
+<script src="order-otomatis.js?v=43" defer></script>
 <script defer src="admin-config.js"></script>
 <script defer src="cms31-public.js?v=31"></script>
 <link rel="stylesheet" href="theme34-public.css?v=34">
@@ -25,6 +25,8 @@
 <section class="panel" id="form-panel">
 <h2>Detail pesanan</h2>
 <form id="order-form">
+<div id="order-account" hidden><label for="order-mode">Simpan transaksi ke akun</label><select id="order-mode"><option value="guest">Pesan sebagai tamu</option><option value="account">Simpan ke akun pelanggan</option></select><p id="account-hint" class="muted" role="status"></p></div>
+<p id="order-account-login" class="muted">Ingin menyimpan riwayat? <a href="akun.html">Masuk akun pelanggan</a> sebelum membuat pesanan.</p>
 <label for="name">Nama pelanggan</label><input id="name" required maxlength="120" autocomplete="name" placeholder="Nama kamu">
 <label for="whatsapp">Nomor WhatsApp</label><input id="whatsapp" required type="tel" maxlength="22" autocomplete="tel" placeholder="08xxxxxxxxxx">
 <label for="package">Pilih layanan</label><select id="package" required><option value="">Pilih salah satu</option><option value="starter">Starter Package — Rp25.000</option><option value="creator">Creator Package — Rp50.000</option><option value="business">Business Package — Rp175.000</option><option value="custom">Layanan lain — minta penawaran</option></select>
@@ -49,7 +51,7 @@
 <dl><dt>Layanan</dt><dd id="receipt-service"></dd><dt>Total</dt><dd id="receipt-total"></dd><dt>Pembayaran</dt><dd id="receipt-payment"></dd></dl>
 <button id="copy" type="button">Salin nomor pesanan</button>
 <a id="contact" class="action" target="_blank" rel="noopener noreferrer">Konfirmasi ke admin ↗</a>
-<a href="status.html">Cek status pesanan →</a>
+<p id="receipt-account" class="muted"></p><a href="akun.html" id="receipt-history" hidden>Lihat riwayat akun →</a><a href="status.html">Cek status pesanan →</a>
 <p id="copy-message" role="status"></p>
 </section>
 </div>

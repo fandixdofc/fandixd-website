@@ -3,7 +3,7 @@
  const $=id=>document.getElementById(id),cfg=window.FANDIXD_ADMIN_CONFIG||{},base=String(cfg.supabaseUrl||"").replace(/\/$/,""),key=String(cfg.publishableKey||"");
  const site="https://www.fandixd.kdns.fr/",slot="fandixd-customer41-session";
  const configured=/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(base)&&/^sb_publishable_[A-Za-z0-9_-]+$/.test(key)&&location.origin===new URL(site).origin;
- let access="",until=0,busy=false,registration=false,epoch=0,timer=null,profileId="";
+ let access="",until=0,busy=false,registration=false,epoch=0,timer=null,profileId="",historySeq=0,historyOffset=0,historyBusy=false;
  function msg(s,error=false){$("notice").textContent=s;$("notice").dataset.error=String(error);}
  function controls(){for(const id of ["login-submit","login-tab","register-tab","logout"])$(id).disabled=busy||!configured;$("reg-submit").disabled=busy||!registration;$("edit-name").disabled=busy||!profileId;$("edit-submit").disabled=busy||!profileId;}
  function switchTo(reg){$("login").hidden=reg;$("register").hidden=!reg;$("login-tab").setAttribute("aria-pressed",String(!reg));$("register-tab").setAttribute("aria-pressed",String(reg));$("login-password").value="";$("reg-password").value="";$("reg-confirm").value="";}
@@ -14,7 +14,7 @@
   if(!res.ok){const e=Error("request_failed");e.code=d?.error_code||d?.code;e.status=res.status;throw e;}return d;
  }
  function erase(){try{sessionStorage.removeItem(slot);}catch{}}
- function clear(){epoch++;access="";until=0;clearTimeout(timer);erase();$("member-name").textContent="";$("member-email").textContent="";profileId="";$("member-since").textContent="—";$("edit-name").value="";$("profile-status").textContent="";$("intro").hidden=false;document.body.classList.remove("signed-in");$("account").hidden=true;$("auth-card").hidden=false;busy=false;controls();}
+ function clear(){epoch++;historySeq++;historyOffset=0;historyBusy=false;$("history-list").replaceChildren();$("history-message").textContent="";$("history-filter").value="";$("history-more").hidden=true;access="";until=0;clearTimeout(timer);erase();$("member-name").textContent="";$("member-email").textContent="";profileId="";$("member-since").textContent="—";$("edit-name").value="";$("profile-status").textContent="";$("intro").hidden=false;document.body.classList.remove("signed-in");$("account").hidden=true;$("auth-card").hidden=false;busy=false;controls();}
  function save(){try{sessionStorage.setItem(slot,JSON.stringify({access,until}));}catch{}}
  function expire(){clear();msg("Sesi sudah berakhir. Silakan masuk kembali.",true);}
  function arm(){clearTimeout(timer);timer=setTimeout(expire,Math.max(0,until-Date.now()));}
@@ -27,6 +27,31 @@
   if(!rows.length){await request("/rest/v1/fandixd_customer41_profiles?on_conflict=user_id",{method:"POST",token:t,prefer:"resolution=ignore-duplicates,return=minimal",body:{user_id:u.id,display_name:safeName(u.user_metadata?.display_name)}});if(own!==epoch)return;rows=await request(path,{token:t});}
   if(own!==epoch)return;if(!Array.isArray(rows)||rows.length!==1)throw Error("profile");const row=rows[0],name=safeName(row.display_name),created=Date.parse(row.created_at);profileId=u.id;$("member-name").textContent=name;$("edit-name").value=name;$("member-since").textContent=Number.isFinite(created)?new Intl.DateTimeFormat("id-ID",{dateStyle:"long",timeZone:"Asia/Jakarta"}).format(new Date(created)):"—";$("profile-status").textContent="Nama tersimpan di akun ini.";controls();
  }
+ const paymentLabels={unpaid:"Belum dibayar",pending:"Menunggu pembayaran",paid:"Lunas",failed:"Gagal",expired:"Kedaluwarsa",refunded:"Dikembalikan"};
+ const orderLabels={pending_confirmation:"Menunggu konfirmasi",confirmed:"Dikonfirmasi",in_progress:"Diproses",review:"Peninjauan",completed:"Selesai",cancelled:"Dibatalkan"};
+ function node(tag,value,cls){const n=document.createElement(tag);if(value!==undefined)n.textContent=value;if(cls)n.className=cls;return n;}
+ function transactionCard(r){
+  if(!r||typeof r.order_number!=="string"||typeof r.service_name!=="string"||!Number.isFinite(Date.parse(r.created_at)))throw Error("invalid_history");
+  const card=node("article",undefined,"history-item"),head=node("div",undefined,"history-row"),info=node("div"),payment=node("span",paymentLabels[r.payment_status]||"Status belum diketahui","history-status");
+  payment.dataset.paid=String(r.payment_status==="paid");info.append(node("strong",r.service_name),node("small",r.order_number,"muted"));head.append(info,payment);card.append(head);
+  const date=new Intl.DateTimeFormat("id-ID",{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Jakarta"}).format(new Date(r.created_at))+" WIB";
+  const price=Number.isSafeInteger(r.amount_idr)&&r.amount_idr>0?new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(r.amount_idr):"Menunggu penawaran";
+  const foot=node("div",undefined,"history-row history-foot");foot.append(node("span",date,"muted"),node("strong",price));card.append(foot,node("p","Pesanan: "+(orderLabels[r.order_status]||"Status belum diketahui"),"note"));return card;
+ }
+ async function loadHistory(reset=true){
+  if(!access)return;if(Date.now()>=until){expire();return;}if(historyBusy&&!reset)return;
+  const seq=++historySeq,owner=epoch,t=access;historyBusy=true;
+  if(reset){historyOffset=0;$("history-list").replaceChildren();}$("history-more").hidden=true;$("history-refresh").disabled=true;$("history-message").textContent="Memuat transaksi…";
+  let path="/rest/v1/fandixd_orders?select=order_number,service_name,amount_idr,order_status,payment_status,created_at,updated_at&order=created_at.desc,order_number.desc&limit=21&offset="+historyOffset;
+  const filter=$("history-filter").value;if(Object.hasOwn(paymentLabels,filter))path+="&payment_status=eq."+encodeURIComponent(filter);
+  try{const rows=await request(path,{token:t});if(seq!==historySeq||owner!==epoch)return;if(Date.now()>=until){expire();return;}if(!Array.isArray(rows)||rows.length>21)throw Error("history");
+   const cards=rows.slice(0,20).map(transactionCard);$("history-list").append(...cards);historyOffset+=cards.length;
+   $("history-message").textContent=historyOffset?historyOffset+" transaksi ditampilkan.":filter?"Tidak ada transaksi dengan status ini.":"Belum ada transaksi yang terhubung ke akun ini.";
+   $("history-more").hidden=rows.length<=20;
+  }catch(e){if(seq!==historySeq||owner!==epoch)return;if(e.status===401){expire();return;}$("history-message").textContent="Riwayat belum bisa dimuat. Tekan Muat ulang untuk mencoba lagi.";}
+  finally{if(seq===historySeq&&owner===epoch){historyBusy=false;$("history-refresh").disabled=false;}}
+ }
+ $("history-refresh").onclick=()=>loadHistory();$("history-filter").onchange=()=>loadHistory();$("history-more").onclick=()=>loadHistory(false);
  async function activate(t,exp,own){
   const u=await request("/auth/v1/user",{token:t});if(own!==epoch)return;
   if(!validUser(u))throw Error("unverified");
@@ -34,7 +59,7 @@
   if(admin!==false){if(admin===true)throw Error("admin_account");throw Error("permission_check");}
   if(!Number.isFinite(exp)||exp<=Date.now())throw Error("expired");
   access=t;until=Math.min(exp,Date.now()+3600000);save();arm();
-  $("member-name").textContent=safeName(u.user_metadata?.display_name);$("member-email").textContent=u.email;$("auth-card").hidden=true;$("account").hidden=false;$("intro").hidden=true;document.body.classList.add("signed-in");$("profile-status").textContent="Memuat profil…";msg("Berhasil masuk.");
+  $("member-name").textContent=safeName(u.user_metadata?.display_name);$("member-email").textContent=u.email;$("auth-card").hidden=true;$("account").hidden=false;$("intro").hidden=true;document.body.classList.add("signed-in");$("profile-status").textContent="Memuat profil…";msg("Berhasil masuk.");void loadHistory();
   try{await profile(u,t,own);}catch{if(own===epoch)$("profile-status").textContent="Profil belum dapat dimuat. Coba keluar dan masuk kembali.";}
  }
  function error(e){

@@ -5,7 +5,14 @@ const form=$("order-form"), submit=$("submit"), msg=$("message"), pkg=$("package
 const prices={starter:25000,creator:50000,business:175000};
 const names={starter:"Starter Package",creator:"Creator Package",business:"Business Package",custom:"Layanan lain"};
 const rupiah=n=>"Rp"+new Intl.NumberFormat("id-ID").format(n);
-let widget=null,token="",busy=false,done=false,requestId="",lastPayload="";
+let widget=null,token="",busy=false,done=false,requestId="",lastPayload="",lastAccount="";
+const sessionSlot="fandixd-customer41-session",canonicalOrigin="https://www.fandixd.kdns.fr";
+function getSession(){if(location.origin!==canonicalOrigin)return null;try{const s=JSON.parse(sessionStorage.getItem(sessionSlot)||"null");return s&&typeof s.access==="string"&&Number.isFinite(s.until)?s:null;}catch{return null;}}
+const orderMode=$("order-mode");
+function accountHint(){const s=getSession();$("account-hint").textContent=orderMode.value==="account"?s&&s.until>Date.now()?"Pesanan akan terhubung setelah akun diverifikasi server.":"Sesi berakhir. Masuk kembali sebelum memesan.":"Pesanan tamu tidak akan masuk riwayat akun.";}
+if(getSession()){$("order-account").hidden=false;$("order-account-login").hidden=true;orderMode.value="account";accountHint();}
+orderMode.addEventListener("change",accountHint);
+
 function updateButton(){submit.disabled=busy||done||!token;}
 function hint(){
   const code=pkg.value, custom=code==="custom";
@@ -42,18 +49,18 @@ form.addEventListener("submit",async e=>{
   e.preventDefault();if(busy||done||!token||!validConfig()||!form.reportValidity())return;
   const payload={name:$("name").value.trim(),whatsapp:$("whatsapp").value.trim(),package_code:pkg.value,
     service:pkg.value==="custom"?$("service").value.trim():"",details:$("details").value.trim()};
-  const fingerprint=JSON.stringify(payload);
-  if(fingerprint!==lastPayload||!requestId){requestId=crypto.randomUUID();lastPayload=fingerprint;}
+  const account=orderMode.value==="account";const session=account?getSession():null;if(account&&(!session||session.until<=Date.now())){msg.textContent="Sesi akun berakhir. Masuk kembali sebelum membuat pesanan.";accountHint();return;}const accountToken=session?.access||"";const fingerprint=JSON.stringify(payload);
+  if(fingerprint!==lastPayload||lastAccount!==accountToken||!requestId){requestId=crypto.randomUUID();lastPayload=fingerprint;lastAccount=accountToken;}
   busy=true;updateButton();msg.textContent="Sedang membuat pesanan...";
   try{
     const res=await fetch(cfg.supabaseUrl.replace(/\/$/,"")+"/functions/v1/create-fandixd-order",{
-      method:"POST",headers:{"Content-Type":"application/json"},
+      method:"POST",headers:{"Content-Type":"application/json",...(accountToken?{Authorization:"Bearer "+accountToken}:{})},
       body:JSON.stringify({...payload,request_id:requestId,captcha:token}),
-      signal:AbortSignal.timeout(30000)
+      signal:AbortSignal.timeout(50000)
     });
     const data=await res.json().catch(()=>({}));
     if(!res.ok||typeof data.order_number!=="string")throw new Error(data.error||"Pesanan belum terkonfirmasi. Ulangi dengan data yang sama.");
-    done=true;
+    done=true; $("receipt-account").textContent=data.account_linked===true?"Pesanan tersimpan di riwayat akun.":account?"Pesanan dibuat, tetapi tautan akun belum terkonfirmasi. Simpan nomor pesanan.":"Pesanan tamu. Simpan nomor pesanan."; $("receipt-history").hidden=data.account_linked!==true;
     $("number").textContent=data.order_number;$("receipt-service").textContent=data.service_name||"—";
     $("receipt-total").textContent=Number.isInteger(data.amount_idr)?rupiah(data.amount_idr):"Menunggu penawaran admin";
     $("receipt-payment").textContent=data.payment_status==="paid"?"Lunas":data.payment_status==="unpaid"?"Belum dibayar":"Konfirmasi admin";
