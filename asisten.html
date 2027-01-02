@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Asisten otomatis FANDIXD untuk pertanyaan umum tentang layanan, akun, order, pembayaran dan top up.">
+  <meta name="theme-color" content="#070b14">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <title>AI Customer Service | FANDIXD</title>
+  <link rel="canonical" href="https://www.fandixd.kdns.fr/asisten.html">
+  <link rel="stylesheet" href="kontak.css">
+  <link rel="stylesheet" href="assistant51.css?v=1">
+  <script defer src="assistant51-model.js?v=1"></script>
+  <script defer src="assistant51.js?v=1"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span>FANDI</span>XD<span class="dot">.</span></a>
+    <a class="back" href="kontak.html">← Kontak</a>
+  </header>
+  <main class="wrap a51">
+    <p class="eyebrow">FANDIXD SUPPORT</p>
+    <h1>AI Customer <span>Service.</span></h1>
+    <p class="lead">Tanyakan layanan, pemesanan, pembayaran, akun, dan top up. Untuk masalah pribadi atau pesanan tertentu, hubungi admin.</p>
+    <section class="a51-layout" aria-label="Bantuan pelanggan">
+      <div class="a51-chat">
+        <div class="a51-heading">
+          <div><h2>Asisten FANDIXD</h2><p id="a51-state" role="status">Memuat asisten…</p></div>
+          <button class="a51-secondary" id="a51-clear" type="button" disabled>Hapus chat</button>
+        </div>
+        <div class="a51-messages" id="a51-messages" role="log" aria-label="Percakapan asisten" aria-live="polite" aria-relevant="additions" tabindex="0">
+          <article class="a51-message">
+            <strong>Asisten FANDIXD</strong>
+            <p>Halo! Saya bisa membantu menjawab pertanyaan umum FANDIXD. Pilih topik atau tulis pertanyaan dalam bahasa Indonesia.</p>
+          </article>
+        </div>
+        <div class="a51-topics" id="a51-topics" aria-label="Tanya tentang" hidden>
+          <button type="button" data-question="Layanan apa saja?">Layanan</button>
+          <button type="button" data-question="Berapa harga jasa?">Harga</button>
+          <button type="button" data-question="Bagaimana cara order?">Cara order</button>
+          <button type="button" data-question="Cara pembayaran?">Pembayaran</button>
+          <button type="button" data-question="Cek status pesanan">Status pesanan</button>
+          <button type="button" data-question="Cara top up game?">Top up</button>
+          <button type="button" data-question="Cara daftar akun?">Akun</button>
+        </div>
+        <form id="a51-form" class="a51-form" hidden>
+          <label for="a51-input">Pertanyaan (maks. 500 karakter)</label>
+          <textarea id="a51-input" rows="2" maxlength="500" autocomplete="off" required placeholder="Contoh: Bagaimana cara memesan website?"></textarea>
+          <button type="submit" id="a51-send" class="a51-primary">Kirim pertanyaan ↗</button>
+        </form>
+        <noscript><p class="a51-note">Aktifkan JavaScript untuk menggunakan asisten, atau buka FAQ dan Live Chat admin.</p></noscript>
+        <p class="a51-note">Asisten otomatis berbasis model pengenal maksud pertanyaan dan panduan FANDIXD, bukan AI generatif. Pertanyaan tidak disimpan atau dikirim ke server. Jangan masukkan data rahasia.</p>
+      </div>
+      <aside class="a51-side">
+        <div class="a51-help">
+          <h2>Perlu bantuan admin?</h2>
+          <p>Asisten tidak dapat memeriksa pesanan pribadi, mengubah pembayaran, atau memproses refund. Admin dapat membantu setelah kamu masuk akun terverifikasi.</p>
+          <a class="a51-primary" href="akun.html?chat=1">Live Chat Admin ↗</a>
+          <a class="a51-secondary" href="kontak.html">Kontak resmi ↗</a>
+        </div>
+        <div class="a51-help">
+          <h2>Informasi resmi</h2>
+          <a href="faq.html">Pertanyaan umum ↗</a>
+          <a href="pricelist.html">Pricelist ↗</a>
+          <a href="status.html">Cek status pesanan ↗</a>
+          <a href="privasi.html">Kebijakan privasi ↗</a>
+        </div>
+      </aside>
+    </section>
+  </main>
+  <footer>© FANDIXD Digital Creative — Creative Without Limits.</footer>
+</body>
+</html>
