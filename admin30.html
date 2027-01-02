@@ -39,7 +39,7 @@
 <script defer src="backup43.js?v=43"></script>
 <link rel="stylesheet" href="customers44.css?v=44">
 <script defer src="customers44.js?v=44"></script>
-<link rel="stylesheet" href="voucher44-admin.css?v=1"><script defer src="voucher44-admin.js?v=1"></script><link rel="stylesheet" href="loyalty45-admin.css?v=1"><script defer src="loyalty45-admin.js?v=1"></script><link rel="stylesheet" href="referral46-admin.css?v=1"><script defer src="referral46-admin.js?v=1"></script><link rel="stylesheet" href="invoice47.css?v=1"><script defer src="invoice47.js?v=1"></script><link rel="stylesheet" href="review48.css?v=1"><script defer src="review48.js?v=1"></script><link rel="stylesheet" href="transaction49.css?v=1"><script defer src="transaction49.js?v=1"></script><link rel="stylesheet" href="chat50.css?v=1"><script defer src="chat50.js?v=1"></script><link rel="stylesheet" href="crm52.css?v=1"><script defer src="crm52.js?v=1"></script><link rel="stylesheet" href="finance53.css?v=1"><script defer src="finance53.js?v=1"></script><link rel="stylesheet" href="report54.css?v=1"><script defer src="report54.js?v=1"></script><link rel="stylesheet" href="stock55.css?v=1"><script defer src="stock55.js?v=1"></script><script defer src="admin38.js?v=55"></script>
+<link rel="stylesheet" href="voucher44-admin.css?v=1"><script defer src="voucher44-admin.js?v=1"></script><link rel="stylesheet" href="loyalty45-admin.css?v=1"><script defer src="loyalty45-admin.js?v=1"></script><link rel="stylesheet" href="referral46-admin.css?v=1"><script defer src="referral46-admin.js?v=1"></script><link rel="stylesheet" href="invoice47.css?v=1"><script defer src="invoice47.js?v=1"></script><link rel="stylesheet" href="review48.css?v=1"><script defer src="review48.js?v=1"></script><link rel="stylesheet" href="transaction49.css?v=1"><script defer src="transaction49.js?v=1"></script><link rel="stylesheet" href="chat50.css?v=1"><script defer src="chat50.js?v=1"></script><link rel="stylesheet" href="crm52.css?v=1"><script defer src="crm52.js?v=1"></script><link rel="stylesheet" href="finance53.css?v=1"><script defer src="finance53.js?v=1"></script><link rel="stylesheet" href="report54.css?v=1"><script defer src="report54.js?v=1"></script><link rel="stylesheet" href="stock55.css?v=1"><script defer src="stock55.js?v=1"></script><link rel="stylesheet" href="staff56.css?v=1"><script defer src="staff56.js?v=1"></script><script defer src="admin38.js?v=56"></script>
 </head>
 <body>
 <header><a class="brand" href="index.html">FANDI<span>XD</span><small>DIGITAL CREATIVE</small></a><button class="secondary" id="logout" hidden>Keluar</button></header>
@@ -47,10 +47,10 @@
 <section id="login" class="login panel">
 <p class="eyebrow">ADMIN FANDIXD</p><h1>Masuk<span>.</span></h1>
 <p class="muted">Masuk ke pusat pengelolaan website FANDIXD.</p>
-<form id="login-form"><label for="email">Email admin</label><input type="email" id="email" autocomplete="username" required><label for="password">Kata sandi</label><input type="password" id="password" autocomplete="current-password" required><button id="login-button" type="submit">Masuk dashboard</button></form>
+<form id="login-form"><label for="email">Email admin</label><input type="email" id="email" autocomplete="username" required><label for="password">Kata sandi</label><input type="password" id="password" autocomplete="current-password" required><button id="login-button" type="submit">Masuk dashboard</button></form><div id="staff56-onboard" class="s56-onboard" hidden><p>Akun terverifikasi, belum memiliki akses staf. Berikan ID akun ini hanya kepada Super Admin FANDIXD untuk pengaturan peran.</p><label for="staff56-own-id">ID akun</label><input id="staff56-own-id" readonly><button type="button" class="secondary" id="staff56-copy-id">Salin ID akun</button><p id="staff56-copy-status" role="status"></p></div>
 </section>
 <section id="dashboard" hidden>
-<div class="heading"><div><p class="eyebrow">ADMIN FANDIXD</p><h1>Admin Center<span>.</span></h1><p class="muted">Kelola website, pesanan, pembayaran dan Game Store.</p></div><div class="n42-head-actions"><button id="n42-open" class="secondary" type="button">Notifikasi sistem <span id="n42-badge" class="n42-badge" hidden>0</span></button><button id="na49-open" class="secondary" type="button">Notifikasi transaksi <span id="na49-badge" class="n49-badge" hidden>0</span></button><button id="reload" class="secondary">Muat ulang</button></div></div>
+<div class="heading"><div><p class="eyebrow">ADMIN FANDIXD</p><h1>Admin Center<span>.</span></h1><p id="staff56-role-label" class="s56-role"></p><p class="muted">Kelola website, pesanan, pembayaran dan Game Store.</p></div><div class="n42-head-actions"><button id="n42-open" class="secondary" type="button">Notifikasi sistem <span id="n42-badge" class="n42-badge" hidden>0</span></button><button id="na49-open" class="secondary" type="button">Notifikasi transaksi <span id="na49-badge" class="n49-badge" hidden>0</span></button><button id="reload" class="secondary">Muat ulang</button></div></div>
 <div class="workspace">
 <nav class="admin-nav" aria-label="Menu admin">
 <button type="button" data-tab="overview" aria-pressed="true">Ringkasan</button>
@@ -61,6 +61,8 @@
 <button type="button" data-tab="finance53" aria-pressed="false">Keuangan</button>
 <button type="button" data-tab="report54" aria-pressed="false">Laporan keuangan</button>
 <button type="button" data-tab="stock55" aria-pressed="false">Stok digital</button>
+<button type="button" data-tab="staff56" aria-pressed="false">Admin &amp; akses</button>
+<button type="button" data-tab="stafforders56" aria-pressed="false" hidden>Pesanan staf</button>
 <button type="button" data-tab="loyalty" aria-pressed="false">Member &amp; poin</button>
 <button type="button" data-tab="referral" aria-pressed="false">Referral &amp; komisi</button>
 <button type="button" data-tab="reviews" aria-pressed="false">Ulasan pelanggan</button>
@@ -207,6 +209,21 @@
 <p class="muted">Kunjungan berarti pageview, bukan pengunjung unik. Klik bukan bukti pembayaran. Data dapat tidak lengkap karena pemblokir skrip, pilihan privasi, koneksi, atau kunjungan bot. Statistik mulai dihitung setelah fitur dipublikasikan.</p>
 </div></section>
 
+<section data-screen="staff56" hidden><div class="panel s56"><div class="section-heading"><h2>Admin &amp; Hak Akses</h2><button id="s56-reload" type="button" class="secondary">Muat ulang</button></div>
+<p class="muted">Super Admin lama tetap memiliki akses penuh dan tidak bisa diubah di sini. Staf memakai akun FANDIXD sendiri yang sudah memverifikasi email. Minta ID akun mereka dari halaman login Admin Center; jangan meminta password.</p>
+<div class="s56-role-grid"><article><h3>Admin Keuangan</h3><p>Buku kas dan laporan keuangan.</p></article><article><h3>Admin Produk</h3><p>Stok digital internal, pergerakan dan riwayat.</p></article><article><h3>Admin Transaksi</h3><p>Daftar pesanan jasa terbatas; lanjut tahap pengerjaan pesanan lunas.</p></article><article><h3>Customer Support</h3><p>Live Chat, balas dan selesaikan percakapan.</p></article></div>
+<form id="s56-form" class="s56-grid"><h3 class="s56-wide" id="s56-form-title">Berikan akses staf</h3>
+<div class="s56-wide"><label for="s56-uid">ID akun staf</label><input id="s56-uid" required maxlength="36" placeholder="UUID akun terverifikasi" autocomplete="off"></div>
+<div><label for="s56-label">Nama panggilan internal</label><input id="s56-label" maxlength="80" required></div>
+<div><label for="s56-role">Peran</label><select id="s56-role"><option value="finance">Admin Keuangan</option><option value="product">Admin Produk</option><option value="transactions">Admin Transaksi</option><option value="support">Customer Support</option></select></div>
+<div><label for="s56-active">Status akses</label><select id="s56-active"><option value="true">Aktif</option><option value="false">Dicabut</option></select></div>
+<div class="s56-actions"><button type="submit" id="s56-save">Simpan akses</button><button type="button" id="s56-cancel" class="secondary" hidden>Batal edit</button></div></form>
+<p id="s56-status" role="status" aria-live="polite" class="muted"></p><h3>Daftar staf</h3><div id="s56-list" class="s56-list"></div><div class="pagination"><button id="s56-prev" class="secondary" type="button" disabled>Sebelumnya</button><span id="s56-page" class="muted"></span><button id="s56-next" class="secondary" type="button" disabled>Berikutnya</button></div>
+<h3>Riwayat akses (25 terakhir)</h3><div id="s56-audit" class="s56-list"></div></div></section>
+<section data-screen="stafforders56" hidden><div class="panel s56"><div class="section-heading"><h2>Pesanan Jasa — Staf</h2><button id="s56-orders-reload" type="button" class="secondary">Muat ulang</button></div>
+<p class="muted">Staf dapat melihat nomor, nama layanan, nominal dan status. Hanya pesanan jasa lunas dapat dilanjutkan melalui Dikonfirmasi → Dalam pengerjaan → Review → Selesai. Tidak dapat mengubah nominal, pembayaran, pembatalan, data pelanggan, atau pesanan top-up.</p>
+<form id="s56-orders-form" class="s56-grid"><div><label for="s56-orders-query">Cari nomor atau layanan</label><input id="s56-orders-query" maxlength="120"></div><button type="submit" id="s56-orders-search">Cari</button></form>
+<p id="s56-orders-status" role="status" aria-live="polite" class="muted"></p><div id="s56-orders-list" class="s56-list"></div><div class="pagination"><button id="s56-orders-prev" class="secondary" type="button" disabled>Sebelumnya</button><span id="s56-orders-page" class="muted"></span><button id="s56-orders-next" class="secondary" type="button" disabled>Berikutnya</button></div></div></section>
 <section data-screen="stock55" hidden><div class="panel s55">
 <div class="section-heading"><h2>Stok Produk Digital</h2><button type="button" id="s55-reload" class="secondary">Muat ulang</button></div>
 <p class="muted">Inventaris milik FANDIXD. Stok ditambah atau dikurangi secara manual setelah barang diterima atau diserahkan. Tidak mengubah katalog publik, pesanan, pembayaran, dan stok Omnisaku.</p>
