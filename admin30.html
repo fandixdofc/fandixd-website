@@ -35,7 +35,9 @@
 <link rel="stylesheet" href="notifications42.css?v=42">
 <script defer src="notifications42.js?v=42"></script>
 <script defer src="health41.js?v=42"></script>
-<script defer src="admin38.js?v=42"></script>
+<link rel="stylesheet" href="backup43.css?v=43">
+<script defer src="backup43.js?v=43"></script>
+<script defer src="admin38.js?v=43"></script>
 </head>
 <body>
 <header><a class="brand" href="index.html">FANDI<span>XD</span><small>DIGITAL CREATIVE</small></a><button class="secondary" id="logout" hidden>Keluar</button></header>
@@ -62,6 +64,7 @@
 <button type="button" data-tab="pages" aria-pressed="false">Page Manager</button>
 <button type="button" data-tab="seo" aria-pressed="false">SEO Manager</button>
 <button type="button" data-tab="analytics" aria-pressed="false">Website Analytics</button>
+<button type="button" data-tab="backup" aria-pressed="false">Backup &amp; Restore</button>
 <button type="button" data-tab="notifications" aria-pressed="false">Notifikasi <span id="n42-nav-count" class="n42-badge" hidden>0</span></button>
 <button type="button" data-tab="systems" aria-pressed="false">Sistem &amp; integrasi</button>
 <button type="button" data-tab="audit" aria-pressed="false">Aktivitas</button>
@@ -173,6 +176,24 @@
 <p class="muted">Kunjungan berarti pageview, bukan pengunjung unik. Klik bukan bukti pembayaran. Data dapat tidak lengkap karena pemblokir skrip, pilihan privasi, koneksi, atau kunjungan bot. Statistik mulai dihitung setelah fitur dipublikasikan.</p>
 </div></section>
 
+<section data-screen="backup" hidden>
+<h2 class="screen-title">Backup &amp; Restore Manager</h2>
+<div class="panel b43-panel">
+<h2>Unduh cadangan</h2><p class="muted">Cadangkan konfigurasi yang sudah disimpan ke file JSON. Pilih draft atau versi terbit. Simpan file secara pribadi.</p>
+<label for="b43-source">Sumber cadangan</label><select id="b43-source"><option value="draft">Draft tersimpan</option><option value="published">Versi terbit</option></select>
+<fieldset class="b43-groups"><legend>Bagian yang dicadangkan</legend><label><input type="checkbox" data-b43-group="cms" checked> Konten CMS</label><label><input type="checkbox" data-b43-group="builder" checked> Visual Builder</label><label><input type="checkbox" data-b43-group="theme" checked> Tema</label><label><input type="checkbox" data-b43-group="nav" checked> Navigasi</label><label><input type="checkbox" data-b43-group="page" checked> Halaman tambahan aktif</label></fieldset>
+<button id="b43-export" type="button">Unduh backup JSON</button>
+<p class="muted note">Data tidak termasuk gambar asli (hanya referensi), SEO, pesanan, transaksi, kredensial, halaman arsip, atau konfigurasi server. Cadangan bukan snapshot atomik; lakukan ketika tidak ada admin lain yang sedang mengedit.</p>
+</div>
+<div class="panel section-gap b43-panel">
+<h2>Restore ke draft</h2><p class="muted">Pilih file cadangan FANDIXD dari proyek yang sama. Pemulihan dilakukan satu bagian setiap kali, bukan publikasi otomatis.</p>
+<label for="b43-file">File JSON (maks. 2 MB)</label><input id="b43-file" type="file" accept=".json,application/json">
+<p id="b43-meta" class="muted note"></p><label for="b43-item">Bagian yang dipulihkan</label><select id="b43-item" disabled><option value="">Pilih file terlebih dahulu</option></select>
+<button id="b43-preview" class="secondary" type="button" disabled>Bandingkan dengan draft saat ini</button>
+<div id="b43-compare" hidden><p id="b43-diff" class="muted note"></p><div class="b43-compare"><div><h3>Draft saat ini</h3><pre id="b43-current"></pre></div><div><h3>Isi backup</h3><pre id="b43-incoming"></pre></div></div><div class="b43-actions"><button id="b43-rollback" type="button" class="secondary">Unduh draft saat ini</button><button id="b43-restore" type="button" disabled>Pulihkan ke draft</button></div></div>
+<p class="muted note">Simpan perubahan di editor lain sebelum memulihkan. Setelah pemulihan, buka editor terkait, tinjau dan terbitkan bila sesuai. Halaman tambahan yang hilang atau diarsipkan tidak dibuat ulang otomatis.</p>
+</div>
+<p id="b43-status" role="status" aria-live="polite" class="muted note"></p></section>
 <section data-screen="notifications" hidden>
 <h2 class="screen-title">Notification Center</h2>
 <div class="panel n42-panel">
