@@ -13,7 +13,7 @@ window.FDXTRANSACTION49=(()=>{
  function good(r){return r&&int(r.id,1)&&Object.hasOwn(kinds,r.kind)&&Object.hasOwn(payments,r.payment_status)&&Object.hasOwn(orders,r.order_status)&&bool(r.is_read)&&bool(r.payment_changed)&&bool(r.order_changed)&&bool(r.amount_changed)&&(r.amount_idr===null||int(r.amount_idr,1))&&(r.order_number===null||text(r.order_number,4,80))&&text(r.service_name,1,120)&&typeof r.occurred_at==="string"&&Number.isFinite(Date.parse(r.occurred_at));}
  function mount({scope,rpc,session,onDenied,onOpen}){
   const $=id=>document.getElementById((scope==="admin"?"na49":"nt49")+"-"+id);
-  let epoch=0,timer=null,busy=false,loaded=false,before=null,more=false,next=null,unread=0,high=0;
+  let epoch=0,timer=null,busy=false,loaded=false,before=null,more=false,next=null,unread=0,high=0,soundHigh=null;
   const badge=()=>{
    for(const id of ["badge","nav-count"]){const b=$(id);if(!b)continue;b.textContent=loaded?String(unread):"";b.hidden=!loaded||unread===0;}
    $("count").textContent=loaded?String(unread):"—";
@@ -26,7 +26,7 @@ window.FDXTRANSACTION49=(()=>{
    for(const b of $("list").querySelectorAll("button"))b.disabled=busy||!loaded;
    badge();
   }
-  function reset(){epoch++;if(timer!==null){clearInterval(timer);timer=null;}busy=loaded=more=false;before=next=null;unread=high=0;$("filter").value="all";$("list").replaceChildren();$("message").textContent="";controls();}
+  function reset(){epoch++;if(timer!==null){clearInterval(timer);timer=null;}busy=loaded=more=false;before=next=null;unread=high=0;soundHigh=null;$("filter").value="all";$("list").replaceChildren();$("message").textContent="";controls();}
   function access(){const s=session();if(!s.token)return null;if(s.until&&Date.now()>=s.until){reset();onDenied({status:401});return null;}return s.token;}
   const alive=(own,t)=>own===epoch&&session().token===t;
   function makeCard(r){
@@ -48,6 +48,15 @@ window.FDXTRANSACTION49=(()=>{
     if(!d||!int(d.unread)||!int(d.high_water)||!Array.isArray(d.rows)||d.rows.length>21)throw Error("invalid_feed");
     const entries=d.rows.slice(0,20);if(entries.some((r,i)=>!good(r)||(i>0&&r.id>=entries[i-1].id)||(cursor!==null&&r.id>=cursor)||r.id>d.high_water))throw Error("invalid_rows");
     const cards=entries.map(makeCard);$("list").replaceChildren(...cards);loaded=true;unread=d.unread;high=d.high_water;more=d.rows.length===21;next=entries.at(-1)?.id??null;
+    // Only server-validated, new customer payment changes; historical snapshots never sound.
+    if(scope==="member"&&cursor===null){
+      if(soundHigh!==null&&d.high_water>soundHigh){
+        const changed=entries.filter(r=>r.id>soundHigh&&r.kind==="changed"&&r.payment_changed);
+        if(changed.some(r=>r.payment_status==="paid"))window.FDXSfx?.play("success");
+        else if(changed.some(r=>r.payment_status==="failed"||r.payment_status==="expired"))window.FDXSfx?.play("warning");
+      }
+      soundHigh=Math.max(soundHigh??0,d.high_water);
+    }
     $("message").textContent=notice||(cards.length?(before===null?"Notifikasi terbaru.":"Menampilkan riwayat lebih lama."):$("filter").value==="unread"?"Tidak ada notifikasi belum dibaca pada halaman ini.":"Belum ada notifikasi transaksi pada halaman ini.");
    }catch(e){if(alive(own,t)){if(denied(e)){reset();onDenied(e);return;}loaded=more=false;next=null;unread=high=0;$("list").replaceChildren();$("message").textContent="Notifikasi belum dapat dimuat. Coba muat ulang.";}}
    finally{if(alive(own,t)){busy=false;controls();}}

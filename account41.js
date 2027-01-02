@@ -4,7 +4,7 @@
  const site="https://www.fandixd.kdns.fr/",vault=window.FDXSESSION.create("customer");
  const configured=/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(base)&&/^sb_publishable_[A-Za-z0-9_-]+$/.test(key)&&location.origin===new URL(site).origin;
  let access="",until=0,busy=false,registration=false,epoch=0,timer=null,profileId="",historySeq=0,historyOffset=0,historyBusy=false,loyalBusy=false,loyalSeq=0,loyalIds=new Map();
- function msg(s,error=false){$("notice").textContent=s;$("notice").dataset.error=String(error);}
+ function msg(s,error=false){$("notice").textContent=s;$("notice").dataset.error=String(error);if(error)window.FDXSfx?.play("warning");}
  function controls(){for(const id of ["login-submit","login-tab","register-tab","logout"])$(id).disabled=busy||!configured;$("reg-submit").disabled=busy||!registration;$("edit-name").disabled=busy||!profileId;$("edit-submit").disabled=busy||!profileId;}
  function switchTo(reg){$("login").hidden=reg;$("register").hidden=!reg;$("login-tab").setAttribute("aria-pressed",String(!reg));$("register-tab").setAttribute("aria-pressed",String(reg));$("login-password").value="";$("reg-password").value="";$("reg-confirm").value="";}
  async function request(path,{method="GET",body,token="",prefer}={}){

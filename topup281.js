@@ -20,7 +20,7 @@ let buttons=[];
 const nicknameApi="https://oysijcregfbujvdulaid.supabase.co/functions/v1/fandixd-nickname-v2";
 let nickContext="",nickRun=0,nickBusy=false,nickSchema=null,nickUnsupported=false;
 const targetRe=/^[A-Za-z0-9#._-]{1,64}$/,zoneRe=/^[A-Za-z0-9._-]{1,32}$/;
-const nickMessage=(text,state="")=>{const e=$("nick-result");e.textContent=text;e.dataset.state=state;};
+const nickMessage=(text,state="")=>{const e=$("nick-result");e.textContent=text;e.dataset.state=state;if(state==="warn")window.FDXSfx?.play("warning");};
 function resetFields(){
  nickRun++;nickBusy=false;nickSchema=null;nickUnsupported=false;
  for(const id of ["nick-target","nick-target-select","nick-zone","nick-zone-select"])$(id).value="";
