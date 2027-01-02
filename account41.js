@@ -14,7 +14,7 @@
   if(!res.ok){const e=Error("request_failed");e.code=d?.error_code||d?.code;e.status=res.status;throw e;}return d;
  }
  function erase(){try{sessionStorage.removeItem(slot);}catch{}}
- function clear(){epoch++;referral46.reset();clearLoyalty();historySeq++;historyOffset=0;historyBusy=false;$("history-list").replaceChildren();$("history-message").textContent="";$("history-filter").value="";$("history-more").hidden=true;access="";until=0;clearTimeout(timer);erase();$("member-name").textContent="";$("member-email").textContent="";profileId="";$("member-since").textContent="—";$("edit-name").value="";$("profile-status").textContent="";$("intro").hidden=false;document.body.classList.remove("signed-in");$("account").hidden=true;$("auth-card").hidden=false;busy=false;controls();}
+ function clear(){epoch++;invoice47.reset();referral46.reset();clearLoyalty();historySeq++;historyOffset=0;historyBusy=false;$("history-list").replaceChildren();$("history-message").textContent="";$("history-filter").value="";$("history-more").hidden=true;access="";until=0;clearTimeout(timer);erase();$("member-name").textContent="";$("member-email").textContent="";profileId="";$("member-since").textContent="—";$("edit-name").value="";$("profile-status").textContent="";$("intro").hidden=false;document.body.classList.remove("signed-in");$("account").hidden=true;$("auth-card").hidden=false;busy=false;controls();}
  function save(){try{sessionStorage.setItem(slot,JSON.stringify({access,until}));}catch{}}
  function expire(){clear();msg("Sesi sudah berakhir. Silakan masuk kembali.",true);}
  function arm(){clearTimeout(timer);timer=setTimeout(expire,Math.max(0,until-Date.now()));}
@@ -36,7 +36,7 @@
   payment.dataset.paid=String(r.payment_status==="paid");info.append(node("strong",r.service_name),node("small",r.order_number,"muted"));head.append(info,payment);card.append(head);
   const date=new Intl.DateTimeFormat("id-ID",{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Jakarta"}).format(new Date(r.created_at))+" WIB";
   const price=Number.isSafeInteger(r.amount_idr)&&r.amount_idr>0?new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(r.amount_idr):"Menunggu penawaran";
-  const foot=node("div",undefined,"history-row history-foot");foot.append(node("span",date,"muted"),node("strong",price));card.append(foot,node("p","Pesanan: "+(orderLabels[r.order_status]||"Status belum diketahui"),"note"));if(typeof r.voucher44_code==="string"&&Number.isSafeInteger(r.voucher44_discount)&&r.voucher44_discount>0)card.append(node("p","Voucher "+r.voucher44_code+" · hemat "+new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(r.voucher44_discount),"note"));return card;
+  const foot=node("div",undefined,"history-row history-foot");foot.append(node("span",date,"muted"),node("strong",price));card.append(foot,node("p","Pesanan: "+(orderLabels[r.order_status]||"Status belum diketahui"),"note"));if(typeof r.voucher44_code==="string"&&Number.isSafeInteger(r.voucher44_discount)&&r.voucher44_discount>0)card.append(node("p","Voucher "+r.voucher44_code+" · hemat "+new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(r.voucher44_discount),"note"));const invoiceButton=invoice47.button(r);if(invoiceButton)card.append(invoiceButton);return card;
  }
  async function loadHistory(reset=true){
   if(!access)return;if(Date.now()>=until){expire();return;}if(historyBusy&&!reset)return;
@@ -135,6 +135,7 @@
   if(!saved)return;if(typeof saved.access!=="string"||!Number.isFinite(saved.until)||saved.until<=Date.now()){erase();return;}
   busy=true;controls();const own=++epoch;try{await activate(saved.access,saved.until,own);}catch(e){if(own===epoch){clear();msg("Sesi tidak dapat dipulihkan. Silakan masuk kembali.",true);}}finally{if(own===epoch){busy=false;controls();}}
  }
+ const invoice47=window.FDXINVOICE47.mount({fetchInvoice:(n,t)=>request("/rest/v1/rpc/fandixd_invoice47_get",{method:"POST",token:t,body:{p_order_number:n}}),session:()=>({token:access,until}),onDenied:expire});
  const referral46=window.FDXREFERRAL46_MEMBER.mount({request,session:()=>({token:access,until,profileId}),onExpired:expire});
  init();
 })();

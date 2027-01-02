@@ -1,0 +1,47 @@
+.i47-open{display:inline-flex!important;align-items:center;justify-content:center;width:auto!important;max-width:100%;min-height:40px!important;margin-top:12px!important;font-size:13px!important}
+#i47-dialog{color:#eaf5ff;background:#111d2d;border:1px solid #35546e;border-radius:18px;padding:0;width:min(720px,calc(100% - 24px));max-width:none;max-height:90vh;max-height:90dvh;overflow:auto;box-shadow:0 15px 85px #0008;box-sizing:border-box}
+#i47-dialog::backdrop{background:#020712d9;backdrop-filter:blur(4px)}
+#i47-dialog>*{box-sizing:border-box}
+#i47-dialog .i47-toolbar{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid #2c4258;flex-wrap:wrap}
+#i47-dialog .i47-toolbar h2{font-size:18px;margin:0}
+#i47-dialog .i47-tools{display:flex;flex-wrap:wrap;gap:8px}
+#i47-dialog .i47-tools button{font-size:13px;margin:0!important;min-height:40px!important;padding:8px 12px!important;width:auto!important}
+#i47-dialog #i47-message{padding:0 20px;color:#aebdd0;font-size:14px}
+#i47-dialog #i47-message:empty{display:none}
+#i47-dialog .i47-paper{padding:24px;overflow-wrap:anywhere}
+#i47-dialog .i47-brand{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:18px;border-bottom:2px solid #60dafa}
+#i47-dialog .i47-logo{display:flex;gap:10px;align-items:center;min-width:0}
+#i47-dialog .i47-logo img{width:48px;height:48px;object-fit:contain;border-radius:9px}
+#i47-dialog .i47-logo strong{font-size:22px;color:#60dafa;letter-spacing:.8px}
+#i47-dialog .i47-logo small{display:block;color:#aebdd0;font-size:10px;letter-spacing:1px}
+#i47-dialog .i47-brand h3{font-size:18px;margin:0;text-align:right}
+#i47-dialog .i47-meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+#i47-dialog .i47-meta>div{min-width:0}
+#i47-dialog .i47-meta dt,#i47-dialog .i47-muted{font-size:12px;color:#aebdd0}
+#i47-dialog .i47-meta dd{margin:3px 0 0;font-weight:650}
+#i47-dialog .i47-status{display:inline-block;background:#132a3e;color:#7de5ff;border:1px solid #345d78;border-radius:7px;padding:4px 8px}
+#i47-dialog .i47-status[data-state=paid]{color:#91efb2;background:#163c2d;border-color:#366e54}
+#i47-dialog .i47-status[data-state=refunded]{color:#ffcf9e;background:#402d21;border-color:#856044}
+#i47-dialog .i47-line{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #30475c;font-size:14px;align-items:flex-start}
+#i47-dialog .i47-line>strong{white-space:nowrap;text-align:right}
+#i47-dialog .i47-line>span:first-child{min-width:0}
+#i47-dialog .i47-total{font-size:19px!important;font-weight:800;border-bottom:0!important;color:#7de5ff}
+#i47-dialog .i47-small{font-size:12px;margin:12px 0 0;color:#aebdd0}
+#i47-dialog [hidden]{display:none!important}
+@media(max-width:560px){#i47-dialog .i47-toolbar{padding:12px}#i47-dialog .i47-paper{padding:16px}#i47-dialog .i47-meta{grid-template-columns:1fr;gap:8px}#i47-dialog .i47-brand{gap:8px}#i47-dialog .i47-logo img{width:36px;height:36px}#i47-dialog .i47-logo strong{font-size:18px}#i47-dialog .i47-brand h3{font-size:15px}#i47-dialog .i47-total{font-size:16px!important}#i47-dialog .i47-line{flex-wrap:wrap}#i47-dialog .i47-tools button{min-height:44px!important}}
+@page invoice47{size:A4;margin:16mm}
+@media print{
+ html:has(#i47-dialog[open]),html:has(#i47-dialog[open]) body{background:#fff!important;color:#111!important;overflow:visible!important;margin:0!important;min-height:0!important;height:auto!important}
+ body:has(#i47-dialog[open])>*:not(#i47-dialog){display:none!important}
+ #i47-dialog[open]{page:invoice47;display:block!important;position:static!important;inset:auto!important;transform:none!important;width:100%!important;max-width:none!important;max-height:none!important;height:auto!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:#fff!important;color:#111!important;overflow:visible!important}
+ #i47-dialog::backdrop{background:transparent!important}
+ #i47-dialog .i47-toolbar,#i47-dialog #i47-message{display:none!important}
+ #i47-dialog .i47-paper{padding:0!important}
+ #i47-dialog .i47-meta{grid-template-columns:1fr 1fr!important}
+ #i47-dialog .i47-brand{border-color:#16476b!important}
+ #i47-dialog .i47-logo strong,#i47-dialog .i47-total{color:#16476b!important}
+ #i47-dialog .i47-logo small,#i47-dialog .i47-meta dt,#i47-dialog .i47-muted,#i47-dialog .i47-small{color:#394859!important}
+ #i47-dialog .i47-line{border-color:#ccc!important}
+ #i47-dialog .i47-status{color:#111!important;background:#fff!important;border-color:#777!important}
+ #i47-dialog .i47-line,#i47-dialog .i47-meta>div{break-inside:avoid}
+}
